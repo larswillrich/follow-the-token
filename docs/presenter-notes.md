@@ -2,6 +2,12 @@
 
 Dauer: ca. 10–15 Minuten · Demo: https://larswillrich.github.io/follow-the-token/ · Steuerung: **← / →**, **Space** = Autoplay, **Home** = Neustart, **A–D** = Token-Decoder, Deep-Link `#step-N`
 
+## Zwei Modi
+
+- **Simple** (Standard): Alltagsanalogie – Token = Ausweis, Entra = Ausweisstelle, Gateway = Empfang, Audience = die Tür, die ein Ausweis öffnet. Ideal für Business-Publikum. Mit „Die Idee in 30 Sekunden“ beginnen.
+- **Expert** (Umschalter oben oder `?mode=expert`): Protokolldetails, Token-Requests, JWT-Decoder, Field notes – für Architekt:innen und Entwickler:innen.
+- Tipp: im Simple-Modus durchgehen, bei Rückfragen live auf Expert umschalten – der aktuelle Schritt bleibt erhalten.
+
 ## Einstieg (1 Min.)
 
 - Maya fragt: *„Welcher Vormittag ist nächste Woche frei – unter Berücksichtigung der Firmenfeiertage?“*

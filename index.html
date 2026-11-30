@@ -214,6 +214,32 @@ dialog::backdrop{background:#10251ecc}
 dialog form{text-align:right}
 dialog h2{margin:6px 0 12px}
 
+/* simple / expert */
+body.simple .expert-only{display:none!important}
+body:not(.simple) .simple-only{display:none!important}
+.mode{display:inline-flex;border:1px solid #a1b1a8;border-radius:30px;padding:3px;background:var(--card)}
+.mode button{border:0;border-radius:30px;padding:6px 14px;font-size:.86rem}
+.mode button[aria-pressed=true]{background:var(--deep);color:#fff}
+.modebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;font-size:.9rem;color:var(--muted)}
+#idea{padding:6px 0 34px}
+#idea h2{margin:4px 0 16px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.idea{background:var(--card);border:1px solid #a7bbae;border-radius:14px;padding:18px 20px}
+.idea .big{font-size:2rem;line-height:1}
+.idea h3{font:normal 1.35rem/1.2 var(--serif);letter-spacing:-.03em;margin:10px 0 6px}
+.idea p{font-size:.95rem}
+.gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;margin-top:16px;padding:14px 18px;border:1px dashed #a7bbae;border-radius:12px;font-size:.88rem}
+.gloss div{display:flex;gap:8px}
+.gloss b{white-space:nowrap}
+.gloss span{color:var(--muted)}
+.plain{font-size:1.12rem!important;line-height:1.5;color:var(--ink)!important}
+.badge{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--t);border:1.5px solid #435b4c88;border-radius:12px;padding:12px 16px;box-shadow:0 4px 0 #233e2b14}
+.badge .L{grid-row:span 3;font:italic 700 2.6rem/1 var(--serif)}
+.badge div{font-size:.92rem}.badge div small{font:600 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-right:6px}
+.why{margin-top:12px;padding:10px 14px;border-left:4px solid var(--accent);background:#fdf3ea;border-radius:4px 10px 10px 4px;font-size:.92rem}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.badges .badge{margin:0}
+@media(max-width:900px){.ideas,.gloss{grid-template-columns:minmax(0,1fr)}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1080px){
  .tour{grid-template-columns:minmax(0,1fr)}
  .panel{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -237,16 +263,16 @@ dialog h2{margin:6px 0 12px}
 }
 </style>
 </head>
-<body>
+<body class="simple">
 <header><div class="wrap nav"><b class="brand"><span class="logo" aria-hidden="true">◈</span> Identity Atlas</b>
-<nav><a href="#tour">Diagram</a><a href="#tokens">Tokens</a><a href="#notes">Field notes</a><a href="https://github.com/larswillrich/follow-the-token">GitHub</a></nav></div></header>
+<nav><a href="#tour">Diagram</a><a href="#tokens">Tokens</a><a href="#idea" class="simple-only">The idea</a><a href="#notes" class="expert-only">Field notes</a><a href="https://github.com/larswillrich/follow-the-token">GitHub</a></nav></div></header>
 
 <main class="wrap">
 <section class="hero">
  <div>
   <div class="eyebrow">Microsoft Entra · OAuth 2.0 · On-behalf-of · Agent ID</div>
   <h1>Follow the <em>token.</em></h1>
-  <p>One question, an API gateway in the middle, an agent with two kinds of authority — and four access tokens. Step through every hop and ask: <b>who is calling, on whose behalf, for which API, and who decides?</b></p>
+  <p>Maya asks an AI assistant a simple question. To answer, the assistant needs <b>her calendar</b> and the <b>company’s holiday list</b>. Follow the digital “badges” that make this possible — and see why every door needs its own badge.</p>
   <div class="ask"><div class="avatar" aria-hidden="true">M</div><div class="bubble">“Which morning is free next week, taking company holidays into account?”<small>Maya · fictional user</small></div></div>
   <div class="legend" aria-label="Legend">
    <span><i></i>Delegated — on behalf of Maya</span>
@@ -257,10 +283,29 @@ dialog h2{margin:6px 0 12px}
  <div class="deck" id="deck" aria-label="The four tokens"></div>
 </section>
 
+<section id="idea" aria-label="The idea in 30 seconds">
+ <div class="eyebrow">Start here</div>
+ <h2>The idea in 30 seconds</h2>
+ <div class="ideas">
+  <div class="idea"><div class="big">🎫</div><h3>Every door needs its own badge</h3><p>Entra is the badge office. A badge (an <i>access token</i>) only opens the one service it was printed for. Maya’s badge for the gateway does not open her calendar.</p></div>
+  <div class="idea"><div class="big">🔁</div><h3>Swap the badge, don’t pass it on</h3><p>When the gateway and then the assistant carry Maya’s request onward, they go back to the badge office and swap her badge for a new one for the next door. Maya’s name stays on it. This is <b>on-behalf-of</b>.</p></div>
+  <div class="idea"><div class="big">🤖</div><h3>Two kinds of badges</h3><p>For <b>Maya’s</b> calendar the assistant uses a badge <i>“for Maya”</i>. For the <b>company’s</b> holiday list it uses its <b>own</b> staff badge — no Maya on it. That is <b>app-only</b> access with an <b>Agent Identity</b>.</p></div>
+ </div>
+ <div class="gloss">
+  <div><b>Token</b><span>= badge</span></div>
+  <div><b>Entra</b><span>= badge office</span></div>
+  <div><b>Gateway</b><span>= front desk, single entrance</span></div>
+  <div><b>Audience</b><span>= the door a badge opens</span></div>
+  <div><b>OBO</b><span>= swap a badge on Maya’s behalf</span></div>
+  <div><b>Agent Identity</b><span>= the assistant’s own staff ID</span></div>
+ </div>
+</section>
+
 <section id="tour" aria-label="Interactive sequence diagram">
  <div class="toolbar">
-  <div><h2>Sequence diagram</h2><p>Click any arrow or press <kbd>←</kbd> <kbd>→</kbd> · <kbd>Space</kbd> plays the tour · click a participant for its role.</p></div>
+  <div><h2>Sequence diagram</h2><p>Press <b>Next →</b> (or <kbd>→</kbd>) and follow the badges. <b>▶ Play</b> runs the tour by itself.</p></div>
   <div class="controls">
+   <div class="mode" role="group" aria-label="Explanation level"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="expert" aria-pressed="false">Expert</button></div>
    <button id="reset" title="Restart (Home)">↺ Restart</button>
    <button id="prev" title="Previous (←)">← Prev</button>
    <span id="counter" role="status"></span>
@@ -282,15 +327,23 @@ dialog h2{margin:6px 0 12px}
 </section>
 
 <section id="tokens" aria-label="Inside the tokens">
+ <div class="simple-only">
+  <div class="eyebrow">Summary</div>
+  <h2>The four badges</h2>
+  <p>Maya’s name is on A, B and C — each one opens a different door. Badge D belongs to the assistant itself. Switch to <b>Expert</b> to look inside the real token format.</p>
+  <div class="badges" id="badges" style="margin-top:16px"></div>
+ </div>
+ <div class="expert-only">
  <div class="eyebrow">Decoded</div>
  <h2>Inside the tokens</h2>
  <p>Every access token answers the same questions in its claims. Pick a token and hover a claim to see what it proves. Values are illustrative placeholders — never paste real tokens into a website.</p>
  <div class="tabs" id="tabs" role="tablist"></div>
  <div class="decoder"><div class="jwt" id="jwt"></div><div class="claims" id="claims"></div></div>
  <div class="compare"><table id="compare"></table></div>
+ </div>
 </section>
 
-<section id="notes"><div class="eyebrow">Reference</div><h2>Field notes</h2><div id="refs"></div></section>
+<section id="notes" class="expert-only"><div class="eyebrow">Reference</div><h2>Field notes</h2><div id="refs"></div></section>
 </main>
 <footer><div class="wrap">Educational simulation. It signs no one in, requests no tokens and calls no APIs. Maya, her calendar, the holidays, the Holiday API and the custom permissions are fictional. · <a href="https://github.com/larswillrich/follow-the-token">Source &amp; written guide</a></div></footer>
 
@@ -384,6 +437,30 @@ const messages=[
  [3,1,'Return answer',null,true,'The agent tells the gateway that Wednesday morning is free. The response combines the delegated and the app-only lookup.','del'],
  [1,0,'Show answer',null,true,'The gateway returns the result to the app. Maya sees “Wednesday morning is free.” The downstream access tokens B, C and D stay with their callers.','del']
 ];
+const simple={
+ roles:['Maya’s app','Front desk','Badge office','AI assistant','Calendar','Holiday list'],
+ badge:{A:['Gateway','Maya'],B:['AI assistant','Maya'],C:['Calendar (Graph)','Maya'],D:['Holiday list','the assistant itself']},
+ phases:[['Question reaches the assistant','Badge A → swapped for B'],['Read Maya’s calendar','for Maya · badge C'],['Check holidays','as the assistant · badge D'],['Answer','back to Maya']],
+ steps:[
+  ['Log in','Maya logs in. Her app asks the badge office (Entra) for a badge that opens the front desk (the gateway).'],
+  ['Badge A','The badge office hands out badge A.',null],
+  ['Ask (badge A)','The app sends Maya’s question to the front desk and shows badge A. The front desk checks it and sees: this question is for the AI assistant.'],
+  ['Swap A → B','Badge A only opens the front desk. So the front desk goes back to the badge office: “Here is Maya’s badge — please give me one for the assistant.”','This swap is called <b>on-behalf-of</b>: the front desk acts for Maya, but proves who <i>it</i> is too.'],
+  ['Badge B','The badge office checks that the front desk may do this and hands out badge B.'],
+  ['Forward (badge B)','The front desk passes the question to the assistant with badge B. Badge A stays behind. The assistant decides it needs two things: Maya’s calendar and the holiday list.'],
+  ['Swap B → C','Same trick again: the assistant swaps badge B for a badge that opens the calendar. It shows its own staff ID (its Agent Identity) to do so.'],
+  ['Badge C','Badge C: opens the calendar — still for Maya, and only for reading.','Maya’s name has now travelled through three badges — A, B and C — without anyone handing on her password or her original badge.'],
+  ['Read calendar (C)','The assistant shows badge C to the calendar service. It only shows what Maya herself is allowed to see.'],
+  ['Tue + Wed free','The calendar answers: Tuesday and Wednesday morning are free.'],
+  ['Ask for own badge','The holiday list is not Maya’s — it belongs to the whole company. So the assistant asks for a badge in its <b>own</b> name. Maya is not part of this request.','This is <b>app-only</b> access: no user, just the assistant and its own permission.'],
+  ['Badge D','Badge D: opens the holiday list — for the assistant itself.'],
+  ['Read holidays (D)','The assistant shows badge D. The holiday list sees only the assistant, not Maya.','Because the holiday list can’t see Maya, the <b>assistant</b> must check beforehand that Maya is allowed to ask this.'],
+  ['Tue is a holiday','The holiday list answers: Tuesday is a company holiday.'],
+  ['Answer: Wednesday','The assistant combines both answers: only Wednesday morning is really free.'],
+  ['Show answer','The front desk shows Maya the answer: “Wednesday morning is free.” Every badge stays with whoever used it.']
+ ]
+};
+let mode=new URLSearchParams(location.search).get('mode')==='expert'?'expert':'simple';
 const phases=[
  {name:'Reach the agent',sub:'Sign-in · gateway OBO · A → B',from:0,to:5,c:'var(--del)'},
  {name:'On behalf of Maya',sub:'Agent OBO · B → C · Graph',from:6,to:9,c:'#1f7a8c'},
@@ -414,15 +491,25 @@ const sources=[
 /* ---------- static rendering ---------- */
 const chip=t=>'<span class="chip" style="--t:'+tokens[t].color+'">'+t+'</span>';
 $('deck').innerHTML=Object.entries(tokens).map(([k,t],i)=>'<button class="ticket" style="--i:'+i+';--t:'+t.color+'" data-decode="'+k+'"><small>'+t.access+'</small><strong>'+k+'</strong><i>→ '+t.aud.split(' ·')[0]+'</i></button>').join('');
-$('phases').innerHTML=phases.map((p,i)=>'<button class="phase" style="--pc:'+p.c+'" data-phase="'+i+'"><span class="n">'+String(p.from+1).padStart(2,'0')+'–'+String(p.to+1).padStart(2,'0')+'</span><b>'+p.name+'</b><small>'+p.sub+'</small><span class="fill"></span></button>').join('');
-$('lanes').innerHTML=lanes.map(l=>'<button data-actor="'+l.name+'"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+l.role+'</small></button>').join('');
-$('paper').insertAdjacentHTML('afterbegin','<div class="band" style="--l:1;--bc:#fff6d655"><em>in the middle</em></div><div class="band" style="--l:3;--bc:#efe9ff55"></div>');
+$('paper').insertAdjacentHTML('afterbegin','<div class="band" style="--l:1;--bc:#fff6d655"></div><div class="band" style="--l:3;--bc:#efe9ff55"></div>');
 const pos=l=>(l+.5)/lanes.length*100;
-$('arrows').innerHTML=messages.map(([from,to,label,token,reply,,path],i)=>{
- const start=pos(Math.min(from,to)), span=Math.abs(from-to)/lanes.length*100;
- return '<button class="message '+path+'" data-index="'+i+'" aria-label="Message '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+label+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+label+'</span></span></button>';
-}).join('');
-$('wallet').innerHTML=Object.keys(tokens).map(k=>'<button class="slot" data-decode="'+k+'" style="--t:'+tokens[k].color+'"><b>'+k+'</b><small class="h">not issued</small><small>'+tokens[k].perm+'</small></button>').join('');
+const S=()=>mode==='simple';
+const labelOf=i=>S()?simple.steps[i][0]:messages[i][2];
+const badgeHtml=k=>'<div class="badge" style="--t:'+tokens[k].color+'"><span class="L">'+k+'</span><div><small>Opens</small>'+simple.badge[k][0]+'</div><div><small>For</small>'+simple.badge[k][1]+'</div><div><small>Printed by</small>Entra (badge office)</div></div>';
+function renderDiagram(){
+ document.body.classList.toggle('simple',S());
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('phases').innerHTML=phases.map((p,i)=>'<button class="phase" style="--pc:'+p.c+'" data-phase="'+i+'"><span class="n">'+(S()?'Part '+(i+1):String(p.from+1).padStart(2,'0')+'–'+String(p.to+1).padStart(2,'0'))+'</span><b>'+(S()?simple.phases[i][0]:p.name)+'</b><small>'+(S()?simple.phases[i][1]:p.sub)+'</small><span class="fill"></span></button>').join('');
+ $('lanes').innerHTML=lanes.map((l,j)=>'<button data-actor="'+l.name+'"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+(S()?simple.roles[j]:l.role)+'</small></button>').join('');
+ $('arrows').innerHTML=messages.map(([from,to,,token,reply,,path],i)=>{
+  const start=pos(Math.min(from,to)), span=Math.abs(from-to)/lanes.length*100;
+  return '<button class="message '+path+'" data-index="'+i+'" aria-label="Message '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+labelOf(i)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+labelOf(i)+'</span></span></button>';
+ }).join('');
+ $('wallet').innerHTML=Object.keys(tokens).map(k=>'<button class="slot" data-decode="'+k+'" style="--t:'+tokens[k].color+'"><b>'+k+'</b><small class="h">not issued</small><small>'+(S()?'opens '+simple.badge[k][0]:tokens[k].perm)+'</small></button>').join('');
+}
+function setMode(m){mode=m;const u=new URL(location.href);if(m==='expert')u.searchParams.set('mode','expert');else u.searchParams.delete('mode');history.replaceState(null,'',u);renderDiagram();selectMessage(current,false);}
+$('badges').innerHTML=Object.keys(tokens).map(badgeHtml).join('');
+renderDiagram();
 const days=['Mon','Tue','Wed','Thu','Fri'];
 $('week').innerHTML=days.map(d=>'<div class="day"><b>'+d+'</b><small>?</small></div>').join('');
 $('refs').innerHTML=notes.map(([q,a])=>'<details class="note"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<details class="note"><summary>Primary sources and protocol references</summary><ul>'+sources.map(([t,u])=>'<li><a href="'+u+'">'+t+'</a></li>').join('')+'</ul></details>';
@@ -451,7 +538,15 @@ $('compare').innerHTML='<thead><tr><th></th>'+Object.keys(tokens).map(k=>'<th><s
 
 /* ---------- stepping ---------- */
 let current=0,timer=null;
-function openActor(name){$('info').innerHTML='<div class="eyebrow">'+(lanes.find(l=>l.name===name)||{}).role+'</div><h2>'+name+'</h2><p>'+actors[name]+'</p>';$('inspect').showModal();}
+const simpleActors={
+ 'User app':'The app Maya uses. It logs her in and asks the question for her.',
+ 'Gateway':'The single front entrance. Every request comes in here first; the front desk checks the badge and sends the request to the right place.',
+ 'Entra':'Microsoft’s badge office. It knows who everyone is and prints every badge — each one valid for exactly one door.',
+ 'Agent API':'The AI assistant. It works out the answer and fetches what it needs — sometimes for Maya, sometimes in its own name.',
+ 'Graph':'Microsoft’s service that holds Maya’s calendar. It only shows what Maya herself may see.',
+ 'Holiday API':'A (fictional) company service with the list of public holidays. It doesn’t know Maya at all.'
+};
+function openActor(name){const j=lanes.findIndex(l=>l.name===name);$('info').innerHTML='<div class="eyebrow">'+(S()?simple.roles[j]:lanes[j].role)+'</div><h2>'+name+'</h2><p>'+(S()?simpleActors[name]:actors[name])+'</p>';$('inspect').showModal();}
 function decode(k){renderDecoder(k);$('tokens').scrollIntoView({behavior:reduced?'auto':'smooth'});}
 
 function animatePacket(row,from,to,token){
@@ -470,7 +565,7 @@ function updateWorld(i){
  const curTok=messages[i][3];
  document.querySelectorAll('.slot').forEach(s=>{const k=s.dataset.decode,on=i>=issuedAt[k];
   s.classList.toggle('on',on);s.classList.toggle('live',on&&curTok===k);
-  s.querySelector('.h').textContent=on?holderText[k]:'not issued';});
+  s.querySelector('.h').textContent=on?(S()?holderText[k].replace('Gateway','front desk').replace('Agent','assistant').replace('User app','Maya’s app'):holderText[k]):'not issued';});
  const n=Object.values(issuedAt).filter(x=>i>=x).length;
  $('walletnote').textContent=n+' / 4 issued';
  // calendar
@@ -491,12 +586,21 @@ function selectMessage(i,reveal=true){
  [...rows].forEach((r,j)=>{r.toggleAttribute('data-active',j===i);r.classList.toggle('past',j<i);r.setAttribute('aria-pressed',String(j===i));});
  [...$('lanes').children].forEach((h,j)=>h.toggleAttribute('data-involved',j===from||j===to));
  $('counter').textContent='Step '+(i+1)+' / '+messages.length;
+ if(S()){
+  const [sl,txt,why]=simple.steps[i];
+  const who=j=>simple.roles[j];
+  let h='<div class="eyebrow"><span class="tag '+(reply?'reply':path)+'">'+(reply?'Answer':path==='app'?'As the assistant':'For Maya')+'</span>'+who(from)+' → '+who(to)+'</div><h3>'+(token?chip(token)+' ':'')+sl+'</h3><p class="plain">'+txt+'</p>';
+  if(token&&issuedAt[token]===i)h+=badgeHtml(token);
+  if(why)h+='<div class="why">'+why+'</div>';
+  $('scene').innerHTML=h;
+ } else {
  let html='<div class="eyebrow"><span class="tag '+(reply?'reply':path)+'">'+(reply?'Reply':path==='app'?'App-only':'Delegated')+'</span>'+lanes[from].name+' → '+lanes[to].name+'</div><h3>'+(token?chip(token)+' ':'')+label+'</h3><p>'+detail+'</p>';
  if(qs)html+='<div class="qa">'+qs.map((a,j)=>'<div class="q" style="--qc:var(--q-'+Q[j][0]+')"><small>'+Q[j][1]+'</small>'+a+'</div>').join('')+'</div>';
  if(checks)html+='<div class="checks-title">'+lanes[to].name+' checks before answering</div><ul class="checks">'+checks.map((c,k)=>'<li style="--k:'+k+'" class="'+(c.warn?'warn':'')+'">'+(c.t||c)+'</li>').join('')+'</ul>';
  if(req)html+='<details class="req"'+(from===0&&to===2?'':' open')+'><summary>'+(to===2?'Token request':'HTTP request')+' (illustrative)</summary><pre>'+req+'</pre></details>';
  if(token)html+='<button class="inspect-token" data-decode="'+token+'">'+chip(token)+' Decode token '+token+'</button>';
  $('scene').innerHTML=html;
+ }
  $('prev').disabled=i===0;$('next').textContent=i===messages.length-1?'Start again ↺':'Next →';
  updateWorld(i);
  if(reveal){
@@ -522,6 +626,7 @@ $('speed').addEventListener('change',()=>{if(timer)setPlaying(true);});
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.mode){setMode(b.dataset.mode);return;}
  if(b.dataset.decode){decode(b.dataset.decode);return;}
  if(b.dataset.actor){openActor(b.dataset.actor);return;}
  if(b.id==='play'){setPlaying(!timer);return;}
