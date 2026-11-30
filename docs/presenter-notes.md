@@ -1,6 +1,6 @@
 # Moderationsleitfaden – „Follow the token“
 
-Dauer: ca. 10–15 Minuten · Demo: https://larswillrich.github.io/follow-the-token/ · Steuerung: **← / →**, **Space** = Autoplay, **Home** = Neustart, **A–D** = Token-Decoder, Deep-Link `#step-N`
+Dauer: ca. 10–15 Minuten · Demo: https://larswillrich.github.io/follow-the-token/ · Steuerung: **→ / Enter** weiter, **←** zurück, **Space** = Autoplay, **Home** = Neustart, Deep-Link `#step-N`
 
 ## Zwei Modi
 
@@ -58,11 +58,12 @@ Token A, B, C nebeneinander vergleichen: **Subjekt bleibt Maya, Acting client / 
 
 ## Interaktive Elemente gezielt einsetzen
 
-- **Vier Leitfragen-Kacheln** rechts: bei jedem Request laut vorlesen – das ist der rote Faden.
-- **Token-Wallet**: nach Schritt 5 zeigen, dass A beim Gateway „hängen bleibt“ und nur B weiterreist.
+- **Willkommenskarte** zuerst zeigen (die Idee in 30 Sekunden), dann „Start the tour“. Das Erklärfenster dockt jeweils am aktiven Pfeil an.
+- **Vier Leitfragen-Kacheln** (Expert) im Erklärfenster: bei jedem Request laut vorlesen – das ist der rote Faden.
+- **Leiste unten**: zeigt, welche Tokens existieren und welche Tür sie öffnen – A bleibt am Gateway, nur B reist weiter.
 - **Mayas Woche**: nach 10 (Graph) und 14 (Holiday) – macht greifbar, dass zwei verschiedene Berechtigungen ein Ergebnis bilden.
 - **Token-Request aufklappen** bei 4, 7 und 11: Unterschied `assertion=` (OBO, mit User) vs. `client_credentials` (ohne User).
-- **„Inside the tokens“** am Ende: Tab A vs. D vergleichen – `scp` + Maya vs. `roles` + `idtyp: app`.
+- **„Tokens“-Panel** (oben rechts) am Ende: Token A vs. D vergleichen – `scp` + Maya vs. `roles` + `idtyp: app`.
 - Für den Einstieg ohne Moderation: **▶ Play** auf „Slow“ laufen lassen.
 
 ## Checkliste vor dem Termin

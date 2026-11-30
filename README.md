@@ -72,15 +72,15 @@ python3 -m http.server 8000
 # → http://localhost:8000
 ```
 
-**What you can do in the demo**
+**How the demo works**
 
-- **Simple vs. Expert:** the demo opens in **Simple** mode — plain language and a badge analogy (token = badge, Entra = badge office, gateway = front desk). **Expert** (or `?mode=expert`) shows the protocol details, token requests and decoded JWTs.
-- **Step or play:** click any arrow, use **← / →**, or press **Space** / **▶ Play** for an autoplay tour (three speeds). **Home** restarts. Chapters (*Reach the agent · On behalf of Maya · As the agent · Answer*) jump to each part.
-- **Watch the token travel:** an animated token chip moves along each arrow; delegated paths are green, app-only paths purple.
-- **Four questions per hop:** *Who is calling? On whose behalf? For which API? Who decides?* — plus the checklist the receiving API runs and the illustrative HTTP/token request (OBO jwt-bearer vs. client credentials).
-- **Token wallet & Maya's week:** see which tokens exist and who holds them, and how the calendar fills in (Graph via C → Tuesday holiday via D → Wednesday).
-- **Inside the tokens:** decoded, illustrative JWT payloads for A–D with claims (`aud`, `azp`, `oid`, `scp`/`roles`, `idtyp`) mapped to the four questions; press **A–D** to jump there. A comparison table shows Maya surviving A → C.
-- **Deep links:** `#step-7` opens a specific step — handy for slides.
+The whole page is the sequence diagram. A short intro sits on top; a welcome card explains the idea in 30 seconds, then a **guided tour** walks through all 16 messages:
+
+- An explanation card **docks next to the active arrow** (Back / Next). Upcoming steps are greyed out, the two involved participants are highlighted, and an animated token chip travels along the arrow.
+- **Simple** mode (default) explains everything with a badge analogy — token = badge, Entra = badge office, gateway = front desk. **Expert** mode (or `?mode=expert`) shows the guiding questions, the API's checks and the illustrative OBO / client-credentials requests.
+- The bottom bar shows which tokens exist and what Maya's week looks like as the answer builds up; **▶ Play** runs the tour automatically.
+- **Tokens** opens a side panel with the four tokens, decoded illustrative JWTs and a comparison table; **Field notes** holds the deeper explanations and sources.
+- Keys: **→ / Enter** next, **←** back, **Space** play/pause, **Home** restart. Deep links: `#step-7`.
 
 ## Disclaimer
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Follow the token · Identity Atlas</title>
-<meta name="description" content="Trace a calendar request through Microsoft Entra, an API gateway and an agent: on-behalf-of, app-only access and Agent Identities in an interactive OAuth field guide.">
+<meta name="description" content="A guided, interactive sequence diagram: how an AI agent gets access on behalf of a user and as itself — Microsoft Entra on-behalf-of, app-only access, Agent Identity and an API gateway in the middle.">
 <style>
 :root{
  --bg:#f5f6f1;--ink:#172e2a;--muted:#4a5f54;--line:#c6d1c5;--soft:#e9eee6;--card:#fff;
@@ -15,345 +15,321 @@
  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--serif:Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.52 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.5 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;height:100vh;height:100dvh;overflow:hidden}
 button,a{font:inherit;color:inherit}
 button,summary{cursor:pointer}
-button{border:1px solid #a1b1a8;background:transparent;border-radius:8px;padding:8px 14px;font-weight:600}
+button{border:1px solid #a1b1a8;background:transparent;border-radius:8px;padding:7px 13px;font-weight:600}
 button:hover:not(:disabled),summary:hover{background:#dce9d9}
-button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 button:disabled{opacity:.4;cursor:default}
 h1,h2,h3,h4,p{margin:0}
 p{color:var(--muted)}
 code{font-family:var(--mono);font-size:.86em}
-.wrap{max-width:1320px;padding:0 clamp(16px,4vw,56px);margin:auto}
-.eyebrow{font:600 .74rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#49685b}
-h2{font:normal clamp(1.7rem,3vw,2.3rem)/1.15 var(--serif);letter-spacing:-.04em}
+.eyebrow{font:600 .7rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#49685b}
+.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+.primary:hover:not(:disabled){background:var(--deep2)}
+.chip{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:var(--t);border:1px solid #435b4c88;font:italic 700 .8rem var(--serif);color:#1d2f27;vertical-align:middle}
 
-/* header */
-header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
-.nav{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
-.brand{display:flex;align-items:center;gap:10px;font-size:1.15rem;letter-spacing:-.03em}
-.logo{font-size:1.6rem;color:#287453}
-nav{display:flex;gap:20px}
-nav a{font-size:.9rem;text-decoration:none}
-nav a:hover{text-decoration:underline}
+/* ---------- top ---------- */
+.top{display:flex;align-items:center;gap:14px;padding:8px clamp(12px,2.5vw,28px);background:var(--deep);color:#fff}
+.brand{display:flex;align-items:center;gap:9px;font:normal 1.3rem/1 var(--serif);letter-spacing:-.03em;white-space:nowrap}
+.brand em{color:var(--lime)}
+.brand .logo{font-size:1.25rem;color:var(--lime)}
+.top .sp{flex:1}
+.mode{display:inline-flex;border:1px solid #ffffff55;border-radius:30px;padding:2px}
+.mode button{border:0;border-radius:30px;padding:4px 12px;font-size:.82rem;color:#fff}
+.mode button:hover{background:#ffffff1f}
+.mode button[aria-pressed=true]{background:var(--lime);color:var(--deep)}
+.top .link{color:#fff;font-size:.84rem;padding:5px 11px;text-decoration:none;border-radius:8px;border:1px solid #ffffff55}
+.top .link:hover{background:#ffffff1f}
 
-/* hero */
-.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center;padding:40px 0 30px}
-.hero h1{font:normal clamp(2.8rem,6vw,5.2rem)/1.02 var(--serif);letter-spacing:-.06em;margin:8px 0 14px}
-.hero h1 em{color:#337353}
-.hero p{max-width:620px;font-size:1.06rem}
-.ask{display:flex;gap:12px;align-items:flex-start;margin-top:20px;max-width:620px}
-.avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--deep);color:var(--lime);display:grid;place-items:center;font:700 1.05rem var(--serif)}
-.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:1.02rem;box-shadow:0 3px 0 #1d3a2c0d}
-.bubble small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
-.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:.88rem}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:26px;height:0;border-top:3px solid var(--del)}
-.legend i.app{border-color:var(--app)}
-.legend i.reply{border-top-style:dashed;border-color:#6d8277}
-.deck{position:relative;width:310px;height:190px;margin:auto}
-.ticket{position:absolute;left:calc(var(--i)*40px);top:calc(14px + var(--i)*8px);width:150px;height:118px;text-align:left;background:var(--t);transform:rotate(calc(-14deg + var(--i)*9deg));border:1px solid #435b4c;border-radius:10px;box-shadow:0 5px 0 #233e2b1c;display:grid;align-content:space-between;padding:9px 13px;transition:transform .2s}
-.ticket:hover:not(:disabled),.ticket:focus-visible{background:var(--t);transform:translateY(-14px) rotate(0);z-index:3}
-.ticket small{font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
-.ticket strong{font:italic 2.4rem/.95 var(--serif)}
-.ticket i{font-style:normal;border-top:1px dashed currentColor;font:600 .7rem var(--mono);padding-top:4px}
-
-/* tour */
-#tour{padding-bottom:20px}
-.toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.toolbar p{font-size:.92rem;margin-top:4px}
-.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-#play{background:var(--deep);color:#fff;border-color:var(--deep);min-width:104px}
-#play:hover{background:var(--deep2)}
-#next{background:var(--lime);border-color:#a9c46c;color:#19372b}
-#next:hover{background:#cbea83}
-#counter{font:600 .76rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:100px;text-align:center}
-.speed{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px}
-.speed select{font:inherit;border:1px solid #a1b1a8;border-radius:6px;background:transparent;padding:4px}
-
-.phases{display:grid;grid-template-columns:6fr 4fr 4fr 2fr;gap:6px;margin-bottom:14px}
-.phase{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);padding:8px 12px 12px;border-radius:10px;overflow:hidden;font-weight:400}
-.phase b{display:block;font-size:.92rem}
-.phase small{display:block;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:10px 26px;align-items:center;padding:10px clamp(12px,2.5vw,28px);border-bottom:1px solid var(--line)}
+.ask{display:flex;gap:10px;align-items:center}
+.avatar{flex:none;width:36px;height:36px;border-radius:50%;background:var(--deep);color:var(--lime);display:grid;place-items:center;font:700 .95rem var(--serif)}
+.ask p{color:var(--ink);font-size:.95rem;line-height:1.35}
+.ask p b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.05rem}
+.ask p small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
+.phases{display:grid;grid-template-columns:6fr 4fr 4fr 2.6fr;gap:5px}
+.phase{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);padding:5px 9px 8px;border-radius:9px;overflow:hidden;font-weight:400;line-height:1.2;min-width:0}
+.phase b{display:block;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase .n{font:600 .6rem var(--mono);color:var(--pc);letter-spacing:.06em;white-space:nowrap}
 .phase .fill{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--pc);transition:width .35s}
 .phase[aria-current=true]{border-color:var(--pc);box-shadow:inset 0 0 0 1px var(--pc)}
-.phase .n{font:600 .68rem var(--mono);color:var(--pc);letter-spacing:.06em}
 
-.tour{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:16px;align-items:start}
-.board{border:1px solid #a7bbae;border-radius:14px;overflow:hidden;background:var(--card)}
-.pane{max-height:min(68vh,760px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#91a99a #e9eee6}
-.paper{min-width:660px;position:relative;padding-left:34px;padding-bottom:8px}
+/* ---------- stage ---------- */
+.stage{position:relative;overflow:auto;overscroll-behavior:contain;background:var(--card)}
+.paper{position:relative;min-width:720px;min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding-left:34px}
 .paper:before{content:'';position:absolute;inset:0 0 0 34px;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#b4c6ba 50%,transparent calc(50% + 1px));background-size:calc(100% / 6) 100%;pointer-events:none}
-.band{position:absolute;top:0;bottom:0;left:calc(34px + (100% - 34px) / 6 * var(--l));width:calc((100% - 34px) / 6);background:var(--bc);pointer-events:none}
-.band em{position:sticky;top:88px;display:block;text-align:center;font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7d6a2b;padding-top:2px}
-#lanes{display:grid;grid-template-columns:repeat(6,1fr);position:sticky;top:0;z-index:4;background:var(--deep);padding-block:8px;box-shadow:-34px 0 var(--deep)}
-#lanes button{border:1px solid transparent;color:#fff;padding:4px 2px;margin:0 3px;display:grid;justify-items:center;gap:1px;font-size:.84rem;line-height:1.2;border-radius:8px;transition:background .2s,color .2s}
-#lanes button .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;font-size:.9rem}
-#lanes button small{font:500 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
-#lanes button[data-involved],#lanes button:hover{background:var(--lime);color:#173e30}
-#lanes button[data-involved] .ic{background:#173e301a}
-.message{position:relative;width:100%;height:46px;display:block;border:0;border-radius:0;color:#6d8277;font-size:.84rem;font-weight:500;padding:0}
-.message.del{--c:var(--del)}
-.message.app{--c:var(--app)}
-.message.past{color:#5d7468}
-.message.past .wire{border-color:var(--c)}
-.message:hover:not(:disabled){background:#d4e6c74d}
-.message[data-active]{background:#e2f2c6;color:#143e2e;font-weight:700}
-.message[data-active] .wire{border-color:var(--c);border-top-width:3px}
-.message:focus-visible{outline-offset:-3px}
-.num{position:absolute;left:-30px;top:16px;font:.76rem var(--mono);color:#6a7d72}
-.message[data-active] .num{color:var(--ink);font-weight:700}
-.wire{position:absolute;top:30px;height:0;border-top:2px solid #b6c4ba;transition:border-color .3s}
+.band{position:absolute;top:0;bottom:0;left:calc(34px + (100% - 34px) / 6 * var(--l));width:calc((100% - 34px) / 6);background:var(--bc);pointer-events:none;transition:left .35s,opacity .35s}
+.band.focus{background:#dcf5a040;opacity:0}
+.band.focus.on{opacity:1}
+#lanes{display:grid;grid-template-columns:repeat(6,1fr);position:sticky;top:0;z-index:5;background:var(--soft);border-bottom:1px solid var(--line);padding-block:7px;box-shadow:-34px 0 var(--soft)}
+#lanes button{border:1px solid transparent;padding:3px 2px;margin:0 4px;display:grid;justify-items:center;font-size:.86rem;line-height:1.2;border-radius:9px;transition:background .25s,color .25s}
+#lanes .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:.95rem;margin-bottom:2px}
+#lanes small{font:500 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#lanes button[data-involved]{background:var(--deep);color:#fff}
+#lanes button[data-involved] small{color:var(--lime)}
+#lanes button[data-involved] .ic{background:var(--lime);border-color:var(--lime)}
+#arrows{display:grid;grid-template-rows:repeat(16,minmax(38px,1fr));padding-bottom:6px}
+.message{position:relative;width:100%;display:block;border:0;border-radius:0;color:#5d7468;font-size:.84rem;font-weight:500;padding:0;transition:opacity .35s}
+.message.del{--c:var(--del)}.message.app{--c:var(--app)}
+.message.future{opacity:.22}
+.message:hover:not(:disabled){background:#d4e6c74d;opacity:1}
+.message[data-active]{background:#e9f5d3;color:#143e2e;font-weight:700}
+.num{position:absolute;left:-30px;top:calc(50% - 8px);font:.74rem var(--mono);color:#6a7d72}
+.message[data-active] .num{color:#fff;background:var(--deep);border-radius:4px;padding:0 4px;left:-32px}
+.wire{position:absolute;top:calc(50% + 8px);height:0;border-top:2px solid #b6c4ba;color:#b6c4ba;transition:border-color .3s}
+.message.past .wire,.message[data-active] .wire{border-color:var(--c);color:var(--c)}
+.message[data-active] .wire{border-top-width:3px}
 .reply{border-top-style:dashed!important}
 .wire:after{content:'';position:absolute;top:-6px;border:5px solid transparent}
 .right:after{right:-1px;border-right:0;border-left:8px solid currentColor}
 .left:after{left:-1px;border-left:0;border-right:8px solid currentColor}
-.wire>span{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);padding:0 5px;line-height:1.25;display:flex;align-items:center;gap:5px;border-radius:4px}
-.message:hover .wire>span{background:#eef6e6}
-.message[data-active] .wire>span{background:#e2f2c6}
-.chip{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:var(--t);border:1px solid #435b4c88;font:italic 700 .8rem var(--serif);color:#1d2f27}
-.packet{position:absolute;top:19px;z-index:3;transform:translateX(-50%);pointer-events:none;min-width:28px;height:24px;border-radius:6px;display:grid;place-items:center;font:italic 700 .95rem var(--serif);background:var(--t,#fff);border:1.5px solid #233e2b;box-shadow:0 3px 8px #12302455}
+.wire>span{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);padding:0 5px;line-height:1.25;display:flex;align-items:center;gap:5px;border-radius:4px;color:#3f564b}
+.message[data-active] .wire>span{background:#e9f5d3;color:#143e2e}
+.packet{position:absolute;top:calc(50% - 4px);z-index:3;transform:translateX(-50%);pointer-events:none;min-width:28px;height:24px;border-radius:6px;display:grid;place-items:center;font:italic 700 .95rem var(--serif);background:var(--t,#fff);border:1.5px solid #233e2b;box-shadow:0 3px 8px #12302455}
 .packet.msg{background:#fff;font:600 .7rem var(--mono);font-style:normal;padding:0 6px}
 
-/* side panel */
-.panel{display:grid;gap:14px;position:sticky;top:76px}
-.card{background:var(--card);border:1px solid #a7bbae;border-radius:14px;padding:18px 20px}
-.card h4{font:600 .72rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#49685b;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
-#scene .eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.tag{font:600 .66rem var(--mono);letter-spacing:.06em;padding:2px 7px;border-radius:20px;color:#fff;background:var(--del)}
-.tag.app{background:var(--app)}
-.tag.reply{background:#6d8277}
-#scene h3{font:normal clamp(1.5rem,2.4vw,2rem)/1.12 var(--serif);letter-spacing:-.04em;margin:6px 0 8px}
-#scene>p{font-size:.95rem}
-.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.q{border-left:4px solid var(--qc);background:#f6f8f3;border-radius:4px 8px 8px 4px;padding:7px 10px;font-size:.88rem;line-height:1.3}
-.q small{display:block;font:600 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--qc);margin-bottom:2px}
-.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;font-size:.88rem}
-.checks li{display:flex;gap:8px;align-items:center;opacity:.25;animation:pop .3s forwards;animation-delay:calc(.25s + var(--k)*.22s)}
-.checks li:before{content:'✓';display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--del);color:#fff;font-size:.7rem;flex:none}
+/* callout */
+#callout{position:absolute;z-index:8;left:0;top:0;width:380px;background:#fff;border:1.5px solid var(--deep);border-radius:14px;box-shadow:0 18px 42px #0f2a2030,0 2px 0 #0f2a2022;padding:14px 16px 12px;transition:top .35s cubic-bezier(.4,.1,.3,1),left .35s cubic-bezier(.4,.1,.3,1);display:none}
+#callout.show{display:block}
+#callout:before{content:'';position:absolute;top:calc(var(--py,40px) - 8px);width:14px;height:14px;background:#fff;border:1.5px solid var(--deep);transform:rotate(45deg)}
+#callout.side-r:before{left:-8.5px;border-top:0;border-right:0}
+#callout.side-l:before{right:-8.5px;border-bottom:0;border-left:0}
+#callout.side-n:before{display:none}
+.c-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font:600 .64rem var(--mono);letter-spacing:.06em;padding:2px 8px;border-radius:20px;color:#fff;background:var(--del);text-transform:uppercase}
+.tag.app{background:var(--app)}.tag.reply{background:#6d8277}
+.c-route{font:600 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+#callout h3{font:normal 1.45rem/1.15 var(--serif);letter-spacing:-.03em;margin:7px 0 6px}
+#callout .txt{font-size:1rem;line-height:1.48;color:var(--ink)}
+#callout .body{max-height:var(--mh,60vh);overflow:auto}
+.why{margin-top:10px;padding:8px 12px;border-left:4px solid var(--accent);background:#fdf3ea;border-radius:4px 10px 10px 4px;font-size:.9rem;color:var(--ink)}
+.badge{margin-top:10px;display:grid;grid-template-columns:auto 1fr;gap:1px 12px;align-items:center;background:var(--t);border:1.5px solid #435b4c88;border-radius:11px;padding:8px 13px;box-shadow:0 3px 0 #233e2b14}
+.badge .L{grid-row:span 3;font:italic 700 2.2rem/1 var(--serif)}
+.badge div{font-size:.88rem}.badge div small{font:600 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-right:6px}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.q{border-left:4px solid var(--qc);background:#f6f8f3;border-radius:4px 8px 8px 4px;padding:5px 9px;font-size:.84rem;line-height:1.28}
+.q small{display:block;font:600 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--qc)}
+.checks-title{font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.checks{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:2px;font-size:.84rem}
+.checks li{display:flex;gap:7px;align-items:center;opacity:.2;animation:pop .3s forwards;animation-delay:calc(.25s + var(--k)*.2s)}
+.checks li:before{content:'✓';display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--del);color:#fff;font-size:.62rem;flex:none}
 .checks li.warn:before{content:'!';background:var(--accent)}
 @keyframes pop{to{opacity:1}}
-.checks-title{font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:14px}
-details.req{margin-top:12px;border:1px solid var(--line);border-radius:8px}
-details.req summary{padding:7px 10px;font-size:.85rem}
-details.req pre{margin:0;padding:10px 12px;background:#10261f;color:#d9ead7;font:.76rem/1.6 var(--mono);overflow:auto;border-radius:0 0 8px 8px}
+details.req{margin-top:10px;border:1px solid var(--line);border-radius:8px}
+details.req summary{padding:5px 10px;font-size:.82rem}
+details.req pre{margin:0;padding:9px 11px;background:#10261f;color:#d9ead7;font:.72rem/1.55 var(--mono);overflow:auto;border-radius:0 0 8px 8px}
 pre .k{color:#ffd28a}pre .v{color:#bfe8a4}pre .c{color:#8aa598;font-style:italic}
-.inspect-token{margin-top:12px;font-size:.88rem;display:inline-flex;gap:8px;align-items:center}
+.c-nav{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid #e3e9e1;flex-wrap:wrap}
+.c-nav .count{font:600 .7rem var(--mono);color:var(--muted);letter-spacing:.05em;margin-right:auto}
+.dots{display:flex;gap:3px;margin-top:10px}
+.dots i{flex:1;height:3px;border-radius:2px;background:#dfe6dc}
+.dots i.done{background:var(--deep)}
+.mini-badges{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.mini-badges .badge{margin:0;padding:6px 10px}.mini-badges .badge .L{font-size:1.6rem}
+.mini-badges .badge div{font-size:.74rem}
 
-.wallet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.slot{border:1.5px dashed #b5c3b9;border-radius:10px;padding:8px;min-height:84px;display:grid;align-content:start;gap:3px;text-align:left;font-weight:400;background:transparent;transition:background .3s,border-color .3s,transform .3s}
-.slot b{font:italic 700 1.5rem/1 var(--serif);color:#b5c3b9}
-.slot small{font-size:.72rem;line-height:1.25;color:#93a59a}
+/* welcome */
+#welcome{position:absolute;inset:0;z-index:9;display:grid;place-items:center;padding:20px;background:#f5f6f1d9;backdrop-filter:blur(3px)}
+#welcome[hidden]{display:none}
+.w-card{max-width:880px;width:100%;background:#fff;border:1.5px solid var(--deep);border-radius:18px;box-shadow:0 24px 60px #0f2a2033;padding:clamp(18px,3vw,32px)}
+.w-card h2{font:normal clamp(1.6rem,3vw,2.4rem)/1.12 var(--serif);letter-spacing:-.04em;margin:6px 0 10px}
+.w-card>p{font-size:1.02rem;max-width:700px}
+.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.idea{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#f8faf5}
+.idea .big{font-size:1.5rem;line-height:1;font-weight:700;font-family:var(--serif)}
+.idea h3{font:normal 1.1rem/1.2 var(--serif);margin:6px 0 4px}
+.idea p{font-size:.88rem;line-height:1.4}
+.w-foot{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.w-foot .primary{font-size:1.05rem;padding:11px 22px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:.84rem;color:var(--muted)}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:24px;height:0;border-top:3px solid var(--del)}
+.legend i.app{border-color:var(--app)}
+.legend i.reply{border-top-style:dashed;border-color:#6d8277}
+
+/* bottom bar */
+.bar{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center;padding:7px clamp(12px,2.5vw,28px);border-top:1px solid var(--line);background:var(--bg)}
+.ctl{display:flex;gap:6px;align-items:center}
+.ctl select{font:inherit;font-size:.8rem;border:1px solid #a1b1a8;border-radius:6px;background:transparent;padding:4px}
+#play{min-width:92px}
+.bar h4{font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.wallet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.slot{border:1.5px dashed #b5c3b9;border-radius:8px;padding:3px 7px;display:flex;gap:6px;align-items:center;text-align:left;font-weight:400;background:transparent;min-width:0;transition:background .3s,box-shadow .3s}
+.slot b{font:italic 700 1.15rem/1 var(--serif);color:#b5c3b9}
+.slot small{font-size:.7rem;line-height:1.15;color:#93a59a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .slot.on{background:var(--t);border:1.5px solid #435b4c88}
 .slot.on b,.slot.on small{color:#1d2f27}
-.slot.live{transform:translateY(-3px);box-shadow:0 0 0 3px var(--accent)}
-.slot:hover:not(:disabled){background:var(--t);}
-
-.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.day{border-radius:10px;padding:8px 6px;text-align:center;border:1px solid var(--line);background:#f6f8f3;transition:background .35s,border-color .35s}
-.day b{display:block;font-size:.82rem}
-.day small{display:block;font-size:.7rem;color:var(--muted);min-height:1.1em}
+.slot.live{box-shadow:0 0 0 2.5px var(--accent)}
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.day{border-radius:7px;padding:2px 4px;text-align:center;border:1px solid var(--line);background:#fff;font-size:.72rem;line-height:1.25;transition:background .35s}
+.day b{display:block;font-size:.74rem}
+.day small{display:block;font-size:.64rem;color:var(--muted)}
 .day.busy{background:#eceeea;color:#8b968f}
-.day.busy small{text-decoration:line-through}
 .day.free{background:#dff3c4;border-color:#9cc777}
-.day.holiday{background:#fbe1cb;border-color:#e4a777}
-.day.holiday b{text-decoration:line-through}
-.day.answer{background:var(--deep);border-color:var(--deep);color:#fff;transform:scale(1.06)}
-.day.answer small{color:var(--lime)}
-#weeknote{font-size:.84rem;margin-top:10px}
-.reply-bubble{margin-top:10px;display:none;gap:10px;align-items:center}
-.reply-bubble.show{display:flex;animation:pop .4s forwards;opacity:0}
-.reply-bubble .avatar{width:32px;height:32px;font-size:.8rem;background:var(--lime);color:var(--deep)}
-.reply-bubble .bubble{border-radius:16px 4px 16px 16px;font-weight:600;color:var(--ink)}
+.day.holiday{background:#fbe1cb;border-color:#e4a777}.day.holiday b{text-decoration:line-through}
+.day.answer{background:var(--deep);border-color:var(--deep);color:#fff}.day.answer small{color:var(--lime)}
 
-/* tokens section */
-#tokens{padding:46px 0 10px}
-#tokens>p{max-width:760px;margin:8px 0 18px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.tab{display:flex;align-items:center;gap:8px;border-radius:10px;background:var(--card)}
+/* drawer + dialogs */
+dialog{border:1px solid #a1b19e;border-radius:14px;padding:22px;color:var(--ink);background:#f7f9f4}
+dialog::backdrop{background:#10251eaa}
+#inspect{max-width:min(460px,90vw)}
+#inspect form{text-align:right}
+#inspect h2{font:normal 1.7rem var(--serif);margin:4px 0 8px}
+#drawer{margin:0 0 0 auto;height:100dvh;max-height:100dvh;width:min(880px,100vw);max-width:100vw;border-radius:0;border:0;border-left:1px solid #a1b19e;padding:0;overflow:auto}
+.d-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 22px;background:#f7f9f4;border-bottom:1px solid var(--line)}
+.d-head .sp{flex:1}
+.d-tabs{display:flex;gap:6px}
+.d-tabs button[aria-selected=true]{background:var(--deep);color:#fff;border-color:var(--deep)}
+.d-body{padding:20px 22px 40px}
+.d-body h2{font:normal 1.8rem/1.15 var(--serif);letter-spacing:-.03em;margin:4px 0 8px}
+.d-body section>p{margin-bottom:14px}
+.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:22px}
+.badges .badge{margin:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 10px}
+.tab{display:flex;align-items:center;gap:7px;background:#fff}
 .tab[aria-selected=true]{background:var(--t);border-color:#435b4c}
-.decoder{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
-.jwt{background:#10261f;color:#d9ead7;border-radius:14px;padding:18px 20px;font:.84rem/1.7 var(--mono);overflow:auto}
-.jwt .raw{word-break:break-all;color:#8aa598;font-size:.74rem;line-height:1.5;border-bottom:1px dashed #3c5a4e;padding-bottom:12px;margin-bottom:12px}
+.decoder{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px}
+.jwt{background:#10261f;color:#d9ead7;border-radius:12px;padding:16px 18px;font:.8rem/1.7 var(--mono);overflow:auto}
+.jwt .raw{word-break:break-all;color:#8aa598;font-size:.7rem;line-height:1.5;border-bottom:1px dashed #3c5a4e;padding-bottom:10px;margin-bottom:10px}
 .raw .h{color:#ff9e9e}.raw .p{color:#c9a9ff}.raw .s{color:#7fd4ff}
-.jwt .line{display:block;border-left:3px solid transparent;padding-left:8px;margin-left:-11px;border-radius:2px;transition:background .2s}
+.jwt .line{display:block;border-left:3px solid transparent;padding-left:8px;margin-left:-11px}
 .jwt .line[data-q]{border-left-color:var(--qc)}
 .jwt .line.hl{background:#ffffff1a}
 .jwt .key{color:#ffd28a}.jwt .str{color:#bfe8a4}.jwt .numv{color:#9fd7ff}
-.claims{display:grid;gap:8px;align-content:start}
-.claim{border-left:4px solid var(--qc);background:var(--card);border-radius:4px 10px 10px 4px;padding:9px 12px;font-size:.9rem;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-.claim small{display:block;font:600 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--qc)}
-.claim code{background:#eef2ea;padding:1px 5px;border-radius:4px}
+.claims{display:grid;gap:6px;align-content:start}
+.claim{border-left:4px solid var(--qc);background:#fff;border-radius:4px 10px 10px 4px;padding:7px 11px;font-size:.86rem;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.claim small{display:block;font:600 .62rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--qc)}
 .claim.hl{background:#f3f8ec}
-.footnote{font-size:.82rem;margin-top:10px}
-
-.compare{margin-top:26px;border:1px solid #a7bbae;border-radius:14px;overflow:auto;background:var(--card)}
-.compare table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
-.compare th,.compare td{padding:10px 14px;text-align:left;border-bottom:1px solid #e1e7df}
+.footnote{font-size:.82rem;margin-top:8px}
+.compare{margin-top:20px;border:1px solid #a7bbae;border-radius:12px;overflow:auto;background:#fff}
+.compare table{border-collapse:collapse;width:100%;min-width:600px;font-size:.86rem}
+.compare th,.compare td{padding:8px 12px;text-align:left;border-bottom:1px solid #e1e7df}
 .compare thead th{background:var(--soft);font-weight:600}
-.compare thead th span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--t);font:italic 700 1rem var(--serif);margin-right:6px;border:1px solid #435b4c66}
-.compare tbody th{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.compare thead th span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:6px;background:var(--t);font:italic 700 .95rem var(--serif);margin-right:6px;border:1px solid #435b4c66}
+.compare tbody th{font:600 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .compare td.same{background:#e3f4d4;font-weight:600;color:#1f5a3f}
 .compare td.diff{background:#ece5fd;font-weight:600;color:#4b33a0}
-.compare td.app{color:var(--app);font-weight:600}
-.compare caption{caption-side:bottom;text-align:left;padding:10px 14px;font-size:.84rem;color:var(--muted)}
-
-/* notes */
-#notes{padding:40px 0 70px;max-width:940px}
-#notes h2{margin:4px 0 16px}
-details.note{border-top:1px solid #bccabe;padding:0 3px}
-details.note summary{padding:14px 4px;font-weight:600}
-details.note p,details.note ul{padding:0 5px 17px}
+.compare caption{caption-side:bottom;text-align:left;padding:8px 12px;font-size:.82rem;color:var(--muted)}
+details.note{border-top:1px solid #bccabe}
+details.note summary{padding:12px 4px;font-weight:600}
+details.note p,details.note ul{padding:0 5px 14px;margin:0}
 details.note ul{padding-left:24px}
-footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.84rem;color:var(--muted)}
+.disclaimer{font-size:.8rem;margin-top:24px}
 
-dialog{max-width:min(480px,90vw);border:1px solid #a1b19e;border-radius:14px;padding:24px;color:var(--ink);background:#f7f9f4}
-dialog::backdrop{background:#10251ecc}
-dialog form{text-align:right}
-dialog h2{margin:6px 0 12px}
-
-/* simple / expert */
-body.simple .expert-only{display:none!important}
-body:not(.simple) .simple-only{display:none!important}
-.mode{display:inline-flex;border:1px solid #a1b1a8;border-radius:30px;padding:3px;background:var(--card)}
-.mode button{border:0;border-radius:30px;padding:6px 14px;font-size:.86rem}
-.mode button[aria-pressed=true]{background:var(--deep);color:#fff}
-.modebar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px;font-size:.9rem;color:var(--muted)}
-#idea{padding:6px 0 34px}
-#idea h2{margin:4px 0 16px}
-.ideas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.idea{background:var(--card);border:1px solid #a7bbae;border-radius:14px;padding:18px 20px}
-.idea .big{font-size:2rem;line-height:1}
-.idea h3{font:normal 1.35rem/1.2 var(--serif);letter-spacing:-.03em;margin:10px 0 6px}
-.idea p{font-size:.95rem}
-.gloss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 22px;margin-top:16px;padding:14px 18px;border:1px dashed #a7bbae;border-radius:12px;font-size:.88rem}
-.gloss div{display:flex;gap:8px}
-.gloss b{white-space:nowrap}
-.gloss span{color:var(--muted)}
-.plain{font-size:1.12rem!important;line-height:1.5;color:var(--ink)!important}
-.badge{margin-top:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;background:var(--t);border:1.5px solid #435b4c88;border-radius:12px;padding:12px 16px;box-shadow:0 4px 0 #233e2b14}
-.badge .L{grid-row:span 3;font:italic 700 2.6rem/1 var(--serif)}
-.badge div{font-size:.92rem}.badge div small{font:600 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7;margin-right:6px}
-.why{margin-top:12px;padding:10px 14px;border-left:4px solid var(--accent);background:#fdf3ea;border-radius:4px 10px 10px 4px;font-size:.92rem}
-.badges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.badges .badge{margin:0}
-@media(max-width:900px){.ideas,.gloss{grid-template-columns:minmax(0,1fr)}.badges{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:1080px){
- .tour{grid-template-columns:minmax(0,1fr)}
- .panel{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
- .panel .card:first-child{grid-column:1/-1}
- .pane{max-height:52vh}
+@media(max-width:980px){
+ .intro{grid-template-columns:1fr}
+ .bar{grid-template-columns:1fr 1fr}
+ .bar .ctl{grid-column:1/-1}
+ .ideas{grid-template-columns:1fr}
+ .decoder{grid-template-columns:minmax(0,1fr)}
+ .badges{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:760px){
- .hero{grid-template-columns:1fr;padding:24px 0 16px}
- .deck{transform:scale(.8);transform-origin:left center;margin:0;height:160px}
+ body{overflow:auto;height:auto;display:block}
+ .stage{height:72vh}
+ .top .hide-s{display:none}
+ .brand{font-size:1.1rem}
  .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
- .panel{grid-template-columns:minmax(0,1fr)}
- .decoder{grid-template-columns:minmax(0,1fr)}
- .hero>div{min-width:0}
+ #callout{position:fixed;left:8px!important;right:8px;top:auto!important;bottom:8px;width:auto!important}
+ #callout:before{display:none}
+ #callout .body{max-height:34vh}
+ .bar{grid-template-columns:1fr}
  .qa{grid-template-columns:1fr}
- nav{gap:12px}nav a{font-size:.82rem}
- .speed{display:none}
 }
 @media(prefers-reduced-motion:reduce){
  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
- .checks li,.reply-bubble.show{opacity:1}
+ .checks li{opacity:1}
 }
 </style>
 </head>
-<body class="simple">
-<header><div class="wrap nav"><b class="brand"><span class="logo" aria-hidden="true">◈</span> Identity Atlas</b>
-<nav><a href="#tour">Diagram</a><a href="#tokens">Tokens</a><a href="#idea" class="simple-only">The idea</a><a href="#notes" class="expert-only">Field notes</a><a href="https://github.com/larswillrich/follow-the-token">GitHub</a></nav></div></header>
+<body>
 
-<main class="wrap">
-<section class="hero">
- <div>
-  <div class="eyebrow">Microsoft Entra · OAuth 2.0 · On-behalf-of · Agent ID</div>
-  <h1>Follow the <em>token.</em></h1>
-  <p>Maya asks an AI assistant a simple question. To answer, the assistant needs <b>her calendar</b> and the <b>company’s holiday list</b>. Follow the digital “badges” that make this possible — and see why every door needs its own badge.</p>
-  <div class="ask"><div class="avatar" aria-hidden="true">M</div><div class="bubble">“Which morning is free next week, taking company holidays into account?”<small>Maya · fictional user</small></div></div>
-  <div class="legend" aria-label="Legend">
-   <span><i></i>Delegated — on behalf of Maya</span>
-   <span><i class="app"></i>App-only — as the agent itself</span>
-   <span><i class="reply"></i>Reply</span>
-  </div>
- </div>
- <div class="deck" id="deck" aria-label="The four tokens"></div>
-</section>
+<div class="top">
+ <span class="brand"><span class="logo" aria-hidden="true">◈</span>Follow the <em>token</em></span>
+ <span class="sp"></span>
+ <div class="mode" role="group" aria-label="Explanation level"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="expert" aria-pressed="false">Expert</button></div>
+ <button class="link" data-drawer="tokens">Tokens</button>
+ <button class="link hide-s" data-drawer="notes">Field notes</button>
+ <a class="link hide-s" href="https://github.com/larswillrich/follow-the-token">GitHub</a>
+</div>
 
-<section id="idea" aria-label="The idea in 30 seconds">
- <div class="eyebrow">Start here</div>
- <h2>The idea in 30 seconds</h2>
- <div class="ideas">
-  <div class="idea"><div class="big">🎫</div><h3>Every door needs its own badge</h3><p>Entra is the badge office. A badge (an <i>access token</i>) only opens the one service it was printed for. Maya’s badge for the gateway does not open her calendar.</p></div>
-  <div class="idea"><div class="big">🔁</div><h3>Swap the badge, don’t pass it on</h3><p>When the gateway and then the assistant carry Maya’s request onward, they go back to the badge office and swap her badge for a new one for the next door. Maya’s name stays on it. This is <b>on-behalf-of</b>.</p></div>
-  <div class="idea"><div class="big">🤖</div><h3>Two kinds of badges</h3><p>For <b>Maya’s</b> calendar the assistant uses a badge <i>“for Maya”</i>. For the <b>company’s</b> holiday list it uses its <b>own</b> staff badge — no Maya on it. That is <b>app-only</b> access with an <b>Agent Identity</b>.</p></div>
- </div>
- <div class="gloss">
-  <div><b>Token</b><span>= badge</span></div>
-  <div><b>Entra</b><span>= badge office</span></div>
-  <div><b>Gateway</b><span>= front desk, single entrance</span></div>
-  <div><b>Audience</b><span>= the door a badge opens</span></div>
-  <div><b>OBO</b><span>= swap a badge on Maya’s behalf</span></div>
-  <div><b>Agent Identity</b><span>= the assistant’s own staff ID</span></div>
- </div>
-</section>
-
-<section id="tour" aria-label="Interactive sequence diagram">
- <div class="toolbar">
-  <div><h2>Sequence diagram</h2><p>Press <b>Next →</b> (or <kbd>→</kbd>) and follow the badges. <b>▶ Play</b> runs the tour by itself.</p></div>
-  <div class="controls">
-   <div class="mode" role="group" aria-label="Explanation level"><button data-mode="simple" aria-pressed="true">Simple</button><button data-mode="expert" aria-pressed="false">Expert</button></div>
-   <button id="reset" title="Restart (Home)">↺ Restart</button>
-   <button id="prev" title="Previous (←)">← Prev</button>
-   <span id="counter" role="status"></span>
-   <button id="next" title="Next (→)">Next →</button>
-   <button id="play" title="Play / pause (Space)">▶ Play</button>
-   <label class="speed">Speed <select id="speed"><option value="6000">Slow</option><option value="4200" selected>Normal</option><option value="2600">Fast</option></select></label>
-  </div>
- </div>
+<div class="intro">
+ <div class="ask"><div class="avatar" aria-hidden="true">M</div>
+  <p><b>“Which morning is free next week, taking company holidays into account?”</b>
+  <small id="introtext"></small></p></div>
  <div class="phases" id="phases"></div>
- <div class="tour">
-  <div class="board"><div class="pane" id="pane" tabindex="0" aria-label="Sequence diagram, scroll to explore all participants and messages"><div class="paper" id="paper"><div id="lanes"></div><div id="arrows"></div></div></div></div>
-  <div class="panel">
-   <div class="card" id="scene" aria-live="polite"></div>
-   <div class="card"><h4><span>Token wallet</span><span id="walletnote"></span></h4><div class="wallet" id="wallet"></div></div>
-   <div class="card"><h4><span>Maya’s week · mornings</span></h4><div class="week" id="week"></div><p id="weeknote"></p>
-    <div class="reply-bubble" id="answer"><div class="bubble">Wednesday morning is free.</div><div class="avatar" aria-hidden="true">AI</div></div></div>
+</div>
+
+<main class="stage" id="stage">
+ <div class="paper" id="paper">
+  <div class="band" style="--l:1;--bc:#fff6d666"></div>
+  <div class="band focus" id="focusA"></div><div class="band focus" id="focusB"></div>
+  <div id="lanes"></div>
+  <div id="arrows"></div>
+  <div id="callout" role="region" aria-live="polite" aria-label="Step explanation"></div>
+ </div>
+ <div id="welcome">
+  <div class="w-card">
+   <div class="eyebrow">Interactive guide · 16 steps · about 3 minutes</div>
+   <h2 id="w-title"></h2>
+   <p id="w-text"></p>
+   <div class="ideas" id="ideas"></div>
+   <div class="w-foot">
+    <button class="primary" data-go="start">Start the tour →</button>
+    <span class="legend"><span><i></i>for Maya (delegated)</span><span><i class="app"></i>as the agent (app-only)</span><span><i class="reply"></i>reply</span></span>
+   </div>
   </div>
  </div>
-</section>
-
-<section id="tokens" aria-label="Inside the tokens">
- <div class="simple-only">
-  <div class="eyebrow">Summary</div>
-  <h2>The four badges</h2>
-  <p>Maya’s name is on A, B and C — each one opens a different door. Badge D belongs to the assistant itself. Switch to <b>Expert</b> to look inside the real token format.</p>
-  <div class="badges" id="badges" style="margin-top:16px"></div>
- </div>
- <div class="expert-only">
- <div class="eyebrow">Decoded</div>
- <h2>Inside the tokens</h2>
- <p>Every access token answers the same questions in its claims. Pick a token and hover a claim to see what it proves. Values are illustrative placeholders — never paste real tokens into a website.</p>
- <div class="tabs" id="tabs" role="tablist"></div>
- <div class="decoder"><div class="jwt" id="jwt"></div><div class="claims" id="claims"></div></div>
- <div class="compare"><table id="compare"></table></div>
- </div>
-</section>
-
-<section id="notes" class="expert-only"><div class="eyebrow">Reference</div><h2>Field notes</h2><div id="refs"></div></section>
 </main>
-<footer><div class="wrap">Educational simulation. It signs no one in, requests no tokens and calls no APIs. Maya, her calendar, the holidays, the Holiday API and the custom permissions are fictional. · <a href="https://github.com/larswillrich/follow-the-token">Source &amp; written guide</a></div></footer>
+
+<div class="bar">
+ <div class="ctl">
+  <button data-go="restart" title="Restart (Home)" aria-label="Restart">↺</button>
+  <button id="play" title="Play / pause (Space)">▶ Play</button>
+  <select id="speed" aria-label="Speed"><option value="6500">Slow</option><option value="4500" selected>Normal</option><option value="2800">Fast</option></select>
+ </div>
+ <div><h4 id="wallet-h">Badges issued</h4><div class="wallet" id="wallet"></div></div>
+ <div><h4>Maya’s week · mornings</h4><div class="week" id="week"></div></div>
+</div>
 
 <dialog id="inspect"><form method="dialog"><button aria-label="Close">Close</button></form><div id="info"></div></dialog>
+
+<dialog id="drawer" aria-label="Details">
+ <div class="d-head">
+  <div class="d-tabs" role="tablist"><button data-dtab="tokens" role="tab">The four tokens</button><button data-dtab="notes" role="tab">Field notes</button></div>
+  <span class="sp"></span><form method="dialog"><button>Close ✕</button></form>
+ </div>
+ <div class="d-body">
+  <section id="d-tokens">
+   <div class="eyebrow">Summary</div>
+   <h2>The four tokens</h2>
+   <p>Maya is on A, B and C — each one opens a different API. D belongs to the agent itself.</p>
+   <div class="badges" id="badges"></div>
+   <div class="eyebrow">Decoded · illustrative</div>
+   <h2>Inside the tokens</h2>
+   <p>Every access token answers the same questions in its claims. Hover a claim to see what it proves. Values are placeholders — never paste real tokens into a website.</p>
+   <div class="tabs" id="tabs" role="tablist"></div>
+   <div class="decoder"><div class="jwt" id="jwt"></div><div class="claims" id="claims"></div></div>
+   <div class="compare"><table id="compare"></table></div>
+  </section>
+  <section id="d-notes" hidden>
+   <div class="eyebrow">Reference</div>
+   <h2>Field notes</h2>
+   <div id="refs"></div>
+  </section>
+  <p class="disclaimer">Educational simulation. It signs no one in, requests no tokens and calls no APIs. Maya, her calendar, the holidays, the Holiday API and the custom permissions are fictional.</p>
+ </div>
+</dialog>
 
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* ================= data ================= */
 const lanes=[
  {name:'User app',icon:'▢',role:'Client'},
  {name:'Gateway',icon:'⇆',role:'API gateway'},
@@ -370,16 +346,24 @@ const actors={
  'Graph':'Microsoft Graph serves Maya’s calendar according to her own access and the delegated calendar permission.',
  'Holiday API':'A fictional, Entra-protected business-data service returns company holiday dates to applications assigned its read role. It never sees Maya.'
 };
+const simpleActors={
+ 'User app':'The app Maya uses. It logs her in and asks the question for her.',
+ 'Gateway':'The single front entrance. Every request comes in here first; the front desk checks the badge and sends the request to the right place.',
+ 'Entra':'Microsoft’s badge office. It knows who everyone is and prints every badge — each one valid for exactly one door.',
+ 'Agent API':'The AI assistant. It works out the answer and fetches what it needs — sometimes for Maya, sometimes in its own name.',
+ 'Graph':'Microsoft’s service that holds Maya’s calendar. It only shows what Maya herself may see.',
+ 'Holiday API':'A (fictional) company service with the list of public holidays. It doesn’t know Maya at all.'
+};
 const Q=[['who','Who is calling?'],['behalf','On whose behalf?'],['api','For which API?'],['decide','Who decides?']];
 const tokens={
- A:{access:'Delegated',aud:'Gateway API',client:'User app',subject:'Maya',perm:'Gateway.Invoke',color:'var(--tA)',holder:'User app',
+ A:{access:'Delegated',aud:'Gateway API',client:'User app',subject:'Maya',perm:'Gateway.Invoke',color:'var(--tA)',
   payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<gateway-api-client-id>',azp:'<user-app-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Gateway.Invoke',iat:1764500000,exp:1764503900,ver:'2.0'}},
- B:{access:'Delegated (OBO)',aud:'Agent API · blueprint client ID',client:'Gateway',subject:'Maya',perm:'Agent.Invoke',color:'var(--tB)',holder:'Gateway',
+ B:{access:'Delegated (OBO)',aud:'Agent API · blueprint client ID',client:'Gateway',subject:'Maya',perm:'Agent.Invoke',color:'var(--tB)',
   payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<agent-blueprint-client-id>',azp:'<gateway-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Agent.Invoke',iat:1764500004,exp:1764503904,ver:'2.0'}},
- C:{access:'Delegated (OBO)',aud:'Microsoft Graph',client:'Agent Identity',subject:'Maya',perm:'Calendars.Read',color:'var(--tC)',holder:'Agent',
+ C:{access:'Delegated (OBO)',aud:'Microsoft Graph',client:'Agent Identity',subject:'Maya',perm:'Calendars.Read',color:'var(--tC)',
   payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'https://graph.microsoft.com',azp:'<agent-identity-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Calendars.Read',iat:1764500007,exp:1764503907},
   note:'Graph tokens belong to Graph: the agent forwards C but should not parse or validate it.'},
- D:{access:'App-only',aud:'Holiday API',client:'Agent Identity',subject:'Agent Identity',perm:'Holidays.Read.All',color:'var(--tD)',holder:'Agent',
+ D:{access:'App-only',aud:'Holiday API',client:'Agent Identity',subject:'Agent Identity',perm:'Holidays.Read.All',color:'var(--tD)',
   payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<holiday-api-client-id>',azp:'<agent-identity-client-id>',oid:'<agent-identity-object-id>',sub:'<agent-identity-object-id>',roles:['Holidays.Read.All'],idtyp:'app',iat:1764500011,exp:1764503911,ver:'2.0'},
   note:'No name, no scp, no Maya: the holiday service only learns which agent is calling.'}
 };
@@ -397,7 +381,6 @@ const claimInfo={
  exp:['decide','Expires','Validators reject the token after this moment; libraries cache and reuse it until then.'],
  ver:['decide','Token version','Entra v2.0 access token format.']
 };
-
 // [from,to,label,token,reply,detail,path,questions,checks,request]
 const messages=[
  [0,2,'Sign in',null,false,'Maya signs in through the user app. The app requests delegated access to the gateway. This arrow summarizes the interactive sign-in flow.','del',
@@ -439,37 +422,34 @@ const messages=[
 ];
 const simple={
  roles:['Maya’s app','Front desk','Badge office','AI assistant','Calendar','Holiday list'],
- badge:{A:['Gateway','Maya'],B:['AI assistant','Maya'],C:['Calendar (Graph)','Maya'],D:['Holiday list','the assistant itself']},
- phases:[['Question reaches the assistant','Badge A → swapped for B'],['Read Maya’s calendar','for Maya · badge C'],['Check holidays','as the assistant · badge D'],['Answer','back to Maya']],
+ badge:{A:['Gateway (front desk)','Maya'],B:['AI assistant','Maya'],C:['Calendar (Graph)','Maya'],D:['Holiday list','the assistant itself']},
+ phases:['Question reaches the assistant','Read Maya’s calendar','Check holidays','Answer'],
  steps:[
-  ['Log in','Maya logs in. Her app asks the badge office (Entra) for a badge that opens the front desk (the gateway).'],
-  ['Badge A','The badge office hands out badge A.',null],
-  ['Ask (badge A)','The app sends Maya’s question to the front desk and shows badge A. The front desk checks it and sees: this question is for the AI assistant.'],
-  ['Swap A → B','Badge A only opens the front desk. So the front desk goes back to the badge office: “Here is Maya’s badge — please give me one for the assistant.”','This swap is called <b>on-behalf-of</b>: the front desk acts for Maya, but proves who <i>it</i> is too.'],
-  ['Badge B','The badge office checks that the front desk may do this and hands out badge B.'],
-  ['Forward (badge B)','The front desk passes the question to the assistant with badge B. Badge A stays behind. The assistant decides it needs two things: Maya’s calendar and the holiday list.'],
-  ['Swap B → C','Same trick again: the assistant swaps badge B for a badge that opens the calendar. It shows its own staff ID (its Agent Identity) to do so.'],
-  ['Badge C','Badge C: opens the calendar — still for Maya, and only for reading.','Maya’s name has now travelled through three badges — A, B and C — without anyone handing on her password or her original badge.'],
-  ['Read calendar (C)','The assistant shows badge C to the calendar service. It only shows what Maya herself is allowed to see.'],
-  ['Tue + Wed free','The calendar answers: Tuesday and Wednesday morning are free.'],
-  ['Ask for own badge','The holiday list is not Maya’s — it belongs to the whole company. So the assistant asks for a badge in its <b>own</b> name. Maya is not part of this request.','This is <b>app-only</b> access: no user, just the assistant and its own permission.'],
-  ['Badge D','Badge D: opens the holiday list — for the assistant itself.'],
-  ['Read holidays (D)','The assistant shows badge D. The holiday list sees only the assistant, not Maya.','Because the holiday list can’t see Maya, the <b>assistant</b> must check beforehand that Maya is allowed to ask this.'],
+  ['Log in','Maya logs in. Her app asks the <b>badge office</b> (Entra) for a badge that opens the <b>front desk</b> (the API gateway).','A <b>token</b> is like a visitor badge: it says who you are and which door it opens.'],
+  ['Badge A','The badge office hands out badge A. It opens only the front desk — and Maya’s name is on it.'],
+  ['Ask with badge A','The app sends Maya’s question to the front desk and shows badge A. The front desk checks the badge and sees: this question is for the AI assistant.','The gateway sits <b>in the middle</b>: every request comes in through this one entrance.'],
+  ['Swap A → B','Badge A only opens the front desk. So the front desk goes back to the badge office: “Here is Maya’s badge — please give me one for the assistant.”','This swap is called <b>on-behalf-of (OBO)</b>: the front desk acts for Maya, but must also prove who <i>it</i> is.'],
+  ['Badge B','The badge office checks that the front desk is allowed to do this — and hands out badge B: opens the assistant, still for Maya.'],
+  ['Forward with badge B','The front desk passes the question to the assistant with badge B. Badge A stays behind. The assistant decides it needs two things: Maya’s calendar and the holiday list.'],
+  ['Swap B → C','Same trick again: the assistant swaps badge B for a badge that opens the calendar. To do so it shows its own staff ID — its <b>Agent Identity</b>.','An <b>Agent Identity</b> is the AI assistant’s own identity in Entra — so it can be controlled and audited like an employee.'],
+  ['Badge C','Badge C opens the calendar — still for Maya, and only for reading.','Maya’s name has now travelled through three badges — A, B and C — without anyone passing on her password or her original badge.'],
+  ['Read calendar','The assistant shows badge C to the calendar service. It only shows what Maya herself is allowed to see.'],
+  ['Tue + Wed free','The calendar answers: Tuesday and Wednesday morning are free. (See Maya’s week at the bottom.)'],
+  ['Ask for its own badge','The holiday list is not Maya’s — it belongs to the whole company. So the assistant asks for a badge in its <b>own</b> name. Maya is not part of this request.','This is <b>app-only</b> access: no user, just the assistant and its own permission.'],
+  ['Badge D','Badge D opens the holiday list — for the assistant itself. No Maya on it.'],
+  ['Read holidays','The assistant shows badge D. The holiday list sees only the assistant, not Maya.','Because the holiday list can’t see Maya, the <b>assistant</b> must check beforehand that Maya is allowed to ask this.'],
   ['Tue is a holiday','The holiday list answers: Tuesday is a company holiday.'],
   ['Answer: Wednesday','The assistant combines both answers: only Wednesday morning is really free.'],
   ['Show answer','The front desk shows Maya the answer: “Wednesday morning is free.” Every badge stays with whoever used it.']
  ]
 };
-let mode=new URLSearchParams(location.search).get('mode')==='expert'?'expert':'simple';
 const phases=[
- {name:'Reach the agent',sub:'Sign-in · gateway OBO · A → B',from:0,to:5,c:'var(--del)'},
- {name:'On behalf of Maya',sub:'Agent OBO · B → C · Graph',from:6,to:9,c:'#1f7a8c'},
- {name:'As the agent',sub:'Client credentials · D · Holiday API',from:10,to:13,c:'var(--app)'},
- {name:'Answer',sub:'Back through the gateway',from:14,to:15,c:'var(--accent)'}
+ {name:'Reach the agent',from:0,to:5,c:'var(--del)'},
+ {name:'On behalf of Maya',from:6,to:9,c:'#1f7a8c'},
+ {name:'As the agent',from:10,to:13,c:'var(--app)'},
+ {name:'Answer',from:14,to:15,c:'var(--accent)'}
 ];
 const issuedAt={A:1,B:4,C:7,D:11};
-const holderText={A:'held by User app',B:'held by Gateway',C:'held by Agent',D:'held by Agent'};
-
 const notes=[
  ['What does each receiving API validate?','API middleware verifies the signature with trusted Entra public keys, the issuer and tenant, the intended audience, and the validity period. It then checks delegated scopes or application roles and business authorization. The language model does not perform these checks. Signature verification uses public keys. A confidential backend uses its own credential to acquire tokens. An ordinary bearer API call over TLS needs no additional private-key proof.'],
  ['How does the Agent Identity blueprint fit in?','An Agent Identity is a special Entra service principal representing the acting agent and its permissions in policy and audit. It adds no server hop. The blueprint supplies protocol configuration and credentials. For hosted multi-instance OBO, B must target the blueprint client ID. The blueprint authenticates and obtains an intermediate token T1 bound to the selected child. The child presents T1 as its client assertion and B as its user assertion to request C. To request D, the child uses its client assertion without B. In this hosted OBO model, configure inheritable delegated permissions and admin consent on the blueprint. A single-instance agent shares the blueprint client ID and authenticates directly without that intermediate step.'],
@@ -487,172 +467,215 @@ const sources=[
  ['Access tokens','https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens'],
  ...[7519,6750,7523,8693].map(n=>['RFC '+n,'https://www.rfc-editor.org/rfc/rfc'+n+'.html'])
 ];
-
-/* ---------- static rendering ---------- */
-const chip=t=>'<span class="chip" style="--t:'+tokens[t].color+'">'+t+'</span>';
-$('deck').innerHTML=Object.entries(tokens).map(([k,t],i)=>'<button class="ticket" style="--i:'+i+';--t:'+t.color+'" data-decode="'+k+'"><small>'+t.access+'</small><strong>'+k+'</strong><i>→ '+t.aud.split(' ·')[0]+'</i></button>').join('');
-$('paper').insertAdjacentHTML('afterbegin','<div class="band" style="--l:1;--bc:#fff6d655"></div><div class="band" style="--l:3;--bc:#efe9ff55"></div>');
-const pos=l=>(l+.5)/lanes.length*100;
-const S=()=>mode==='simple';
-const labelOf=i=>S()?simple.steps[i][0]:messages[i][2];
-const badgeHtml=k=>'<div class="badge" style="--t:'+tokens[k].color+'"><span class="L">'+k+'</span><div><small>Opens</small>'+simple.badge[k][0]+'</div><div><small>For</small>'+simple.badge[k][1]+'</div><div><small>Printed by</small>Entra (badge office)</div></div>';
-function renderDiagram(){
- document.body.classList.toggle('simple',S());
- document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- $('phases').innerHTML=phases.map((p,i)=>'<button class="phase" style="--pc:'+p.c+'" data-phase="'+i+'"><span class="n">'+(S()?'Part '+(i+1):String(p.from+1).padStart(2,'0')+'–'+String(p.to+1).padStart(2,'0'))+'</span><b>'+(S()?simple.phases[i][0]:p.name)+'</b><small>'+(S()?simple.phases[i][1]:p.sub)+'</small><span class="fill"></span></button>').join('');
- $('lanes').innerHTML=lanes.map((l,j)=>'<button data-actor="'+l.name+'"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+(S()?simple.roles[j]:l.role)+'</small></button>').join('');
- $('arrows').innerHTML=messages.map(([from,to,,token,reply,,path],i)=>{
-  const start=pos(Math.min(from,to)), span=Math.abs(from-to)/lanes.length*100;
-  return '<button class="message '+path+'" data-index="'+i+'" aria-label="Message '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+labelOf(i)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+labelOf(i)+'</span></span></button>';
- }).join('');
- $('wallet').innerHTML=Object.keys(tokens).map(k=>'<button class="slot" data-decode="'+k+'" style="--t:'+tokens[k].color+'"><b>'+k+'</b><small class="h">not issued</small><small>'+(S()?'opens '+simple.badge[k][0]:tokens[k].perm)+'</small></button>').join('');
-}
-function setMode(m){mode=m;const u=new URL(location.href);if(m==='expert')u.searchParams.set('mode','expert');else u.searchParams.delete('mode');history.replaceState(null,'',u);renderDiagram();selectMessage(current,false);}
-$('badges').innerHTML=Object.keys(tokens).map(badgeHtml).join('');
-renderDiagram();
-const days=['Mon','Tue','Wed','Thu','Fri'];
-$('week').innerHTML=days.map(d=>'<div class="day"><b>'+d+'</b><small>?</small></div>').join('');
-$('refs').innerHTML=notes.map(([q,a])=>'<details class="note"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<details class="note"><summary>Primary sources and protocol references</summary><ul>'+sources.map(([t,u])=>'<li><a href="'+u+'">'+t+'</a></li>').join('')+'</ul></details>';
-
-/* token decoder */
-const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
-function renderDecoder(k){
- const t=tokens[k];
- $('tabs').innerHTML=Object.keys(tokens).map(x=>'<button class="tab" role="tab" aria-selected="'+(x===k)+'" data-decode="'+x+'" style="--t:'+tokens[x].color+'">'+chip(x)+tokens[x].access+'</button>').join('');
- const header={typ:'JWT',alg:'RS256',kid:'<entra-signing-key-id>'};
- const raw='<span class="h">'+b64(JSON.stringify(header)).slice(0,36)+'</span>.<span class="p">'+b64(JSON.stringify(t.payload)).slice(0,120)+'…</span>.<span class="s">'+'signature-by-entra'+'</span>';
- const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
- const val=v=>Array.isArray(v)?'[ '+v.map(x=>'<span class="str">"'+esc(x)+'"</span>').join(', ')+' ]':typeof v==='number'?'<span class="numv">'+v+'</span>':'<span class="str">"'+esc(v)+'"</span>';
- const lines=Object.entries(t.payload).map(([c,v])=>{const q=(claimInfo[c]||[])[0];return '<span class="line"'+(q?' data-q="'+q+'" style="--qc:var(--q-'+q+')"':'')+' data-claim="'+c+'">  <span class="key">"'+c+'"</span>: '+val(v)+',</span>';});
- $('jwt').innerHTML='<div class="raw">'+raw+'</div><span class="c" style="color:#8aa598"># payload of token '+k+' (decoded, illustrative)</span><br>{<br>'+lines.join('')+'}';
- const show=['iss','aud','azp','oid','scp','roles','idtyp','exp'].filter(c=>c in t.payload);
- $('claims').innerHTML=show.map(c=>{const [q,title,txt]=claimInfo[c];const qt=(Q.find(x=>x[0]===q)||[,q==='perm'?'With which permission?':''])[1];
-  return '<div class="claim" data-claim="'+c+'" style="--qc:var(--q-'+q+')"><small>'+qt+'</small><b><code>'+c+'</code> · '+title+'</b><br>'+txt+'</div>';}).join('')+(t.note?'<p class="footnote">'+t.note+'</p>':'');
-}
-const hl=(c,on)=>document.querySelectorAll('[data-claim="'+c+'"]').forEach(e=>e.classList.toggle('hl',on));
-['jwt','claims'].forEach(id=>{$(id).addEventListener('mouseover',e=>{const el=e.target.closest('[data-claim]');document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(el)hl(el.dataset.claim,true);});});
-
-/* comparison table */
-const rows=[['Access','access'],['Acting client','client'],['On behalf of','subject'],['Audience','aud'],['Permission','perm']];
-$('compare').innerHTML='<thead><tr><th></th>'+Object.keys(tokens).map(k=>'<th><span style="--t:'+tokens[k].color+'">'+k+'</span>'+tokens[k].access+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([n,f])=>'<tr><th>'+n+'</th>'+Object.keys(tokens).map(k=>{let cls='';if(f==='subject')cls=tokens[k].subject==='Maya'?'same':'diff';if(f==='access'&&k==='D')cls='app';return '<td class="'+cls+'">'+(f==='perm'?'<code>'+tokens[k][f]+'</code>':tokens[k][f])+'</td>';}).join('')+'</tr>').join('')+'</tbody><caption>Maya survives every exchange from A to C — acting client, audience and permission change at each hop. D represents the agent itself.</caption>';
-
-/* ---------- stepping ---------- */
-let current=0,timer=null;
-const simpleActors={
- 'User app':'The app Maya uses. It logs her in and asks the question for her.',
- 'Gateway':'The single front entrance. Every request comes in here first; the front desk checks the badge and sends the request to the right place.',
- 'Entra':'Microsoft’s badge office. It knows who everyone is and prints every badge — each one valid for exactly one door.',
- 'Agent API':'The AI assistant. It works out the answer and fetches what it needs — sometimes for Maya, sometimes in its own name.',
- 'Graph':'Microsoft’s service that holds Maya’s calendar. It only shows what Maya herself may see.',
- 'Holiday API':'A (fictional) company service with the list of public holidays. It doesn’t know Maya at all.'
+const welcome={
+ simple:['How does an AI assistant get access — for Maya, and for itself?','Maya asks an AI assistant a question. To answer, the assistant needs <b>her calendar</b> and the <b>company’s holiday list</b>. Behind the scenes, digital badges are printed, checked and swapped — through a front desk in the middle. Follow them step by step.',
+  [['🎫','Every door needs its own badge','Entra is the badge office. A badge (an <i>access token</i>) opens only the one service it was printed for.'],
+   ['🔁','Swap the badge, don’t pass it on','Front desk and assistant trade Maya’s badge for a new one for the next door. Her name stays on it: <b>on-behalf-of</b>.'],
+   ['🤖','Two kinds of badges','Maya’s calendar: a badge <i>for Maya</i>. Company holidays: the assistant’s <b>own</b> badge — <b>app-only</b>, via its <b>Agent Identity</b>.']]],
+ expert:['Entra on-behalf-of and app-only access through a gateway and an Agent Identity','16 messages, 4 access tokens. Watch who acts, on whose behalf, for which audience — and who validates. Each step shows the guiding questions, the API’s checks and the illustrative token request.',
+  [['A → B','Gateway OBO','The gateway authenticates as itself and exchanges A (user assertion) for B, audience = agent blueprint.'],
+   ['B → C','Agent OBO','The Agent Identity (T1 client assertion) exchanges B for a delegated Graph token C — Maya stays the subject.'],
+   ['D','Client credentials','No user assertion: app-only D with an assigned application role. The agent must authorize Maya itself.']]]
 };
-function openActor(name){const j=lanes.findIndex(l=>l.name===name);$('info').innerHTML='<div class="eyebrow">'+(S()?simple.roles[j]:lanes[j].role)+'</div><h2>'+name+'</h2><p>'+(S()?simpleActors[name]:actors[name])+'</p>';$('inspect').showModal();}
-function decode(k){renderDecoder(k);$('tokens').scrollIntoView({behavior:reduced?'auto':'smooth'});}
+
+/* ================= state ================= */
+let mode=new URLSearchParams(location.search).get('mode')==='expert'?'expert':'simple';
+let current=-1,timer=null;
+const S=()=>mode==='simple';
+const N=messages.length;
+const pos=l=>(l+.5)/lanes.length*100;
+const chip=t=>'<span class="chip" style="--t:'+tokens[t].color+'">'+t+'</span>';
+const labelOf=i=>S()?simple.steps[i][0]:messages[i][2];
+const roleOf=j=>S()?simple.roles[j]:lanes[j].role;
+const badgeHtml=k=>'<div class="badge" style="--t:'+tokens[k].color+'"><span class="L">'+k+'</span><div><small>Opens</small>'+simple.badge[k][0]+'</div><div><small>For</small>'+simple.badge[k][1]+'</div><div><small>Printed by</small>Entra</div></div>';
+
+/* ================= render ================= */
+function render(){
+ document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
+ $('introtext').innerHTML=S()?'Maya asks an AI assistant. Follow the digital badges (<i>tokens</i>) through a front desk (API gateway) to the assistant, her calendar and the company holiday list.':'Microsoft Entra on-behalf-of (OBO) and app-only access through an API gateway and an Agent Identity — 16 messages, 4 tokens.';
+ $('phases').innerHTML=phases.map((p,i)=>'<button class="phase" style="--pc:'+p.c+'" data-phase="'+i+'"><span class="n">PART '+(i+1)+' · '+(p.from+1)+'–'+(p.to+1)+'</span><b>'+(S()?simple.phases[i]:p.name)+'</b><span class="fill"></span></button>').join('');
+ $('lanes').innerHTML=lanes.map((l,j)=>'<button data-actor="'+j+'" title="What is this?"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+roleOf(j)+'</small></button>').join('');
+ $('arrows').innerHTML=messages.map(([from,to,,token,reply,,path],i)=>{
+  const start=pos(Math.min(from,to)),span=Math.abs(from-to)/lanes.length*100;
+  return '<button class="message '+path+'" data-index="'+i+'" aria-label="Step '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+labelOf(i)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+labelOf(i)+'</span></span></button>';
+ }).join('');
+ $('wallet-h').textContent=S()?'Badges issued':'Tokens issued';
+ $('wallet').innerHTML=Object.keys(tokens).map(k=>'<button class="slot" data-decode="'+k+'" style="--t:'+tokens[k].color+'"><b>'+k+'</b><small class="h">not yet</small></button>').join('');
+ $('week').innerHTML=['Mon','Tue','Wed','Thu','Fri'].map(d=>'<div class="day"><b>'+d+'</b><small>?</small></div>').join('');
+ const w=welcome[mode];
+ $('w-title').textContent=w[0];$('w-text').innerHTML=w[1];
+ $('ideas').innerHTML=w[2].map(([b,h,p])=>'<div class="idea"><div class="big">'+b+'</div><h3>'+h+'</h3><p>'+p+'</p></div>').join('');
+}
+
+function calloutHtml(i){
+ const [from,to,,token,reply,detail,path,qs,checks,req]=messages[i];
+ const tag='<span class="tag '+(reply?'reply':path)+'">'+(reply?(S()?'Answer':'Reply'):path==='app'?(S()?'As the assistant':'App-only'):(S()?'For Maya':'Delegated'))+'</span>';
+ const route='<span class="c-route">'+(S()?simple.roles[from]+' → '+simple.roles[to]:lanes[from].name+' → '+lanes[to].name)+'</span>';
+ let h='<div class="c-head">'+tag+route+'</div><div class="body"><h3>'+(token?chip(token)+' ':'')+labelOf(i)+'</h3>';
+ if(S()){
+  const [,txt,why]=simple.steps[i];
+  h+='<p class="txt">'+txt+'</p>';
+  if(token&&issuedAt[token]===i)h+=badgeHtml(token);
+  if(why)h+='<div class="why">'+why+'</div>';
+ }else{
+  h+='<p class="txt">'+detail+'</p>';
+  if(qs)h+='<div class="qa">'+qs.map((a,j)=>'<div class="q" style="--qc:var(--q-'+Q[j][0]+')"><small>'+Q[j][1]+'</small>'+a+'</div>').join('')+'</div>';
+  if(checks)h+='<div class="checks-title">'+lanes[to].name+' checks</div><ul class="checks">'+checks.map((c,k)=>'<li style="--k:'+k+'" class="'+(c.warn?'warn':'')+'">'+(c.t||c)+'</li>').join('')+'</ul>';
+  if(req)h+='<details class="req"><summary>'+(to===2?'Token request':'HTTP request')+' (illustrative)</summary><pre>'+req+'</pre></details>';
+ }
+ if(i===N-1){
+  h+='<div class="why" style="border-color:var(--del);background:#eef7e6"><b>'+(S()?'That’s the whole story.':'Recap.')+'</b> '+(S()?'Three badges carried Maya’s name (A, B, C), each for a different door. One badge (D) belonged to the assistant itself.':'A, B and C are delegated — Maya is the subject throughout; D is app-only for the Agent Identity.')+'</div><div class="mini-badges">'+Object.keys(tokens).map(badgeHtml).join('')+'</div>';
+ }
+ h+='<div class="dots">'+messages.map((_,j)=>'<i class="'+(j<=i?'done':'')+'"></i>').join('')+'</div></div>';
+ h+='<div class="c-nav"><span class="count">STEP '+(i+1)+' / '+N+'</span><button data-go="prev"'+(i===0?' disabled':'')+'>← Back</button>'+(i===N-1?'<button data-drawer="tokens">Token details</button><button class="primary" data-go="restart">Restart ↺</button>':'<button class="primary" data-go="next">Next →</button>')+'</div>';
+ return h;
+}
+
+function placeCallout(i){
+ const c=$('callout'),paper=$('paper'),stage=$('stage');
+ if(i<0){c.className='';return;}
+ if(innerWidth<=760){c.className='show';return;}
+ const [from,to]=messages[i];
+ const row=$('arrows').children[i];
+ const W=paper.clientWidth,inner=W-34,X=p=>34+inner*p/100;
+ const a=X(pos(Math.min(from,to))),b=X(pos(Math.max(from,to)));
+ const gap=20,spaceR=W-b-gap-10,spaceL=a-gap-40;
+ let side,width,left;
+ if(spaceR>=300||spaceR>=spaceL){side='r';width=Math.max(280,Math.min(400,spaceR));left=Math.min(b+gap,W-width-10);}
+ else{side='l';width=Math.max(280,Math.min(400,spaceL));left=Math.max(40,a-gap-width);}
+ const docked=(side==='r'&&left>b+gap+1)||(side==='l'&&left+width<a-gap-1)||(side==='r'&&left<b+gap-1)||(side==='l'&&left+width>a-gap+1);
+ c.className='show side-'+(docked?'n':side);
+ c.style.width=width+'px';c.style.left=left+'px';
+ const lanesH=$('lanes').offsetHeight;
+ c.style.setProperty('--mh',Math.max(160,stage.clientHeight-lanesH-140)+'px');
+ const rowMid=row.offsetTop+row.offsetHeight/2+8;
+ const ch=c.offsetHeight;
+ const maxTop=Math.max(lanesH+8,paper.scrollHeight-ch-8);
+ const top=Math.min(Math.max(rowMid-48,lanesH+8),maxTop);
+ c.style.top=top+'px';
+ c.style.setProperty('--py',Math.min(Math.max(rowMid-top,18),ch-18)+'px');
+ const viewTop=stage.scrollTop+lanesH,viewBot=stage.scrollTop+stage.clientHeight;
+ if(top<viewTop||Math.max(top+ch,rowMid+20)>viewBot)stage.scrollTo({top:Math.max(0,Math.min(top,rowMid-60)-lanesH-10),behavior:reduced?'auto':'smooth'});
+}
 
 function animatePacket(row,from,to,token){
- row.parentNode.querySelectorAll('.packet').forEach(p=>p.remove());
+ document.querySelectorAll('.packet').forEach(p=>p.remove());
  const p=document.createElement('span');
  p.className='packet'+(token?'':' msg');
  if(token){p.textContent=token;p.style.setProperty('--t',tokens[token].color);}else p.textContent='msg';
- row.appendChild(p);
- p.style.left=pos(to)+'%';
+ row.appendChild(p);p.style.left=pos(to)+'%';
  if(reduced||!p.animate)return;
  p.animate([{left:pos(from)+'%',opacity:0},{opacity:1,offset:.15},{left:pos(to)+'%',opacity:1}],{duration:850,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
 }
 
 function updateWorld(i){
- // wallet
- const curTok=messages[i][3];
+ const curTok=i>=0?messages[i][3]:null;
  document.querySelectorAll('.slot').forEach(s=>{const k=s.dataset.decode,on=i>=issuedAt[k];
   s.classList.toggle('on',on);s.classList.toggle('live',on&&curTok===k);
-  s.querySelector('.h').textContent=on?(S()?holderText[k].replace('Gateway','front desk').replace('Agent','assistant').replace('User app','Maya’s app'):holderText[k]):'not issued';});
- const n=Object.values(issuedAt).filter(x=>i>=x).length;
- $('walletnote').textContent=n+' / 4 issued';
- // calendar
- const st=['?','?','?','?','?'].map(t=>['',t]);
- if(i>=9){st[0]=['busy','meeting'];st[1]=['free','free'];st[2]=['free','free'];st[3]=['busy','meeting'];st[4]=['busy','offsite'];}
+  s.querySelector('.h').textContent=on?(S()?'opens '+simple.badge[k][0]:'aud: '+tokens[k].aud.split(' ·')[0]):'not yet';});
+ const st=Array.from({length:5},()=>['','?']);
+ if(i>=9){st[0]=['busy','busy'];st[1]=['free','free'];st[2]=['free','free'];st[3]=['busy','busy'];st[4]=['busy','busy'];}
  if(i>=13)st[1]=['holiday','holiday'];
  if(i>=14)st[2]=['answer','free ✓'];
  [...$('week').children].forEach((d,j)=>{d.className='day '+st[j][0];d.querySelector('small').textContent=st[j][1];});
- $('weeknote').textContent=i<9?'The agent has not looked at anything yet.':i<13?'From Graph, via token C — on behalf of Maya.':i<14?'Holiday API, via token D — as the agent itself.':'Delegated + app-only result, combined by the agent.';
- $('answer').classList.toggle('show',i>=15);
- // phases
  document.querySelectorAll('.phase').forEach((b,j)=>{const p=phases[j];const f=i<p.from?0:i>p.to?100:(i-p.from+1)/(p.to-p.from+1)*100;b.querySelector('.fill').style.width=f+'%';b.setAttribute('aria-current',String(i>=p.from&&i<=p.to));});
 }
 
-function selectMessage(i,reveal=true){
- const [from,to,label,token,reply,detail,path,qs,checks,req]=messages[i];current=i;
- const rows=$('arrows').children,row=rows[i],pane=$('pane');
- [...rows].forEach((r,j)=>{r.toggleAttribute('data-active',j===i);r.classList.toggle('past',j<i);r.setAttribute('aria-pressed',String(j===i));});
- [...$('lanes').children].forEach((h,j)=>h.toggleAttribute('data-involved',j===from||j===to));
- $('counter').textContent='Step '+(i+1)+' / '+messages.length;
- if(S()){
-  const [sl,txt,why]=simple.steps[i];
-  const who=j=>simple.roles[j];
-  let h='<div class="eyebrow"><span class="tag '+(reply?'reply':path)+'">'+(reply?'Answer':path==='app'?'As the assistant':'For Maya')+'</span>'+who(from)+' → '+who(to)+'</div><h3>'+(token?chip(token)+' ':'')+sl+'</h3><p class="plain">'+txt+'</p>';
-  if(token&&issuedAt[token]===i)h+=badgeHtml(token);
-  if(why)h+='<div class="why">'+why+'</div>';
-  $('scene').innerHTML=h;
- } else {
- let html='<div class="eyebrow"><span class="tag '+(reply?'reply':path)+'">'+(reply?'Reply':path==='app'?'App-only':'Delegated')+'</span>'+lanes[from].name+' → '+lanes[to].name+'</div><h3>'+(token?chip(token)+' ':'')+label+'</h3><p>'+detail+'</p>';
- if(qs)html+='<div class="qa">'+qs.map((a,j)=>'<div class="q" style="--qc:var(--q-'+Q[j][0]+')"><small>'+Q[j][1]+'</small>'+a+'</div>').join('')+'</div>';
- if(checks)html+='<div class="checks-title">'+lanes[to].name+' checks before answering</div><ul class="checks">'+checks.map((c,k)=>'<li style="--k:'+k+'" class="'+(c.warn?'warn':'')+'">'+(c.t||c)+'</li>').join('')+'</ul>';
- if(req)html+='<details class="req"'+(from===0&&to===2?'':' open')+'><summary>'+(to===2?'Token request':'HTTP request')+' (illustrative)</summary><pre>'+req+'</pre></details>';
- if(token)html+='<button class="inspect-token" data-decode="'+token+'">'+chip(token)+' Decode token '+token+'</button>';
- $('scene').innerHTML=html;
- }
- $('prev').disabled=i===0;$('next').textContent=i===messages.length-1?'Start again ↺':'Next →';
+function go(i,animate=true){
+ i=Math.max(-1,Math.min(N-1,i));current=i;
+ $('welcome').hidden=i>=0;
+ const rows=$('arrows').children;
+ [...rows].forEach((r,j)=>{r.toggleAttribute('data-active',j===i);r.classList.toggle('past',i>=0&&j<i);r.classList.toggle('future',i<0||j>i);r.setAttribute('aria-pressed',String(j===i));});
+ [...$('lanes').children].forEach((h,j)=>h.toggleAttribute('data-involved',i>=0&&(j===messages[i][0]||j===messages[i][1])));
+ ['focusA','focusB'].forEach((id,k)=>{const el=$(id);if(i<0){el.classList.remove('on');return;}el.style.setProperty('--l',messages[i][k]);el.classList.add('on');});
  updateWorld(i);
- if(reveal){
-  animatePacket(row,from,to,token);
-  const box=pane.getBoundingClientRect(),b=row.getBoundingClientRect(),lh=$('lanes').offsetHeight;
-  if(b.bottom>box.top+pane.clientHeight-10)pane.scrollTop+=b.bottom-box.top-pane.clientHeight+60;
-  else if(b.top<box.top+lh)pane.scrollTop+=b.top-box.top-lh-10;
-  const w=row.querySelector('.wire').getBoundingClientRect();
-  if(w.left<box.left||w.right>box.left+pane.clientWidth)pane.scrollLeft+=(w.left+w.right)/2-box.left-pane.clientWidth/2;
-  history.replaceState(null,'','#step-'+(i+1));
- }
+ if(i<0){placeCallout(-1);history.replaceState(null,'',location.pathname+location.search);return;}
+ $('callout').innerHTML=calloutHtml(i);
+ placeCallout(i);
+ if(animate)animatePacket(rows[i],messages[i][0],messages[i][1],messages[i][3]);
+ history.replaceState(null,'','#step-'+(i+1));
 }
+
+function setMode(m){mode=m;const u=new URL(location.href);if(m==='expert')u.searchParams.set('mode','expert');else u.searchParams.delete('mode');history.replaceState(null,'',u);render();go(current,false);}
 
 function setPlaying(on){
  clearInterval(timer);timer=null;
  $('play').textContent=on?'❚❚ Pause':'▶ Play';
  if(on){
-  if(current===messages.length-1)selectMessage(0);
-  timer=setInterval(()=>{if(current>=messages.length-1){setPlaying(false);return;}selectMessage(current+1);},Number($('speed').value));
+  if(current<0||current===N-1)go(0);
+  timer=setInterval(()=>{if(current>=N-1){setPlaying(false);return;}go(current+1);},Number($('speed').value));
  }
 }
 $('speed').addEventListener('change',()=>{if(timer)setPlaying(true);});
 
+/* ================= drawer: tokens + notes ================= */
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+function renderDecoder(k){
+ const t=tokens[k];
+ $('tabs').innerHTML=Object.keys(tokens).map(x=>'<button class="tab" role="tab" aria-selected="'+(x===k)+'" data-tok="'+x+'" style="--t:'+tokens[x].color+'">'+chip(x)+tokens[x].access+'</button>').join('');
+ const header={typ:'JWT',alg:'RS256',kid:'<entra-signing-key-id>'};
+ const raw='<span class="h">'+b64(JSON.stringify(header)).slice(0,36)+'</span>.<span class="p">'+b64(JSON.stringify(t.payload)).slice(0,110)+'…</span>.<span class="s">signature-by-entra</span>';
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const val=v=>Array.isArray(v)?'[ '+v.map(x=>'<span class="str">"'+esc(x)+'"</span>').join(', ')+' ]':typeof v==='number'?'<span class="numv">'+v+'</span>':'<span class="str">"'+esc(v)+'"</span>';
+ const lines=Object.entries(t.payload).map(([c,v])=>{const q=(claimInfo[c]||[])[0];return '<span class="line"'+(q?' data-q="'+q+'" style="--qc:var(--q-'+q+')"':'')+' data-claim="'+c+'">  <span class="key">"'+c+'"</span>: '+val(v)+',</span>';});
+ $('jwt').innerHTML='<div class="raw">'+raw+'</div><span style="color:#8aa598"># payload of token '+k+'</span><br>{<br>'+lines.join('')+'}';
+ const show=['iss','aud','azp','oid','scp','roles','idtyp','exp'].filter(c=>c in t.payload);
+ $('claims').innerHTML=show.map(c=>{const [q,title,txt]=claimInfo[c];const qt=q==='perm'?'With which permission?':(Q.find(x=>x[0]===q)||[])[1];
+  return '<div class="claim" data-claim="'+c+'" style="--qc:var(--q-'+q+')"><small>'+qt+'</small><b><code>'+c+'</code> · '+title+'</b><br>'+txt+'</div>';}).join('')+(t.note?'<p class="footnote">'+t.note+'</p>':'');
+}
+['jwt','claims'].forEach(id=>$(id).addEventListener('mouseover',e=>{const el=e.target.closest('[data-claim]');document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(el)document.querySelectorAll('[data-claim="'+el.dataset.claim+'"]').forEach(x=>x.classList.add('hl'));}));
+$('badges').innerHTML=Object.keys(tokens).map(badgeHtml).join('');
+const rowsC=[['Access','access'],['Acting client','client'],['On behalf of','subject'],['Audience','aud'],['Permission','perm']];
+$('compare').innerHTML='<thead><tr><th></th>'+Object.keys(tokens).map(k=>'<th><span style="--t:'+tokens[k].color+'">'+k+'</span>'+tokens[k].access+'</th>').join('')+'</tr></thead><tbody>'+rowsC.map(([n,f])=>'<tr><th>'+n+'</th>'+Object.keys(tokens).map(k=>{const cls=f==='subject'?(tokens[k].subject==='Maya'?'same':'diff'):'';return '<td class="'+cls+'">'+(f==='perm'?'<code>'+tokens[k][f]+'</code>':tokens[k][f])+'</td>';}).join('')+'</tr>').join('')+'</tbody><caption>Maya survives every exchange from A to C — acting client, audience and permission change at each hop. D represents the agent itself.</caption>';
+$('refs').innerHTML=notes.map(([q,a])=>'<details class="note"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<details class="note"><summary>Primary sources and protocol references</summary><ul>'+sources.map(([t,u])=>'<li><a href="'+u+'">'+t+'</a></li>').join('')+'</ul></details>';
+function openDrawer(tab,tok){
+ if(timer)setPlaying(false);
+ if(tok)renderDecoder(tok);
+ document.querySelectorAll('[data-dtab]').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.dtab===tab)));
+ $('d-tokens').hidden=tab!=='tokens';$('d-notes').hidden=tab!=='notes';
+ if(!$('drawer').open)$('drawer').showModal();
+ $('drawer').scrollTop=0;
+}
+function openActor(j){
+ if(timer)setPlaying(false);
+ const name=lanes[j].name;
+ $('info').innerHTML='<div class="eyebrow">'+roleOf(j)+'</div><h2>'+name+'</h2><p>'+(S()?simpleActors[name]:actors[name])+'</p>';
+ $('inspect').showModal();
+}
+
+/* ================= events ================= */
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.mode){setMode(b.dataset.mode);return;}
- if(b.dataset.decode){decode(b.dataset.decode);return;}
- if(b.dataset.actor){openActor(b.dataset.actor);return;}
+ if(b.dataset.drawer){openDrawer(b.dataset.drawer,b.dataset.drawer==='tokens'?'A':null);return;}
+ if(b.dataset.dtab){openDrawer(b.dataset.dtab);return;}
+ if(b.dataset.tok){renderDecoder(b.dataset.tok);return;}
+ if(b.dataset.decode){openDrawer('tokens',b.dataset.decode);return;}
+ if(b.dataset.actor){openActor(+b.dataset.actor);return;}
  if(b.id==='play'){setPlaying(!timer);return;}
  if(b.closest('dialog'))return;
- const manual=b.dataset.index!==undefined||b.dataset.phase!==undefined||['prev','next','reset'].includes(b.id);
- if(manual&&timer)setPlaying(false);
- if(b.dataset.index!==undefined)selectMessage(Number(b.dataset.index));
- else if(b.dataset.phase!==undefined)selectMessage(phases[b.dataset.phase].from);
- else if(b.id==='prev')selectMessage(Math.max(0,current-1));
- else if(b.id==='next')selectMessage((current+1)%messages.length);
- else if(b.id==='reset')selectMessage(0);
+ const g=b.dataset.go;
+ if(g||b.dataset.index!==undefined||b.dataset.phase!==undefined){if(timer)setPlaying(false);}
+ if(g==='start'||g==='restart')go(0);
+ else if(g==='next')go(current+1);
+ else if(g==='prev')go(current-1);
+ else if(b.dataset.index!==undefined)go(+b.dataset.index);
+ else if(b.dataset.phase!==undefined)go(phases[+b.dataset.phase].from);
 });
 document.addEventListener('keydown',e=>{
- if($('inspect').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if($('inspect').open||$('drawer').open||e.altKey||e.ctrlKey||e.metaKey)return;
  if(e.target.closest('input,textarea,select'))return;
  const k=e.key;
- if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();setPlaying(false);selectMessage((current+1)%messages.length);}
- else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();setPlaying(false);selectMessage(Math.max(0,current-1));}
- else if(k==='Home'){e.preventDefault();setPlaying(false);selectMessage(0);}
+ if(k==='ArrowRight'||k==='PageDown'||(k==='Enter'&&!e.target.closest('button,summary,a'))){e.preventDefault();setPlaying(false);go(current+1);}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();setPlaying(false);go(current-1);}
+ else if(k==='Home'){e.preventDefault();setPlaying(false);go(0);}
  else if(k===' '&&!e.target.closest('button,summary')){e.preventDefault();setPlaying(!timer);}
- else if(/^[abcd]$/i.test(k)){decode(k.toUpperCase());}
 });
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current>=0)placeCallout(current);},80);});
 
-renderDecoder('A');
+render();
 const m=location.hash.match(/^#step-(\d+)$/);
-selectMessage(m?Math.min(messages.length,Math.max(1,+m[1]))-1:0,!!m);
+go(m?Math.min(N,Math.max(1,+m[1]))-1:-1,!!m);
 </script>
 </body>
 </html>
