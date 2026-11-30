@@ -1,35 +1,407 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Follow the token · Identity Atlas</title><meta name="description" content="Trace a calendar request through Microsoft Entra, a gateway and an agent in an interactive OAuth field guide."><style>*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f6f1;color:#172e2a;font:1rem/1.52 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,a{font:inherit;color:inherit}button,summary{cursor:pointer}button{border:1px solid #a1b1a8;background:transparent;border-radius:6px;padding:8px 15px;font-weight:600}button:hover:not(:disabled),summary:hover{background:#dce9d9}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #ef8139;outline-offset:3px}.wrap{max-width:1250px;padding:0 clamp(18px,4vw,64px);margin:auto}header{border-bottom:1px solid #cbd4ca}.nav,.toolbar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}.nav{min-height:66px}.brand{display:flex;align-items:center;gap:10px;font-size:1.18rem;letter-spacing:-.04em}.logo{font-size:1.7rem;color:#287453}nav{display:flex;gap:22px}nav a{font-size:.9rem;text-decoration:none}nav a:hover{text-decoration:underline}.hero{display:grid;grid-template-columns:1.7fr 1fr;align-items:center;gap:32px;padding:46px 0 38px}.eyebrow,.mono,.deck small,.deck i,#counter{font:600 .76rem/1.5 ui-monospace,"SFMono-Regular",monospace;letter-spacing:.08em;text-transform:uppercase}.eyebrow{color:#49685b}h1,h2,h3,p{margin:0}h1{font:normal clamp(3.2rem,6.8vw,6rem)/1.05 Georgia,serif;letter-spacing:-.065em;margin:9px 0 13px}h1 em{color:#337353}p{color:#40554a}.hero p{max-width:590px;font-size:1.08rem}.deck{position:relative;width:300px;height:170px;margin:auto}.ticket{position:absolute;left:calc(var(--i)*34px);top:calc(11px + var(--i)*10px);width:149px;height:112px;text-align:left;background:var(--t);transform:rotate(calc(-15deg + var(--i)*9deg));border:1px solid #435b4c;border-radius:9px;box-shadow:0 4px 0 #233e2b16;display:grid;padding:8px 13px;transition:transform .18s}.ticket:hover:not(:disabled),.ticket:focus-visible{background:var(--t);transform:translateY(-12px);z-index:3}.ticket strong{font:italic 2.35rem/.95 Georgia}.ticket i{font-style:normal;border-top:1px dashed currentColor;font-size:.75rem}.toolbar{margin-bottom:14px}h2{font:normal clamp(1.7rem,3vw,2.25rem)/1.2 Georgia,serif;letter-spacing:-.045em}#reset{font-size:.87rem}.layout{display:grid;grid-template-columns:220px minmax(0,1fr);border:1px solid #becabd;border-radius:14px;overflow:hidden;background:#fff}aside{padding:24px 12px;background:#e9eee6;border-right:1px solid #becabd}aside .eyebrow{margin:0 10px 14px}.stage{border:0;display:flex;width:100%;align-items:center;gap:10px;text-align:left;padding:9px;font-size:.9rem}.stage span{font:normal .8rem monospace;border:1px solid #aab8aa;border-radius:50%;width:25px;height:25px;display:grid;place-items:center;flex:none}.stage[aria-current=step],.stage[aria-current=step]:hover{background:#1c4436;color:white}.stage[aria-current=step] span{background:#dcf5a0;color:#193b2c}article{min-width:0;display:flex;flex-direction:column}#scene{flex:1;padding:24px clamp(15px,3vw,36px) 18px}h3{font:normal clamp(1.65rem,3vw,2.5rem)/1.13 Georgia,serif;letter-spacing:-.045em;margin:7px 0 10px}.map{margin:17px 0;background-color:#183e33;background-image:radial-gradient(#547568 1px,transparent 1px);background-size:15px 15px;color:white;padding:18px;border-radius:9px}.map .mono{color:#d7e7d7}.route{display:flex;align-items:center;justify-content:center;gap:0;padding:19px 0 8px}.actor{color:#fff;border-color:#7d9d8e;background:#214c3e;max-width:32%;font-size:.9rem}.actor:hover:not(:disabled){background:#35614d}.flow{display:flex;flex:1;align-items:center;justify-content:center;max-width:170px;min-width:0}.flow:before,.flow:after{content:'';height:1px;background:#cced98;flex:1}.flow:after{clip-path:polygon(0 42%,85% 42%,85% 0,100% 50%,85% 100%,85% 58%,0 58%);height:9px}.pill{background:#dcf5a0;border:none;color:#19372b;font:.83rem ui-monospace,monospace;padding:6px 8px;border-radius:4px}.verb{font-size:.8rem;color:#ddf5b8;background:#183e33;padding:2px 5px}.check{font-size:.96rem}.check strong{display:block;color:#233e32}footer{padding:14px clamp(15px,3vw,36px);border-top:1px solid #d5ddd4}#next{background:#1c4436;color:white}button:disabled{opacity:.4;cursor:default}#notes{padding:40px 0 70px;max-width:920px}#notes h2{margin:4px 0 16px}details{border-top:1px solid #bccabe;padding:0 3px}summary{padding:14px 4px;font-weight:600}details p,details ul{padding:0 5px 17px}details ul{padding-left:24px}dialog{max-width:min(480px,90vw);border:1px solid #a1b19e;border-radius:13px;padding:24px;color:#172e2a;background:#f7f9f4}dialog::backdrop{background:#10251ece}dialog form{text-align:right}dialog h2{margin:6px 0 14px}#inspect p+p{margin-top:12px}@media(max-width:760px){.hero{grid-template-columns:1fr;gap:5px;padding:28px 0 20px}.deck{height:136px;transform:scale(.85);transform-origin:left center;margin:0}.layout{display:block}aside{padding:12px;border-right:0;border-bottom:1px solid #becabd}aside .eyebrow{display:none}#stages{display:flex;gap:4px;overflow:auto}.stage{width:auto;flex:none}.stage:not([aria-current]) b{display:none}.stage{padding:6px}.nav{min-height:55px}nav{gap:12px}.map{padding:12px}.actor{padding:7px}.toolbar{align-items:center}#scene{padding-top:18px}}@media(max-width:420px){.wrap{padding-inline:12px}.nav a{font-size:.82rem}.brand{font-size:1rem}.stage{padding:4px}.stage span{width:22px;height:22px}#counter{letter-spacing:0}.toolbar h2{font-size:1.55rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-.intro{padding:28px 0 20px}.intro h1{font-size:clamp(2.7rem,5.3vw,4.7rem)}.intro p{max-width:690px}.hint{margin:-4px 0 15px;font-size:.95rem}.board{border:1px solid #a7bbae;border-radius:12px;overflow:hidden;background:#fff}.pane{max-height:clamp(285px,48vh,550px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#91a99a #e9eee6}.paper{min-width:750px;position:relative;padding-left:36px}.paper:before{content:'';position:absolute;inset:0 0 0 36px;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#a6bcaf 50%,transparent calc(50% + 1px));background-size:calc(100% / 6) 100%}#lanes{display:grid;grid-template-columns:repeat(6,1fr);position:sticky;top:0;z-index:3;background:#193d32;padding-block:8px;box-shadow:-36px 0 #193d32}#lanes button{border:1px solid transparent;color:#fff;font-size:.88rem;padding:5px 2px;margin:0 4px}#lanes button[data-involved],#lanes button:hover{background:#d9eba7;color:#173e30}.message{position:relative;width:100%;height:49px;display:block;border:0;border-radius:0;color:#405c50;font-size:.89rem}.message:hover:not(:disabled){background:#d4e6c75c}.message[data-active]{background:#d5ebac78;color:#143e2e}.message:focus-visible{outline-offset:-3px}.num{position:absolute;left:-31px;top:14px;font:.8rem monospace;color:#54695d}.wire{position:absolute;top:34px;height:0;border-top:2px solid currentColor}.reply{border-top-style:dashed}.wire:after{content:'';position:absolute;top:-6px;border:5px solid transparent}.right:after{right:-1px;border-right:0;border-left:8px solid currentColor}.left:after{left:-1px;border-left:0;border-right:8px solid currentColor}.wire span{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#fff;padding:0 5px;line-height:1.2}.message[data-active] .wire span{background:#deedc4}.reader{border-top:1px solid #a6baab}.controls{padding:11px clamp(12px,3vw,30px);display:flex;align-items:center;gap:14px;background:#edf2e9}.controls #next{margin-left:auto}.reader #scene{padding:17px clamp(12px,3vw,30px) 22px}.reader h3{font-size:1.75rem}.inspect-token{margin-top:10px;font-size:.9rem}.pane:focus-visible{outline:3px solid #d27637;outline-offset:-3px}@media(max-width:600px){.intro{padding:20px 0}.pane{max-height:34vh;min-height:205px}.hint{font-size:.875rem}.intro p{font-size:.95rem}}
-</style></head><body><header><div class="wrap nav"><b class="brand"><span class="logo" aria-hidden="true">◈</span> Identity Atlas</b><nav><a href="#tour">Diagram</a><a href="#notes">Field notes</a><a href="https://github.com/larswillrich/follow-the-token">GitHub</a></nav></div></header><main class="wrap"><section class="intro"><div class="eyebrow">Microsoft Entra / OAuth 2.0</div><h1>Follow the <em>token.</em></h1><p>Maya asks which morning is free next week. Follow her request down the lifelines, from sign-in to the agent’s answer.</p></section>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Follow the token · Identity Atlas</title>
+<meta name="description" content="Trace a calendar request through Microsoft Entra, an API gateway and an agent: on-behalf-of, app-only access and Agent Identities in an interactive OAuth field guide.">
+<style>
+:root{
+ --bg:#f5f6f1;--ink:#172e2a;--muted:#4a5f54;--line:#c6d1c5;--soft:#e9eee6;--card:#fff;
+ --deep:#183e33;--deep2:#214c3e;--lime:#dcf5a0;--accent:#ef8139;
+ --tA:#f3df8f;--tB:#8fd3c1;--tC:#f2b98a;--tD:#c9b8f5;
+ --del:#2f8a68;--app:#6b4fc8;
+ --q-who:#2f6fb3;--q-behalf:#2f8a68;--q-api:#c0621a;--q-perm:#6b4fc8;--q-decide:#9a3b5a;
+ --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--serif:Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.52 "DM Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,a{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{border:1px solid #a1b1a8;background:transparent;border-radius:8px;padding:8px 14px;font-weight:600}
+button:hover:not(:disabled),summary:hover{background:#dce9d9}
+button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.4;cursor:default}
+h1,h2,h3,h4,p{margin:0}
+p{color:var(--muted)}
+code{font-family:var(--mono);font-size:.86em}
+.wrap{max-width:1320px;padding:0 clamp(16px,4vw,56px);margin:auto}
+.eyebrow{font:600 .74rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#49685b}
+h2{font:normal clamp(1.7rem,3vw,2.3rem)/1.15 var(--serif);letter-spacing:-.04em}
+
+/* header */
+header{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:20}
+.nav{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-size:1.15rem;letter-spacing:-.03em}
+.logo{font-size:1.6rem;color:#287453}
+nav{display:flex;gap:20px}
+nav a{font-size:.9rem;text-decoration:none}
+nav a:hover{text-decoration:underline}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:36px;align-items:center;padding:40px 0 30px}
+.hero h1{font:normal clamp(2.8rem,6vw,5.2rem)/1.02 var(--serif);letter-spacing:-.06em;margin:8px 0 14px}
+.hero h1 em{color:#337353}
+.hero p{max-width:620px;font-size:1.06rem}
+.ask{display:flex;gap:12px;align-items:flex-start;margin-top:20px;max-width:620px}
+.avatar{flex:none;width:42px;height:42px;border-radius:50%;background:var(--deep);color:var(--lime);display:grid;place-items:center;font:700 1.05rem var(--serif)}
+.bubble{background:var(--card);border:1px solid var(--line);border-radius:4px 16px 16px 16px;padding:12px 16px;font-size:1.02rem;box-shadow:0 3px 0 #1d3a2c0d}
+.bubble small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:20px;font-size:.88rem}
+.legend span{display:flex;align-items:center;gap:8px}
+.legend i{width:26px;height:0;border-top:3px solid var(--del)}
+.legend i.app{border-color:var(--app)}
+.legend i.reply{border-top-style:dashed;border-color:#6d8277}
+.deck{position:relative;width:310px;height:190px;margin:auto}
+.ticket{position:absolute;left:calc(var(--i)*40px);top:calc(14px + var(--i)*8px);width:150px;height:118px;text-align:left;background:var(--t);transform:rotate(calc(-14deg + var(--i)*9deg));border:1px solid #435b4c;border-radius:10px;box-shadow:0 5px 0 #233e2b1c;display:grid;align-content:space-between;padding:9px 13px;transition:transform .2s}
+.ticket:hover:not(:disabled),.ticket:focus-visible{background:var(--t);transform:translateY(-14px) rotate(0);z-index:3}
+.ticket small{font:600 .68rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.ticket strong{font:italic 2.4rem/.95 var(--serif)}
+.ticket i{font-style:normal;border-top:1px dashed currentColor;font:600 .7rem var(--mono);padding-top:4px}
+
+/* tour */
+#tour{padding-bottom:20px}
+.toolbar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.toolbar p{font-size:.92rem;margin-top:4px}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#play{background:var(--deep);color:#fff;border-color:var(--deep);min-width:104px}
+#play:hover{background:var(--deep2)}
+#next{background:var(--lime);border-color:#a9c46c;color:#19372b}
+#next:hover{background:#cbea83}
+#counter{font:600 .76rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);min-width:100px;text-align:center}
+.speed{font-size:.82rem;color:var(--muted);display:flex;align-items:center;gap:6px}
+.speed select{font:inherit;border:1px solid #a1b1a8;border-radius:6px;background:transparent;padding:4px}
+
+.phases{display:grid;grid-template-columns:6fr 4fr 4fr 2fr;gap:6px;margin-bottom:14px}
+.phase{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);padding:8px 12px 12px;border-radius:10px;overflow:hidden;font-weight:400}
+.phase b{display:block;font-size:.92rem}
+.phase small{display:block;font-size:.76rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phase .fill{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--pc);transition:width .35s}
+.phase[aria-current=true]{border-color:var(--pc);box-shadow:inset 0 0 0 1px var(--pc)}
+.phase .n{font:600 .68rem var(--mono);color:var(--pc);letter-spacing:.06em}
+
+.tour{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(330px,1fr);gap:16px;align-items:start}
+.board{border:1px solid #a7bbae;border-radius:14px;overflow:hidden;background:var(--card)}
+.pane{max-height:min(68vh,760px);overflow:auto;overscroll-behavior:contain;scrollbar-color:#91a99a #e9eee6}
+.paper{min-width:660px;position:relative;padding-left:34px;padding-bottom:8px}
+.paper:before{content:'';position:absolute;inset:0 0 0 34px;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#b4c6ba 50%,transparent calc(50% + 1px));background-size:calc(100% / 6) 100%;pointer-events:none}
+.band{position:absolute;top:0;bottom:0;left:calc(34px + (100% - 34px) / 6 * var(--l));width:calc((100% - 34px) / 6);background:var(--bc);pointer-events:none}
+.band em{position:sticky;top:88px;display:block;text-align:center;font:600 .62rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#7d6a2b;padding-top:2px}
+#lanes{display:grid;grid-template-columns:repeat(6,1fr);position:sticky;top:0;z-index:4;background:var(--deep);padding-block:8px;box-shadow:-34px 0 var(--deep)}
+#lanes button{border:1px solid transparent;color:#fff;padding:4px 2px;margin:0 3px;display:grid;justify-items:center;gap:1px;font-size:.84rem;line-height:1.2;border-radius:8px;transition:background .2s,color .2s}
+#lanes button .ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#ffffff1c;font-size:.9rem}
+#lanes button small{font:500 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;opacity:.7}
+#lanes button[data-involved],#lanes button:hover{background:var(--lime);color:#173e30}
+#lanes button[data-involved] .ic{background:#173e301a}
+.message{position:relative;width:100%;height:46px;display:block;border:0;border-radius:0;color:#6d8277;font-size:.84rem;font-weight:500;padding:0}
+.message.del{--c:var(--del)}
+.message.app{--c:var(--app)}
+.message.past{color:#5d7468}
+.message.past .wire{border-color:var(--c)}
+.message:hover:not(:disabled){background:#d4e6c74d}
+.message[data-active]{background:#e2f2c6;color:#143e2e;font-weight:700}
+.message[data-active] .wire{border-color:var(--c);border-top-width:3px}
+.message:focus-visible{outline-offset:-3px}
+.num{position:absolute;left:-30px;top:16px;font:.76rem var(--mono);color:#6a7d72}
+.message[data-active] .num{color:var(--ink);font-weight:700}
+.wire{position:absolute;top:30px;height:0;border-top:2px solid #b6c4ba;transition:border-color .3s}
+.reply{border-top-style:dashed!important}
+.wire:after{content:'';position:absolute;top:-6px;border:5px solid transparent}
+.right:after{right:-1px;border-right:0;border-left:8px solid currentColor}
+.left:after{left:-1px;border-left:0;border-right:8px solid currentColor}
+.wire>span{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--card);padding:0 5px;line-height:1.25;display:flex;align-items:center;gap:5px;border-radius:4px}
+.message:hover .wire>span{background:#eef6e6}
+.message[data-active] .wire>span{background:#e2f2c6}
+.chip{display:inline-grid;place-items:center;min-width:19px;height:19px;padding:0 4px;border-radius:5px;background:var(--t);border:1px solid #435b4c88;font:italic 700 .8rem var(--serif);color:#1d2f27}
+.packet{position:absolute;top:19px;z-index:3;transform:translateX(-50%);pointer-events:none;min-width:28px;height:24px;border-radius:6px;display:grid;place-items:center;font:italic 700 .95rem var(--serif);background:var(--t,#fff);border:1.5px solid #233e2b;box-shadow:0 3px 8px #12302455}
+.packet.msg{background:#fff;font:600 .7rem var(--mono);font-style:normal;padding:0 6px}
+
+/* side panel */
+.panel{display:grid;gap:14px;position:sticky;top:76px}
+.card{background:var(--card);border:1px solid #a7bbae;border-radius:14px;padding:18px 20px}
+.card h4{font:600 .72rem var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#49685b;margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
+#scene .eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font:600 .66rem var(--mono);letter-spacing:.06em;padding:2px 7px;border-radius:20px;color:#fff;background:var(--del)}
+.tag.app{background:var(--app)}
+.tag.reply{background:#6d8277}
+#scene h3{font:normal clamp(1.5rem,2.4vw,2rem)/1.12 var(--serif);letter-spacing:-.04em;margin:6px 0 8px}
+#scene>p{font-size:.95rem}
+.qa{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.q{border-left:4px solid var(--qc);background:#f6f8f3;border-radius:4px 8px 8px 4px;padding:7px 10px;font-size:.88rem;line-height:1.3}
+.q small{display:block;font:600 .64rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--qc);margin-bottom:2px}
+.checks{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;font-size:.88rem}
+.checks li{display:flex;gap:8px;align-items:center;opacity:.25;animation:pop .3s forwards;animation-delay:calc(.25s + var(--k)*.22s)}
+.checks li:before{content:'✓';display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--del);color:#fff;font-size:.7rem;flex:none}
+.checks li.warn:before{content:'!';background:var(--accent)}
+@keyframes pop{to{opacity:1}}
+.checks-title{font:600 .66rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:14px}
+details.req{margin-top:12px;border:1px solid var(--line);border-radius:8px}
+details.req summary{padding:7px 10px;font-size:.85rem}
+details.req pre{margin:0;padding:10px 12px;background:#10261f;color:#d9ead7;font:.76rem/1.6 var(--mono);overflow:auto;border-radius:0 0 8px 8px}
+pre .k{color:#ffd28a}pre .v{color:#bfe8a4}pre .c{color:#8aa598;font-style:italic}
+.inspect-token{margin-top:12px;font-size:.88rem;display:inline-flex;gap:8px;align-items:center}
+
+.wallet{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1.5px dashed #b5c3b9;border-radius:10px;padding:8px;min-height:84px;display:grid;align-content:start;gap:3px;text-align:left;font-weight:400;background:transparent;transition:background .3s,border-color .3s,transform .3s}
+.slot b{font:italic 700 1.5rem/1 var(--serif);color:#b5c3b9}
+.slot small{font-size:.72rem;line-height:1.25;color:#93a59a}
+.slot.on{background:var(--t);border:1.5px solid #435b4c88}
+.slot.on b,.slot.on small{color:#1d2f27}
+.slot.live{transform:translateY(-3px);box-shadow:0 0 0 3px var(--accent)}
+.slot:hover:not(:disabled){background:var(--t);}
+
+.week{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.day{border-radius:10px;padding:8px 6px;text-align:center;border:1px solid var(--line);background:#f6f8f3;transition:background .35s,border-color .35s}
+.day b{display:block;font-size:.82rem}
+.day small{display:block;font-size:.7rem;color:var(--muted);min-height:1.1em}
+.day.busy{background:#eceeea;color:#8b968f}
+.day.busy small{text-decoration:line-through}
+.day.free{background:#dff3c4;border-color:#9cc777}
+.day.holiday{background:#fbe1cb;border-color:#e4a777}
+.day.holiday b{text-decoration:line-through}
+.day.answer{background:var(--deep);border-color:var(--deep);color:#fff;transform:scale(1.06)}
+.day.answer small{color:var(--lime)}
+#weeknote{font-size:.84rem;margin-top:10px}
+.reply-bubble{margin-top:10px;display:none;gap:10px;align-items:center}
+.reply-bubble.show{display:flex;animation:pop .4s forwards;opacity:0}
+.reply-bubble .avatar{width:32px;height:32px;font-size:.8rem;background:var(--lime);color:var(--deep)}
+.reply-bubble .bubble{border-radius:16px 4px 16px 16px;font-weight:600;color:var(--ink)}
+
+/* tokens section */
+#tokens{padding:46px 0 10px}
+#tokens>p{max-width:760px;margin:8px 0 18px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tab{display:flex;align-items:center;gap:8px;border-radius:10px;background:var(--card)}
+.tab[aria-selected=true]{background:var(--t);border-color:#435b4c}
+.decoder{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.jwt{background:#10261f;color:#d9ead7;border-radius:14px;padding:18px 20px;font:.84rem/1.7 var(--mono);overflow:auto}
+.jwt .raw{word-break:break-all;color:#8aa598;font-size:.74rem;line-height:1.5;border-bottom:1px dashed #3c5a4e;padding-bottom:12px;margin-bottom:12px}
+.raw .h{color:#ff9e9e}.raw .p{color:#c9a9ff}.raw .s{color:#7fd4ff}
+.jwt .line{display:block;border-left:3px solid transparent;padding-left:8px;margin-left:-11px;border-radius:2px;transition:background .2s}
+.jwt .line[data-q]{border-left-color:var(--qc)}
+.jwt .line.hl{background:#ffffff1a}
+.jwt .key{color:#ffd28a}.jwt .str{color:#bfe8a4}.jwt .numv{color:#9fd7ff}
+.claims{display:grid;gap:8px;align-content:start}
+.claim{border-left:4px solid var(--qc);background:var(--card);border-radius:4px 10px 10px 4px;padding:9px 12px;font-size:.9rem;border-top:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.claim small{display:block;font:600 .66rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--qc)}
+.claim code{background:#eef2ea;padding:1px 5px;border-radius:4px}
+.claim.hl{background:#f3f8ec}
+.footnote{font-size:.82rem;margin-top:10px}
+
+.compare{margin-top:26px;border:1px solid #a7bbae;border-radius:14px;overflow:auto;background:var(--card)}
+.compare table{border-collapse:collapse;width:100%;min-width:640px;font-size:.9rem}
+.compare th,.compare td{padding:10px 14px;text-align:left;border-bottom:1px solid #e1e7df}
+.compare thead th{background:var(--soft);font-weight:600}
+.compare thead th span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:6px;background:var(--t);font:italic 700 1rem var(--serif);margin-right:6px;border:1px solid #435b4c66}
+.compare tbody th{font:600 .7rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.compare td.same{background:#e3f4d4;font-weight:600;color:#1f5a3f}
+.compare td.diff{background:#ece5fd;font-weight:600;color:#4b33a0}
+.compare td.app{color:var(--app);font-weight:600}
+.compare caption{caption-side:bottom;text-align:left;padding:10px 14px;font-size:.84rem;color:var(--muted)}
+
+/* notes */
+#notes{padding:40px 0 70px;max-width:940px}
+#notes h2{margin:4px 0 16px}
+details.note{border-top:1px solid #bccabe;padding:0 3px}
+details.note summary{padding:14px 4px;font-weight:600}
+details.note p,details.note ul{padding:0 5px 17px}
+details.note ul{padding-left:24px}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;font-size:.84rem;color:var(--muted)}
+
+dialog{max-width:min(480px,90vw);border:1px solid #a1b19e;border-radius:14px;padding:24px;color:var(--ink);background:#f7f9f4}
+dialog::backdrop{background:#10251ecc}
+dialog form{text-align:right}
+dialog h2{margin:6px 0 12px}
+
+@media(max-width:1080px){
+ .tour{grid-template-columns:minmax(0,1fr)}
+ .panel{position:static;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel .card:first-child{grid-column:1/-1}
+ .pane{max-height:52vh}
+}
+@media(max-width:760px){
+ .hero{grid-template-columns:1fr;padding:24px 0 16px}
+ .deck{transform:scale(.8);transform-origin:left center;margin:0;height:160px}
+ .phases{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{grid-template-columns:minmax(0,1fr)}
+ .decoder{grid-template-columns:minmax(0,1fr)}
+ .hero>div{min-width:0}
+ .qa{grid-template-columns:1fr}
+ nav{gap:12px}nav a{font-size:.82rem}
+ .speed{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+ .checks li,.reply-bubble.show{opacity:1}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><b class="brand"><span class="logo" aria-hidden="true">◈</span> Identity Atlas</b>
+<nav><a href="#tour">Diagram</a><a href="#tokens">Tokens</a><a href="#notes">Field notes</a><a href="https://github.com/larswillrich/follow-the-token">GitHub</a></nav></div></header>
+
+<main class="wrap">
+<section class="hero">
+ <div>
+  <div class="eyebrow">Microsoft Entra · OAuth 2.0 · On-behalf-of · Agent ID</div>
+  <h1>Follow the <em>token.</em></h1>
+  <p>One question, an API gateway in the middle, an agent with two kinds of authority — and four access tokens. Step through every hop and ask: <b>who is calling, on whose behalf, for which API, and who decides?</b></p>
+  <div class="ask"><div class="avatar" aria-hidden="true">M</div><div class="bubble">“Which morning is free next week, taking company holidays into account?”<small>Maya · fictional user</small></div></div>
+  <div class="legend" aria-label="Legend">
+   <span><i></i>Delegated — on behalf of Maya</span>
+   <span><i class="app"></i>App-only — as the agent itself</span>
+   <span><i class="reply"></i>Reply</span>
+  </div>
+ </div>
+ <div class="deck" id="deck" aria-label="The four tokens"></div>
+</section>
+
 <section id="tour" aria-label="Interactive sequence diagram">
-<div class="toolbar"><h2>Sequence diagram</h2><button id="reset">Restart</button></div>
-<p class="hint">Select a message to inspect it. Solid arrows show requests and dashed arrows show replies. Use ← and → to step through.</p>
-<div class="board"><div class="pane" id="pane" tabindex="0" aria-label="Sequence diagram, scroll to explore all participants and messages"><div class="paper"><div id="lanes"></div><div id="arrows"></div></div></div>
-<div class="reader"><div class="controls"><button id="prev">Previous</button><span id="counter" role="status"></span><button id="next">Next</button></div><div id="scene"></div></div></div></section><section id="notes"><div class="eyebrow">Reference</div><h2>Field notes</h2><div id="refs"></div></section></main><dialog id="inspect"><form method="dialog"><button aria-label="Close inspector">Close</button></form><div id="info"></div></dialog><script>'use strict';
-const $ = id => document.getElementById(id);
-const actors = {
-  'User app':'Maya asks a scheduling question in this fictional app. The app signs her in with Entra and presents a delegated access token to the gateway.',
-  'Entra':'Microsoft Entra ID authenticates principals, evaluates applicable policies and issues access tokens for a particular audience.',
-  'Gateway':'One public entry point routes requests to independently authorized backends. It authenticates with its own application identity when requesting a downstream token.',
-  'Agent API':'The scheduling backend validates the incoming request, selects tools and enforces which operations Maya may trigger. In the hosted multi-instance example, its inbound audience is the blueprint client ID.',
-  'Graph':'Microsoft Graph serves Maya’s calendar according to her access and the delegated calendar permission.',
-  'Holiday API':'A fictional, Entra-protected business-data service returns company holiday dates to applications assigned its read role.'
+ <div class="toolbar">
+  <div><h2>Sequence diagram</h2><p>Click any arrow or press <kbd>←</kbd> <kbd>→</kbd> · <kbd>Space</kbd> plays the tour · click a participant for its role.</p></div>
+  <div class="controls">
+   <button id="reset" title="Restart (Home)">↺ Restart</button>
+   <button id="prev" title="Previous (←)">← Prev</button>
+   <span id="counter" role="status"></span>
+   <button id="next" title="Next (→)">Next →</button>
+   <button id="play" title="Play / pause (Space)">▶ Play</button>
+   <label class="speed">Speed <select id="speed"><option value="6000">Slow</option><option value="4200" selected>Normal</option><option value="2600">Fast</option></select></label>
+  </div>
+ </div>
+ <div class="phases" id="phases"></div>
+ <div class="tour">
+  <div class="board"><div class="pane" id="pane" tabindex="0" aria-label="Sequence diagram, scroll to explore all participants and messages"><div class="paper" id="paper"><div id="lanes"></div><div id="arrows"></div></div></div></div>
+  <div class="panel">
+   <div class="card" id="scene" aria-live="polite"></div>
+   <div class="card"><h4><span>Token wallet</span><span id="walletnote"></span></h4><div class="wallet" id="wallet"></div></div>
+   <div class="card"><h4><span>Maya’s week · mornings</span></h4><div class="week" id="week"></div><p id="weeknote"></p>
+    <div class="reply-bubble" id="answer"><div class="bubble">Wednesday morning is free.</div><div class="avatar" aria-hidden="true">AI</div></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="tokens" aria-label="Inside the tokens">
+ <div class="eyebrow">Decoded</div>
+ <h2>Inside the tokens</h2>
+ <p>Every access token answers the same questions in its claims. Pick a token and hover a claim to see what it proves. Values are illustrative placeholders — never paste real tokens into a website.</p>
+ <div class="tabs" id="tabs" role="tablist"></div>
+ <div class="decoder"><div class="jwt" id="jwt"></div><div class="claims" id="claims"></div></div>
+ <div class="compare"><table id="compare"></table></div>
+</section>
+
+<section id="notes"><div class="eyebrow">Reference</div><h2>Field notes</h2><div id="refs"></div></section>
+</main>
+<footer><div class="wrap">Educational simulation. It signs no one in, requests no tokens and calls no APIs. Maya, her calendar, the holidays, the Holiday API and the custom permissions are fictional. · <a href="https://github.com/larswillrich/follow-the-token">Source &amp; written guide</a></div></footer>
+
+<dialog id="inspect"><form method="dialog"><button aria-label="Close">Close</button></form><div id="info"></div></dialog>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const lanes=[
+ {name:'User app',icon:'▢',role:'Client'},
+ {name:'Gateway',icon:'⇆',role:'API gateway'},
+ {name:'Entra',icon:'◈',role:'Token issuer'},
+ {name:'Agent API',icon:'✦',role:'Agent'},
+ {name:'Graph',icon:'▦',role:'Resource'},
+ {name:'Holiday API',icon:'☀',role:'Resource'}
+];
+const actors={
+ 'User app':'Maya asks a scheduling question in this fictional app. The app signs her in with Entra and presents a delegated access token to the gateway.',
+ 'Entra':'Microsoft Entra ID authenticates principals, evaluates applicable policies and issues access tokens for a particular audience. Every token in this tour is minted here.',
+ 'Gateway':'One public entry point routes requests to independently authorized backends. It validates the inbound token, picks the backend and authenticates with its own application identity when requesting a downstream token (OBO).',
+ 'Agent API':'The scheduling backend validates the incoming request, selects tools and enforces which operations Maya may trigger. It acts as an Agent Identity; in the hosted multi-instance example, its inbound audience is the blueprint client ID.',
+ 'Graph':'Microsoft Graph serves Maya’s calendar according to her own access and the delegated calendar permission.',
+ 'Holiday API':'A fictional, Entra-protected business-data service returns company holiday dates to applications assigned its read role. It never sees Maya.'
 };
-const tokens = {
- A:['Gateway API','User app','Maya','Gateway.Invoke','Delegated','#e8e8d1'],
- B:['Agent API · blueprint client ID','Gateway','Maya','Agent.Invoke','Delegated','#a5d8cb'],
- C:['Microsoft Graph','Agent Identity','Maya','Calendars.Read','Delegated','#efc99f'],
- D:['Holiday API','Agent Identity','Agent Identity','Holidays.Read.All','App-only','#dbefa2']
+const Q=[['who','Who is calling?'],['behalf','On whose behalf?'],['api','For which API?'],['decide','Who decides?']];
+const tokens={
+ A:{access:'Delegated',aud:'Gateway API',client:'User app',subject:'Maya',perm:'Gateway.Invoke',color:'var(--tA)',holder:'User app',
+  payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<gateway-api-client-id>',azp:'<user-app-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Gateway.Invoke',iat:1764500000,exp:1764503900,ver:'2.0'}},
+ B:{access:'Delegated (OBO)',aud:'Agent API · blueprint client ID',client:'Gateway',subject:'Maya',perm:'Agent.Invoke',color:'var(--tB)',holder:'Gateway',
+  payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<agent-blueprint-client-id>',azp:'<gateway-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Agent.Invoke',iat:1764500004,exp:1764503904,ver:'2.0'}},
+ C:{access:'Delegated (OBO)',aud:'Microsoft Graph',client:'Agent Identity',subject:'Maya',perm:'Calendars.Read',color:'var(--tC)',holder:'Agent',
+  payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'https://graph.microsoft.com',azp:'<agent-identity-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Calendars.Read',iat:1764500007,exp:1764503907},
+  note:'Graph tokens belong to Graph: the agent forwards C but should not parse or validate it.'},
+ D:{access:'App-only',aud:'Holiday API',client:'Agent Identity',subject:'Agent Identity',perm:'Holidays.Read.All',color:'var(--tD)',holder:'Agent',
+  payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<holiday-api-client-id>',azp:'<agent-identity-client-id>',oid:'<agent-identity-object-id>',sub:'<agent-identity-object-id>',roles:['Holidays.Read.All'],idtyp:'app',iat:1764500011,exp:1764503911,ver:'2.0'},
+  note:'No name, no scp, no Maya: the holiday service only learns which agent is calling.'}
 };
-const notes = [
+const claimInfo={
+ iss:['decide','Issuer','Entra in your tenant signed this. The API trusts only its expected issuer.'],
+ aud:['api','Audience','The one API that may accept this token. A token for the gateway is useless at Graph.'],
+ azp:['who','Acting client','The application that requested the token and is presenting it.'],
+ oid:['behalf','Represented principal','The user (or, app-only, the agent itself) the call is made for.'],
+ sub:['behalf','Subject','Same principal as oid. In app-only tokens actor and subject coincide.'],
+ name:['behalf','Display name','Convenience only. Authorize on oid, never on a name.'],
+ scp:['perm','Delegated scope','What the client may do for the user — capped by the user’s own rights.'],
+ roles:['perm','Application role','Permission assigned to the agent identity itself. No user involved.'],
+ idtyp:['who','Identity type','“app” marks a token without any user.'],
+ iat:['decide','Issued at','Unix time the token was minted.'],
+ exp:['decide','Expires','Validators reject the token after this moment; libraries cache and reuse it until then.'],
+ ver:['decide','Token version','Entra v2.0 access token format.']
+};
+
+// [from,to,label,token,reply,detail,path,questions,checks,request]
+const messages=[
+ [0,2,'Sign in',null,false,'Maya signs in through the user app. The app requests delegated access to the gateway. This arrow summarizes the interactive sign-in flow.','del',
+  ['User app (public client)','Maya','Gateway API','Entra: credentials, consent, Conditional Access'],null,
+  'GET /authorize?client_id=<user-app>\n  &scope=api://gateway/Gateway.Invoke\n  &response_type=code&code_challenge=…\n<span class="c"># + code redemption at /token (PKCE)</span>'],
+ [2,0,'Issue A','A',true,'Entra issues the app a signed access token for the gateway, carrying Maya’s user context.','del'],
+ [0,1,'Ask with A','A',false,'The app sends Maya’s question with A as bearer token. Gateway middleware validates A, checks Gateway.Invoke and Maya’s access to the scheduling route, then selects the agent backend.','del',
+  ['User app','Maya','Gateway API','Gateway middleware'],
+  ['Signature against Entra public keys','Issuer & tenant','Audience = Gateway API','Not expired','Scope Gateway.Invoke','Maya may use the scheduling route'],
+  'POST /schedule\nAuthorization: Bearer <span class="v">&lt;token A&gt;</span>'],
+ [1,2,'Exchange A (OBO)','A',false,'The gateway authenticates with its own application identity and submits A as a user assertion. It requests delegated access to the agent API — this is the on-behalf-of exchange.','del',
+  ['Gateway (own credential)','Maya — via A as user assertion','Agent API','Entra: permissions, consent, policy'],null,
+  'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">urn:ietf:params:oauth:grant-type:jwt-bearer</span>\n<span class="k">requested_token_use</span>=<span class="v">on_behalf_of</span>\n<span class="k">client_id</span>=<span class="v">&lt;gateway-client-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;gateway credential&gt;</span>\n<span class="k">assertion</span>=<span class="v">&lt;token A&gt;</span>   <span class="c"># Maya</span>\n<span class="k">scope</span>=<span class="v">api://&lt;agent-blueprint&gt;/Agent.Invoke</span>'],
+ [2,1,'Issue B','B',true,'Entra evaluates the gateway credential, user assertion, configured delegated permissions, consent and policy. The audience of B is the blueprint client ID in this hosted multi-instance model.','del'],
+ [1,3,'Call agent with B','B',false,'The gateway forwards the question with B. Agent middleware validates B, requires Agent.Invoke and authorizes which tools Maya may trigger. The agent chooses the calendar and holiday services. A never leaves the gateway.','del',
+  ['Gateway','Maya','Agent API (blueprint audience)','Agent middleware — not the LLM'],
+  ['Signature, issuer, expiry','Audience = blueprint client ID','Scope Agent.Invoke','Maya may trigger calendar + holiday tools'],
+  'POST /agents/scheduler/invoke\nAuthorization: Bearer <span class="v">&lt;token B&gt;</span>'],
+ [3,2,'Exchange B (OBO)','B',false,'The agent authenticates as its Agent Identity and supplies B as Maya’s user assertion. It requests previously consented calendar access to Graph. The blueprint credential and child-bound intermediate token T1 are explained in the field notes.','del',
+  ['Agent Identity (T1 as client assertion)','Maya — via B as user assertion','Microsoft Graph','Entra: inherited permissions, admin consent, policy'],null,
+  'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">urn:ietf:params:oauth:grant-type:jwt-bearer</span>\n<span class="k">requested_token_use</span>=<span class="v">on_behalf_of</span>\n<span class="k">client_id</span>=<span class="v">&lt;agent-identity-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;T1&gt;</span>   <span class="c"># child-bound, from blueprint</span>\n<span class="k">assertion</span>=<span class="v">&lt;token B&gt;</span>   <span class="c"># Maya</span>\n<span class="k">scope</span>=<span class="v">https://graph.microsoft.com/Calendars.Read</span>'],
+ [2,3,'Issue C','C',true,'Entra issues a delegated Graph token to the agent under the configured calendar scopes, consent and policies. Maya remains the represented user — the third token in a row that carries her.','del'],
+ [3,4,'Read calendar with C','C',false,'The agent calls Microsoft Graph. Graph validates C, checks Calendars.Read and enforces Maya’s access to the requested calendar.','del',
+  ['Agent Identity','Maya','Microsoft Graph','Graph'],
+  ['Audience = Microsoft Graph','Scope Calendars.Read','Maya can read this calendar'],
+  'GET https://graph.microsoft.com/v1.0/me/calendarView?…\nAuthorization: Bearer <span class="v">&lt;token C&gt;</span>'],
+ [4,3,'Open mornings',null,true,'Graph returns two open mornings from the fictional calendar: Tuesday and Wednesday.','del'],
+ [3,2,'Request D (app-only)',null,false,'The agent uses its own client authentication to request app-only access to the holiday API. This client credentials request contains no user assertion — Maya is not part of it.','app',
+  ['Agent Identity (T1 as client assertion)','Nobody else — the agent itself','Holiday API','Entra: assigned application role'],null,
+  'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">client_credentials</span>\n<span class="k">client_id</span>=<span class="v">&lt;agent-identity-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;T1&gt;</span>\n<span class="k">scope</span>=<span class="v">api://holiday-api/.default</span>\n<span class="c"># no assertion → no user</span>'],
+ [2,3,'Issue D','D',true,'Entra issues D for the holiday service using the agent’s explicitly assigned application permission. The agent is both actor and subject.','app'],
+ [3,5,'Read holidays with D','D',false,'The holiday API validates D, requires Holidays.Read.All and applies its business rules. It cannot see Maya — so the agent must already have checked whether Maya may trigger this lookup.','app',
+  ['Agent Identity','The agent itself','Holiday API','Holiday API + the agent’s own policy check'],
+  ['Audience = Holiday API','Role Holidays.Read.All','Business rules',{t:'Maya’s right to trigger it was checked upstream by the agent',warn:1}],
+  'GET /holidays?office=<maya-office>&week=next\nAuthorization: Bearer <span class="v">&lt;token D&gt;</span>'],
+ [5,3,'Holiday dates',null,true,'The holiday service returns Tuesday as a company holiday for Maya’s office. The agent removes Tuesday from the two available mornings.','app'],
+ [3,1,'Return answer',null,true,'The agent tells the gateway that Wednesday morning is free. The response combines the delegated and the app-only lookup.','del'],
+ [1,0,'Show answer',null,true,'The gateway returns the result to the app. Maya sees “Wednesday morning is free.” The downstream access tokens B, C and D stay with their callers.','del']
+];
+const phases=[
+ {name:'Reach the agent',sub:'Sign-in · gateway OBO · A → B',from:0,to:5,c:'var(--del)'},
+ {name:'On behalf of Maya',sub:'Agent OBO · B → C · Graph',from:6,to:9,c:'#1f7a8c'},
+ {name:'As the agent',sub:'Client credentials · D · Holiday API',from:10,to:13,c:'var(--app)'},
+ {name:'Answer',sub:'Back through the gateway',from:14,to:15,c:'var(--accent)'}
+];
+const issuedAt={A:1,B:4,C:7,D:11};
+const holderText={A:'held by User app',B:'held by Gateway',C:'held by Agent',D:'held by Agent'};
+
+const notes=[
  ['What does each receiving API validate?','API middleware verifies the signature with trusted Entra public keys, the issuer and tenant, the intended audience, and the validity period. It then checks delegated scopes or application roles and business authorization. The language model does not perform these checks. Signature verification uses public keys. A confidential backend uses its own credential to acquire tokens. An ordinary bearer API call over TLS needs no additional private-key proof.'],
- ['How does the Agent Identity blueprint fit in?','An Agent Identity is a special Entra service principal representing the acting agent and its permissions in policy and audit. It adds no server hop. The blueprint supplies protocol configuration and credentials. For hosted multi-instance OBO, B must target the blueprint client ID. The blueprint authenticates and obtains an intermediate token bound to the selected child. The child presents that token as its client assertion and B as its user assertion to request C. To request D, the child uses its client assertion without B. In this hosted OBO model, configure inheritable delegated permissions and admin consent on the blueprint. A single-instance agent shares the blueprint client ID and authenticates directly without that intermediate step.'],
+ ['How does the Agent Identity blueprint fit in?','An Agent Identity is a special Entra service principal representing the acting agent and its permissions in policy and audit. It adds no server hop. The blueprint supplies protocol configuration and credentials. For hosted multi-instance OBO, B must target the blueprint client ID. The blueprint authenticates and obtains an intermediate token T1 bound to the selected child. The child presents T1 as its client assertion and B as its user assertion to request C. To request D, the child uses its client assertion without B. In this hosted OBO model, configure inheritable delegated permissions and admin consent on the blueprint. A single-instance agent shares the blueprint client ID and authenticates directly without that intermediate step.'],
  ['When does the gateway need an exchange?','Here one external audience serves independently protected backends. An exchange gives each backend a token for its own audience and permissions, at the cost of another confidential client, consent configuration and token acquisition. A pass-through gateway can forward an existing token when it already targets the backend or a shared logical API. The gateway needs to know only the selected backend. The agent chooses its own downstream tools.'],
  ['Can an access token be used again?','Yes. Access tokens have limited lifetimes and can authorize multiple matching calls while valid. A token library can reuse a cached token for the same user or application, audience and permissions when appropriate. The tour shows logical acquisition steps. A cache hit can avoid a trip to Entra.'],
  ['How do JWT, bearer and OBO relate?','JWT (RFC 7519) is a token format. Signing protects integrity and authenticity, while encryption protects confidentiality. Bearer (RFC 6750) describes how possession authorizes presentation. RFC 7523 defines JWT assertions for OAuth grants and client authentication, without universally requiring client authentication for every grant. Entra OBO uses the JWT-bearer grant with requested_token_use=on_behalf_of, a user assertion for the requesting middle tier and confidential client authentication. RFC 8693 specifies a separate OAuth token exchange protocol.'],
  ['Is Agent Identity required?','A classic registered application and its service principal can also use OBO and client credentials and can be managed individually. Agent ID adds agent classification, blueprint-based instance identities, targeted policies, audit, sponsorship and lifecycle management. API access still depends on permissions, consent and authorization.']
 ];
-const sources = [
+const sources=[
  ['Gateway authorization patterns','https://learn.microsoft.com/en-us/azure/api-management/authentication-authorization-overview'],
  ['Microsoft Entra OBO','https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow'],
  ['Hosted agent OBO','https://learn.microsoft.com/en-us/entra/agent-id/agent-on-behalf-of-oauth-flow'],
@@ -38,74 +410,144 @@ const sources = [
  ['Access tokens','https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens'],
  ...[7519,6750,7523,8693].map(n=>['RFC '+n,'https://www.rfc-editor.org/rfc/rfc'+n+'.html'])
 ];
-let current=0;
-function openInfo(name,token=false){
- let html;
- if(token){const [aud,client,subject,permission,type]=tokens[name];
- html='<div class="eyebrow">'+type+' access</div><h2>Token '+name+'</h2><p><b>Issued by</b> Microsoft Entra ID<br><b>Audience</b> '+aud+'<br><b>Acting client</b> '+client+'<br><b>For</b> '+subject+'<br><b>'+(type==='App-only'?'Application role':'Delegated scope')+'</b> '+permission+'</p><p>Illustrative permission labels are used for the fictional APIs.</p>';
- }else html='<div class="eyebrow">Actor</div><h2>'+name+'</h2><p>'+actors[name]+'</p>';
- $('info').innerHTML=html;$('inspect').setAttribute('aria-label',token?'Token '+name:name);$('inspect').showModal();
-}
-$('refs').innerHTML=notes.map(([q,a])=>'<details><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<details><summary>Primary sources and protocol references</summary><ul>'+sources.map(([title,url])=>'<li><a href="'+url+'">'+title+'</a></li>').join('')+'</ul></details>';
-const lanes = ['User app','Gateway','Entra','Agent API','Graph','Holiday API'];
-// Source, destination, label, token, response flag, and the selected message's explanation.
-const messages = [
- [0,2,'Sign in',null,false,'Maya signs in through the user app. The app requests delegated access to the gateway. This arrow summarizes the interactive sign-in flow.'],
- [2,0,'Issue A','A',true,'Entra issues the app a signed access token for the gateway, carrying Maya’s user context.'],
- [0,1,'Ask with A','A',false,'Gateway middleware validates A and checks Gateway.Invoke and Maya’s access to the scheduling route. The gateway selects the agent backend.'],
- [1,2,'Exchange A','A',false,'The gateway authenticates with its own application identity and submits A as a user assertion. It requests delegated access to the agent API.'],
- [2,1,'Issue B','B',true,'Entra evaluates the gateway credential, user assertion, configured delegated permissions, consent and policy. The audience of B is the blueprint client ID in this hosted multi-instance model.'],
- [1,3,'Call agent with B','B',false,'The gateway forwards the question with B. Agent middleware validates B, requires Agent.Invoke and authorizes which tools Maya may trigger. The agent chooses the calendar and holiday services.'],
- [3,2,'Exchange B','B',false,'The agent authenticates as its Agent Identity and supplies B as Maya’s user assertion. It requests previously consented calendar access to Graph. The blueprint credential and child-bound intermediate token are explained in Field notes.'],
- [2,3,'Issue C','C',true,'Entra issues a delegated Graph token to the agent under the configured calendar scopes, consent and policies. Maya remains the represented user.'],
- [3,4,'Read with C','C',false,'The agent calls Microsoft Graph. Graph validates C, checks Calendars.Read and enforces Maya’s access to the requested calendar.'],
- [4,3,'Calendar slots',null,true,'Graph returns two open mornings from the fictional calendar, Tuesday and Wednesday.'],
- [3,2,'Request D',null,false,'The agent uses its own client authentication to request app-only access to the holiday API. This client credentials request contains no user assertion.'],
- [2,3,'Issue D','D',true,'Entra issues D for the holiday service using the agent’s explicitly assigned application permission. The agent is both actor and subject.'],
- [3,5,'Read holidays with D','D',false,'The holiday API validates D, requires Holidays.Read.All and applies its business rules. The agent has already checked whether Maya may trigger this lookup.'],
- [5,3,'Holiday dates',null,true,'The holiday service returns Tuesday as a company holiday for Maya’s office. The agent removes Tuesday from the two available mornings.'],
- [3,1,'Return answer',null,true,'The agent tells the gateway that Wednesday morning is free. The response contains the combined result of the delegated and app-only lookups.'],
- [1,0,'Show answer',null,true,'The gateway returns the result to the app. Maya sees “Wednesday morning is free.” The downstream access tokens stay with their callers.']
-];
-$('lanes').innerHTML=lanes.map(name=>'<button data-actor="'+name+'">'+name+'</button>').join('');
-$('arrows').innerHTML=messages.map(([from,to,label,token,reply],i)=>{
- const start=(Math.min(from,to)+0.5)/lanes.length*100;
- const span=Math.abs(from-to)/lanes.length*100;
- return '<button class="message" data-index="'+i+'" aria-label="Message '+(i+1)+', '+lanes[from]+' to '+lanes[to]+': '+label+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+label+'</span></span></button>';
+
+/* ---------- static rendering ---------- */
+const chip=t=>'<span class="chip" style="--t:'+tokens[t].color+'">'+t+'</span>';
+$('deck').innerHTML=Object.entries(tokens).map(([k,t],i)=>'<button class="ticket" style="--i:'+i+';--t:'+t.color+'" data-decode="'+k+'"><small>'+t.access+'</small><strong>'+k+'</strong><i>→ '+t.aud.split(' ·')[0]+'</i></button>').join('');
+$('phases').innerHTML=phases.map((p,i)=>'<button class="phase" style="--pc:'+p.c+'" data-phase="'+i+'"><span class="n">'+String(p.from+1).padStart(2,'0')+'–'+String(p.to+1).padStart(2,'0')+'</span><b>'+p.name+'</b><small>'+p.sub+'</small><span class="fill"></span></button>').join('');
+$('lanes').innerHTML=lanes.map(l=>'<button data-actor="'+l.name+'"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+l.role+'</small></button>').join('');
+$('paper').insertAdjacentHTML('afterbegin','<div class="band" style="--l:1;--bc:#fff6d655"><em>in the middle</em></div><div class="band" style="--l:3;--bc:#efe9ff55"></div>');
+const pos=l=>(l+.5)/lanes.length*100;
+$('arrows').innerHTML=messages.map(([from,to,label,token,reply,,path],i)=>{
+ const start=pos(Math.min(from,to)), span=Math.abs(from-to)/lanes.length*100;
+ return '<button class="message '+path+'" data-index="'+i+'" aria-label="Message '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+label+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+label+'</span></span></button>';
 }).join('');
+$('wallet').innerHTML=Object.keys(tokens).map(k=>'<button class="slot" data-decode="'+k+'" style="--t:'+tokens[k].color+'"><b>'+k+'</b><small class="h">not issued</small><small>'+tokens[k].perm+'</small></button>').join('');
+const days=['Mon','Tue','Wed','Thu','Fri'];
+$('week').innerHTML=days.map(d=>'<div class="day"><b>'+d+'</b><small>?</small></div>').join('');
+$('refs').innerHTML=notes.map(([q,a])=>'<details class="note"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<details class="note"><summary>Primary sources and protocol references</summary><ul>'+sources.map(([t,u])=>'<li><a href="'+u+'">'+t+'</a></li>').join('')+'</ul></details>';
+
+/* token decoder */
+const b64=s=>btoa(unescape(encodeURIComponent(s))).replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+function renderDecoder(k){
+ const t=tokens[k];
+ $('tabs').innerHTML=Object.keys(tokens).map(x=>'<button class="tab" role="tab" aria-selected="'+(x===k)+'" data-decode="'+x+'" style="--t:'+tokens[x].color+'">'+chip(x)+tokens[x].access+'</button>').join('');
+ const header={typ:'JWT',alg:'RS256',kid:'<entra-signing-key-id>'};
+ const raw='<span class="h">'+b64(JSON.stringify(header)).slice(0,36)+'</span>.<span class="p">'+b64(JSON.stringify(t.payload)).slice(0,120)+'…</span>.<span class="s">'+'signature-by-entra'+'</span>';
+ const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
+ const val=v=>Array.isArray(v)?'[ '+v.map(x=>'<span class="str">"'+esc(x)+'"</span>').join(', ')+' ]':typeof v==='number'?'<span class="numv">'+v+'</span>':'<span class="str">"'+esc(v)+'"</span>';
+ const lines=Object.entries(t.payload).map(([c,v])=>{const q=(claimInfo[c]||[])[0];return '<span class="line"'+(q?' data-q="'+q+'" style="--qc:var(--q-'+q+')"':'')+' data-claim="'+c+'">  <span class="key">"'+c+'"</span>: '+val(v)+',</span>';});
+ $('jwt').innerHTML='<div class="raw">'+raw+'</div><span class="c" style="color:#8aa598"># payload of token '+k+' (decoded, illustrative)</span><br>{<br>'+lines.join('')+'}';
+ const show=['iss','aud','azp','oid','scp','roles','idtyp','exp'].filter(c=>c in t.payload);
+ $('claims').innerHTML=show.map(c=>{const [q,title,txt]=claimInfo[c];const qt=(Q.find(x=>x[0]===q)||[,q==='perm'?'With which permission?':''])[1];
+  return '<div class="claim" data-claim="'+c+'" style="--qc:var(--q-'+q+')"><small>'+qt+'</small><b><code>'+c+'</code> · '+title+'</b><br>'+txt+'</div>';}).join('')+(t.note?'<p class="footnote">'+t.note+'</p>':'');
+}
+const hl=(c,on)=>document.querySelectorAll('[data-claim="'+c+'"]').forEach(e=>e.classList.toggle('hl',on));
+['jwt','claims'].forEach(id=>{$(id).addEventListener('mouseover',e=>{const el=e.target.closest('[data-claim]');document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(el)hl(el.dataset.claim,true);});});
+
+/* comparison table */
+const rows=[['Access','access'],['Acting client','client'],['On behalf of','subject'],['Audience','aud'],['Permission','perm']];
+$('compare').innerHTML='<thead><tr><th></th>'+Object.keys(tokens).map(k=>'<th><span style="--t:'+tokens[k].color+'">'+k+'</span>'+tokens[k].access+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([n,f])=>'<tr><th>'+n+'</th>'+Object.keys(tokens).map(k=>{let cls='';if(f==='subject')cls=tokens[k].subject==='Maya'?'same':'diff';if(f==='access'&&k==='D')cls='app';return '<td class="'+cls+'">'+(f==='perm'?'<code>'+tokens[k][f]+'</code>':tokens[k][f])+'</td>';}).join('')+'</tr>').join('')+'</tbody><caption>Maya survives every exchange from A to C — acting client, audience and permission change at each hop. D represents the agent itself.</caption>';
+
+/* ---------- stepping ---------- */
+let current=0,timer=null;
+function openActor(name){$('info').innerHTML='<div class="eyebrow">'+(lanes.find(l=>l.name===name)||{}).role+'</div><h2>'+name+'</h2><p>'+actors[name]+'</p>';$('inspect').showModal();}
+function decode(k){renderDecoder(k);$('tokens').scrollIntoView({behavior:reduced?'auto':'smooth'});}
+
+function animatePacket(row,from,to,token){
+ row.parentNode.querySelectorAll('.packet').forEach(p=>p.remove());
+ const p=document.createElement('span');
+ p.className='packet'+(token?'':' msg');
+ if(token){p.textContent=token;p.style.setProperty('--t',tokens[token].color);}else p.textContent='msg';
+ row.appendChild(p);
+ p.style.left=pos(to)+'%';
+ if(reduced||!p.animate)return;
+ p.animate([{left:pos(from)+'%',opacity:0},{opacity:1,offset:.15},{left:pos(to)+'%',opacity:1}],{duration:850,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+}
+
+function updateWorld(i){
+ // wallet
+ const curTok=messages[i][3];
+ document.querySelectorAll('.slot').forEach(s=>{const k=s.dataset.decode,on=i>=issuedAt[k];
+  s.classList.toggle('on',on);s.classList.toggle('live',on&&curTok===k);
+  s.querySelector('.h').textContent=on?holderText[k]:'not issued';});
+ const n=Object.values(issuedAt).filter(x=>i>=x).length;
+ $('walletnote').textContent=n+' / 4 issued';
+ // calendar
+ const st=['?','?','?','?','?'].map(t=>['',t]);
+ if(i>=9){st[0]=['busy','meeting'];st[1]=['free','free'];st[2]=['free','free'];st[3]=['busy','meeting'];st[4]=['busy','offsite'];}
+ if(i>=13)st[1]=['holiday','holiday'];
+ if(i>=14)st[2]=['answer','free ✓'];
+ [...$('week').children].forEach((d,j)=>{d.className='day '+st[j][0];d.querySelector('small').textContent=st[j][1];});
+ $('weeknote').textContent=i<9?'The agent has not looked at anything yet.':i<13?'From Graph, via token C — on behalf of Maya.':i<14?'Holiday API, via token D — as the agent itself.':'Delegated + app-only result, combined by the agent.';
+ $('answer').classList.toggle('show',i>=15);
+ // phases
+ document.querySelectorAll('.phase').forEach((b,j)=>{const p=phases[j];const f=i<p.from?0:i>p.to?100:(i-p.from+1)/(p.to-p.from+1)*100;b.querySelector('.fill').style.width=f+'%';b.setAttribute('aria-current',String(i>=p.from&&i<=p.to));});
+}
+
 function selectMessage(i,reveal=true){
- const [from,to,label,token,reply,detail]=messages[i];current=i;
- const rows=$('arrows').children, row=rows[i],pane=$('pane');
- for(const item of rows)item.toggleAttribute('data-active',item===row);
- for(const item of rows)item.setAttribute('aria-pressed',String(item===row));
- const headings=$('lanes').children;
- for(let j=0;j<headings.length;j++)headings[j].toggleAttribute('data-involved',j===from||j===to);
- $('counter').textContent='Message '+(i+1)+' of '+messages.length;
- $('scene').innerHTML='<div class="eyebrow">'+(reply?'Reply':'Request')+' · '+lanes[from]+' to '+lanes[to]+'</div><h3>'+label+'</h3><p>'+detail+'</p>'+(token?'<button class="inspect-token" data-token="'+token+'">Inspect token '+token+'</button>':'');
- $('prev').disabled=i===0;$('next').textContent=i===messages.length-1?'Start again':'Next';
+ const [from,to,label,token,reply,detail,path,qs,checks,req]=messages[i];current=i;
+ const rows=$('arrows').children,row=rows[i],pane=$('pane');
+ [...rows].forEach((r,j)=>{r.toggleAttribute('data-active',j===i);r.classList.toggle('past',j<i);r.setAttribute('aria-pressed',String(j===i));});
+ [...$('lanes').children].forEach((h,j)=>h.toggleAttribute('data-involved',j===from||j===to));
+ $('counter').textContent='Step '+(i+1)+' / '+messages.length;
+ let html='<div class="eyebrow"><span class="tag '+(reply?'reply':path)+'">'+(reply?'Reply':path==='app'?'App-only':'Delegated')+'</span>'+lanes[from].name+' → '+lanes[to].name+'</div><h3>'+(token?chip(token)+' ':'')+label+'</h3><p>'+detail+'</p>';
+ if(qs)html+='<div class="qa">'+qs.map((a,j)=>'<div class="q" style="--qc:var(--q-'+Q[j][0]+')"><small>'+Q[j][1]+'</small>'+a+'</div>').join('')+'</div>';
+ if(checks)html+='<div class="checks-title">'+lanes[to].name+' checks before answering</div><ul class="checks">'+checks.map((c,k)=>'<li style="--k:'+k+'" class="'+(c.warn?'warn':'')+'">'+(c.t||c)+'</li>').join('')+'</ul>';
+ if(req)html+='<details class="req"'+(from===0&&to===2?'':' open')+'><summary>'+(to===2?'Token request':'HTTP request')+' (illustrative)</summary><pre>'+req+'</pre></details>';
+ if(token)html+='<button class="inspect-token" data-decode="'+token+'">'+chip(token)+' Decode token '+token+'</button>';
+ $('scene').innerHTML=html;
+ $('prev').disabled=i===0;$('next').textContent=i===messages.length-1?'Start again ↺':'Next →';
+ updateWorld(i);
  if(reveal){
- const box=pane.getBoundingClientRect(), bounds=row.getBoundingClientRect(), bottom=box.top+pane.clientHeight;
- if(bounds.bottom>bottom)pane.scrollTop+=bounds.bottom-bottom;
- else if(bounds.top<box.top+$('lanes').offsetHeight)pane.scrollTop+=bounds.top-box.top-$('lanes').offsetHeight;
- const wire=row.querySelector('.wire').getBoundingClientRect();if(wire.left<box.left||wire.right>box.left+pane.clientWidth)pane.scrollLeft+=(wire.left+wire.right)/2-box.left-pane.clientWidth/2;
+  animatePacket(row,from,to,token);
+  const box=pane.getBoundingClientRect(),b=row.getBoundingClientRect(),lh=$('lanes').offsetHeight;
+  if(b.bottom>box.top+pane.clientHeight-10)pane.scrollTop+=b.bottom-box.top-pane.clientHeight+60;
+  else if(b.top<box.top+lh)pane.scrollTop+=b.top-box.top-lh-10;
+  const w=row.querySelector('.wire').getBoundingClientRect();
+  if(w.left<box.left||w.right>box.left+pane.clientWidth)pane.scrollLeft+=(w.left+w.right)/2-box.left-pane.clientWidth/2;
+  history.replaceState(null,'','#step-'+(i+1));
  }
 }
-document.addEventListener('click',event=>{
- const button=event.target.closest('button');if(!button)return;
- if(button.dataset.token)openInfo(button.dataset.token,true);
- else if(button.dataset.actor)openInfo(button.dataset.actor);
- else if(button.dataset.index!==undefined)selectMessage(Number(button.dataset.index));
- else if(button.id==='prev')selectMessage(Math.max(0,current-1));
- else if(button.id==='next')selectMessage((current+1)%messages.length);
- else if(button.id==='reset')selectMessage(0);
+
+function setPlaying(on){
+ clearInterval(timer);timer=null;
+ $('play').textContent=on?'❚❚ Pause':'▶ Play';
+ if(on){
+  if(current===messages.length-1)selectMessage(0);
+  timer=setInterval(()=>{if(current>=messages.length-1){setPlaying(false);return;}selectMessage(current+1);},Number($('speed').value));
+ }
+}
+$('speed').addEventListener('change',()=>{if(timer)setPlaying(true);});
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.decode){decode(b.dataset.decode);return;}
+ if(b.dataset.actor){openActor(b.dataset.actor);return;}
+ if(b.id==='play'){setPlaying(!timer);return;}
+ if(b.closest('dialog'))return;
+ const manual=b.dataset.index!==undefined||b.dataset.phase!==undefined||['prev','next','reset'].includes(b.id);
+ if(manual&&timer)setPlaying(false);
+ if(b.dataset.index!==undefined)selectMessage(Number(b.dataset.index));
+ else if(b.dataset.phase!==undefined)selectMessage(phases[b.dataset.phase].from);
+ else if(b.id==='prev')selectMessage(Math.max(0,current-1));
+ else if(b.id==='next')selectMessage((current+1)%messages.length);
+ else if(b.id==='reset')selectMessage(0);
 });
-// Keyboard control for presenting: arrows step through the sequence, Home restarts.
-document.addEventListener('keydown',event=>{
- if($('inspect').open||event.altKey||event.ctrlKey||event.metaKey)return;
- if(event.target.closest('input,textarea'))return;
- if(event.key==='ArrowRight'||event.key==='PageDown'){event.preventDefault();selectMessage((current+1)%messages.length);}
- else if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();selectMessage(Math.max(0,current-1));}
- else if(event.key==='Home'){event.preventDefault();selectMessage(0);}
+document.addEventListener('keydown',e=>{
+ if($('inspect').open||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target.closest('input,textarea,select'))return;
+ const k=e.key;
+ if(k==='ArrowRight'||k==='PageDown'){e.preventDefault();setPlaying(false);selectMessage((current+1)%messages.length);}
+ else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();setPlaying(false);selectMessage(Math.max(0,current-1));}
+ else if(k==='Home'){e.preventDefault();setPlaying(false);selectMessage(0);}
+ else if(k===' '&&!e.target.closest('button,summary')){e.preventDefault();setPlaying(!timer);}
+ else if(/^[abcd]$/i.test(k)){decode(k.toUpperCase());}
 });
-selectMessage(0,false);
-</script></body></html>
+
+renderDecoder('A');
+const m=location.hash.match(/^#step-(\d+)$/);
+selectMessage(m?Math.min(messages.length,Math.max(1,+m[1]))-1:0,!!m);
+</script>
+</body>
+</html>

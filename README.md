@@ -72,7 +72,14 @@ python3 -m http.server 8000
 # → http://localhost:8000
 ```
 
-**Controls:** click any arrow or use **← / →** to step through the 16 messages, **Home** to restart. Click a participant (top lane) for its role, and **Inspect token** for issuer, audience, acting client, subject and permission.
+**What you can do in the demo**
+
+- **Step or play:** click any arrow, use **← / →**, or press **Space** / **▶ Play** for an autoplay tour (three speeds). **Home** restarts. Chapters (*Reach the agent · On behalf of Maya · As the agent · Answer*) jump to each part.
+- **Watch the token travel:** an animated token chip moves along each arrow; delegated paths are green, app-only paths purple.
+- **Four questions per hop:** *Who is calling? On whose behalf? For which API? Who decides?* — plus the checklist the receiving API runs and the illustrative HTTP/token request (OBO jwt-bearer vs. client credentials).
+- **Token wallet & Maya's week:** see which tokens exist and who holds them, and how the calendar fills in (Graph via C → Tuesday holiday via D → Wednesday).
+- **Inside the tokens:** decoded, illustrative JWT payloads for A–D with claims (`aud`, `azp`, `oid`, `scp`/`roles`, `idtyp`) mapped to the four questions; press **A–D** to jump there. A comparison table shows Maya surviving A → C.
+- **Deep links:** `#step-7` opens a specific step — handy for slides.
 
 ## Disclaimer
 
