@@ -9,9 +9,9 @@
 :root{
  --bg:#f5f6f1;--ink:#172e2a;--muted:#4a5f54;--line:#c6d1c5;--soft:#e9eee6;--card:#fff;
  --deep:#183e33;--deep2:#214c3e;--lime:#dcf5a0;--accent:#ef8139;
- --tA:#f3df8f;--tB:#8fd3c1;--tC:#f2b98a;--tD:#c9b8f5;
+ --tA:#f3df8f;--tB:#8fd3c1;--tC:#f2b98a;--tD:#c9b8f5;--tE:#f4b6cf;--tF:#a9c6f2;
  --del:#2f8a68;--app:#6b4fc8;
- --lB:#2f9e86;--lC:#d9772f;--lD:#7a5ad6;--lN:#93a39a;
+ --lB:#2f9e86;--lC:#d9772f;--lD:#7a5ad6;--lE:#c2417a;--lF:#2f6fd6;--lN:#93a39a;
  --q-who:#2f6fb3;--q-behalf:#2f8a68;--q-api:#c0621a;--q-perm:#6b4fc8;--q-decide:#9a3b5a;
  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--serif:Georgia,"Times New Roman",serif;
 }
@@ -51,7 +51,7 @@ code{font-family:var(--mono);font-size:.86em}
 .ask p{color:var(--ink);font-size:.95rem;line-height:1.35}
 .ask p b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.05rem}
 .ask p small{display:block;color:var(--muted);font-size:.84rem;margin-top:2px}
-.phases{display:grid;grid-template-columns:6fr 4fr 4fr 2.6fr;gap:5px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
 .phase{position:relative;text-align:left;border:1px solid var(--line);background:var(--card);padding:5px 9px 8px;border-radius:9px;overflow:hidden;font-weight:400;line-height:1.2;min-width:0}
 .phase b{display:block;font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .phase .n{font:600 .6rem var(--mono);color:var(--pc);letter-spacing:.06em;white-space:nowrap}
@@ -61,20 +61,20 @@ code{font-family:var(--mono);font-size:.86em}
 /* ---------- stage ---------- */
 .stage{position:relative;overflow:auto;overscroll-behavior:contain;background:var(--card)}
 .paper{position:relative;min-width:720px;min-height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);padding-left:34px}
-.paper:before{content:'';position:absolute;inset:0 0 0 34px;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#b4c6ba 50%,transparent calc(50% + 1px));background-size:calc(100% / 6) 100%;pointer-events:none}
-.band{position:absolute;top:0;bottom:0;left:calc(34px + (100% - 34px) / 6 * var(--l));width:calc((100% - 34px) / 6);background:var(--bc);pointer-events:none;transition:left .35s,opacity .35s}
+.paper:before{content:'';position:absolute;inset:0 0 0 34px;background-image:linear-gradient(90deg,transparent calc(50% - 1px),#b4c6ba 50%,transparent calc(50% + 1px));background-size:calc(100% / var(--n,6)) 100%;pointer-events:none}
+.band{position:absolute;top:0;bottom:0;left:calc(34px + (100% - 34px) / var(--n,6) * var(--l));width:calc((100% - 34px) / var(--n,6));background:var(--bc);pointer-events:none;transition:left .35s,opacity .35s}
 .band.focus{background:#dcf5a040;opacity:0}
 .band.focus.on{opacity:1}
-#lanes{display:grid;grid-template-columns:repeat(6,1fr);position:sticky;top:0;z-index:5;background:var(--soft);border-bottom:1px solid var(--line);padding-block:7px;box-shadow:-34px 0 var(--soft)}
+#lanes{display:grid;grid-template-columns:repeat(var(--n,6),1fr);position:sticky;top:0;z-index:5;background:var(--soft);border-bottom:1px solid var(--line);padding-block:7px;box-shadow:-34px 0 var(--soft)}
 #lanes button{border:1px solid transparent;padding:3px 2px;margin:0 4px;display:grid;justify-items:center;font-size:.86rem;line-height:1.2;border-radius:9px;transition:background .25s,color .25s}
 #lanes .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#fff;border:1px solid var(--line);font-size:.95rem;margin-bottom:2px}
 #lanes small{font:500 .6rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 #lanes button[data-involved]{background:var(--deep);color:#fff}
 #lanes button[data-involved] small{color:var(--lime)}
 #lanes button[data-involved] .ic{background:var(--lime);border-color:var(--lime)}
-#arrows{display:grid;grid-template-rows:repeat(14,minmax(38px,1fr));padding-bottom:6px}
+#arrows{display:grid;grid-template-rows:repeat(25,minmax(36px,1fr));padding-bottom:6px}
 .message{position:relative;width:100%;display:block;border:0;border-radius:0;color:#5d7468;font-size:.84rem;font-weight:500;padding:0;transition:opacity .35s}
-.message{--c:var(--lN)}.message.tok-B{--c:var(--lB)}.message.tok-C{--c:var(--lC)}.message.tok-D{--c:var(--lD)}
+.message{--c:var(--lN)}.message.tok-B{--c:var(--lB)}.message.tok-C{--c:var(--lC)}.message.tok-D{--c:var(--lD)}.message.tok-E{--c:var(--lE)}.message.tok-F{--c:var(--lF)}
 .message.future{opacity:.22}
 .message:has(.wire:hover):not(:disabled){background:#d4e6c74d;opacity:1}
 .message{cursor:default}.wire{cursor:pointer}
@@ -165,7 +165,7 @@ pre .k{color:#ffd28a}pre .v{color:#bfe8a4}pre .c{color:#8aa598;font-style:italic
 .ctl select{font:inherit;font-size:.8rem;border:1px solid #a1b1a8;border-radius:6px;background:transparent;padding:4px}
 #play{min-width:92px}
 .bar h4{font:600 .6rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.wallet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+.wallet{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .slot{border:1.5px dashed #b5c3b9;border-radius:8px;padding:3px 7px;display:flex;gap:6px;align-items:center;text-align:left;font-weight:400;background:transparent;min-width:0;transition:background .3s,box-shadow .3s}
 .slot b{font:italic 700 1.15rem/1 var(--serif);color:#b5c3b9}
 .slot small{font-size:.7rem;line-height:1.15;color:#93a59a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -267,14 +267,14 @@ details.note ul{padding-left:24px}
 
 <div class="intro">
  <div class="ask"><div class="avatar" aria-hidden="true">M</div>
-  <p><b>“Which morning is free next week, taking company holidays into account?”</b>
+  <p><b>“Which morning is free next week, taking company holidays into account? Please book a quiet room for it.”</b>
   <small id="introtext"></small></p></div>
  <div class="phases" id="phases"></div>
 </div>
 
 <main class="stage" id="stage">
  <div class="paper" id="paper">
-  <div class="band" style="--l:1;--bc:#fff6d666"></div>
+  <div class="band" style="--l:2;--bc:#fff6d666"></div>
   <div class="band focus" id="focusA"></div><div class="band focus" id="focusB"></div>
   <div id="lanes"></div>
   <div id="arrows"></div>
@@ -282,7 +282,7 @@ details.note ul{padding-left:24px}
  </div>
  <div id="welcome">
   <div class="w-card">
-   <div class="eyebrow">Interactive guide · 14 steps · about 3 minutes</div>
+   <div class="eyebrow">Interactive guide · 25 steps · about 5 minutes</div>
    <h2 id="w-title"></h2>
    <p id="w-text"></p>
    <div class="ideas" id="ideas"></div>
@@ -309,14 +309,14 @@ details.note ul{padding-left:24px}
 
 <dialog id="drawer" aria-label="Details">
  <div class="d-head">
-  <div class="d-tabs" role="tablist"><button data-dtab="tokens" role="tab">The three tokens</button><button data-dtab="notes" role="tab">Field notes</button></div>
+  <div class="d-tabs" role="tablist"><button data-dtab="tokens" role="tab">The five tokens</button><button data-dtab="notes" role="tab">Field notes</button></div>
   <span class="sp"></span><form method="dialog"><button>Close ✕</button></form>
  </div>
  <div class="d-body">
   <section id="d-tokens">
    <div class="eyebrow">Summary</div>
-   <h2>The three tokens</h2>
-   <p>Maya is on B and C. B opens the agent API and passes the gateway unchanged; C opens Graph. D belongs to the agent itself.</p>
+   <h2>The five tokens</h2>
+   <p>Maya is on B, C, E and F. B opens the agent API and passes the gateway unchanged; the agent exchanges it for C (Graph), E (MCP server) and F (facilities agent). D belongs to the agent itself.</p>
    <div class="badges" id="badges"></div>
    <div class="eyebrow">Decoded · illustrative</div>
    <h2>Inside the tokens</h2>
@@ -341,28 +341,37 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ================= data ================= */
 const lanes=[
- {name:'User app',icon:'▢',role:'Client'},
+ {name:'Maya',icon:'☺',role:'User'},
+ {name:'User app',icon:'▢',role:'Client app'},
  {name:'Gateway',icon:'⇆',role:'API gateway'},
  {name:'Entra',icon:'◈',role:'Token issuer'},
  {name:'Agent API',icon:'✦',role:'Agent'},
  {name:'Graph',icon:'▦',role:'Resource'},
- {name:'Holiday API',icon:'☀',role:'Resource'}
+ {name:'Holiday API',icon:'☀',role:'Resource'},
+ {name:'Rooms MCP',icon:'⚙',role:'MCP server'},
+ {name:'Facilities agent',icon:'❖',role:'Remote agent'}
 ];
 const actors={
- 'User app':'Maya asks a scheduling question in this fictional app. The app signs her in with Entra and presents a delegated access token for the scheduling API to the gateway.',
+ 'Maya':'The human user. She operates the app and signs in herself: her password, MFA and consent go only to Entra, never to the app, the gateway or any agent.',
+ 'User app':'The application Maya operates — here a backend web application, a confidential client with its own credential. It obtains the delegated token B for Maya and calls the scheduling route at the gateway.',
  'Entra':'Microsoft Entra ID authenticates principals, evaluates applicable policies and issues access tokens for a particular audience. Every token in this tour is minted here.',
  'Gateway':'One public entry point routes requests to independently authorized backends. It applies the selected route’s policies, records its decision and forwards the backend-audience token unchanged. It requests no tokens itself.',
- 'Agent API':'The scheduling backend validates the incoming request, selects tools and enforces which operations Maya may trigger. It acts as an Agent Identity; in the hosted multi-instance example, its inbound audience is the blueprint client ID.',
+ 'Agent API':'The scheduling backend validates the incoming request, selects tools and enforces which operations Maya may trigger. It acts as an Agent Identity; in the hosted multi-instance example, its inbound audience is the blueprint client ID. It is also the MCP client and the A2A client in this tour.',
  'Graph':'Microsoft Graph serves Maya’s calendar according to her own access and the delegated calendar permission.',
- 'Holiday API':'A fictional, Entra-protected business-data service returns company holiday dates to applications assigned its read role. It never sees Maya.'
+ 'Holiday API':'A fictional, Entra-protected business-data service returns company holiday dates to applications assigned its read role. It never sees Maya.',
+ 'Rooms MCP':'A fictional MCP server exposing a find_rooms tool over HTTP. It is an OAuth resource server: it accepts only tokens issued for itself and must not pass them through. For its own backend it acquires separate tokens.',
+ 'Facilities agent':'A second, fictional agent with its own Agent Identity. It receives tasks from other agents via A2A, declares its security requirements in its Agent Card, validates the caller’s token and books rooms.'
 };
 const simpleActors={
- 'User app':'The app Maya uses. It logs her in and asks the question for her.',
- 'Gateway':'The single front entrance. Every request comes in here first; the front desk checks the badge, writes the decision into its logbook and lets the request through to the right place.',
+ 'Maya':'The person asking. She logs in herself — only the badge office ever sees her password.',
+ 'User app':'The app Maya uses. It gets the badge for her and asks the question for her.',
+ 'Gateway':'The single front entrance. Every request comes in here first; the front desk checks the badge, writes the decision into its logbook and lets the request through.',
  'Entra':'Microsoft’s badge office. It knows who everyone is and prints every badge — each one valid for exactly one door.',
- 'Agent API':'The AI assistant. It works out the answer and fetches what it needs — sometimes for Maya, sometimes in its own name.',
+ 'Agent API':'The AI assistant. It works out the answer and fetches what it needs — sometimes for Maya, sometimes in its own name. It also uses tools and asks colleagues.',
  'Graph':'Microsoft’s service that holds Maya’s calendar. It only shows what Maya herself may see.',
- 'Holiday API':'A (fictional) company service with the list of public holidays. It doesn’t know Maya at all.'
+ 'Holiday API':'A (fictional) company service with the list of public holidays. It doesn’t know Maya at all.',
+ 'Rooms MCP':'A tool server: the assistant can use its tool “find rooms”. MCP is a standard plug for AI tools.',
+ 'Facilities agent':'Another AI assistant — a colleague who is responsible for booking rooms.'
 };
 const Q=[['who','Who is calling?'],['behalf','On whose behalf?'],['api','For which API?'],['decide','Who decides?']];
 const tokens={
@@ -374,7 +383,13 @@ const tokens={
   note:'Graph tokens belong to Graph: the agent forwards C but should not parse or validate it.'},
  D:{access:'App-only',aud:'Holiday API',client:'Agent Identity',subject:'Agent Identity',perm:'Holidays.Read.All',color:'var(--tD)',
   payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<holiday-api-client-id>',azp:'<agent-identity-client-id>',oid:'<agent-identity-object-id>',sub:'<agent-identity-object-id>',roles:['Holidays.Read.All'],idtyp:'app',iat:1764500011,exp:1764503911,ver:'2.0'},
-  note:'No name, no scp, no Maya: the holiday service only learns which agent is calling.'}
+  note:'No name, no scp, no Maya: the holiday service only learns which agent is calling.'},
+ E:{access:'Delegated (OBO)',aud:'Rooms MCP server',client:'Agent Identity',subject:'Maya',perm:'Rooms.Read',color:'var(--tE)',
+  payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<rooms-mcp-client-id>',azp:'<agent-identity-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Rooms.Read',iat:1764500015,exp:1764503915,ver:'2.0'},
+  note:'The MCP server accepts only tokens issued for itself and never forwards E. For its own backend it gets a separate token.'},
+ F:{access:'Delegated (OBO)',aud:'Facilities agent · blueprint client ID',client:'Agent Identity',subject:'Maya',perm:'Agent.Invoke',color:'var(--tF)',
+  payload:{iss:'https://login.microsoftonline.com/<tenant-id>/v2.0',aud:'<facilities-blueprint-client-id>',azp:'<scheduling-agent-identity-client-id>',oid:'<maya-object-id>',name:'Maya',scp:'Agent.Invoke',iat:1764500019,exp:1764503919,ver:'2.0'},
+  note:'Two identities in one token: Maya (oid) and the calling agent (azp). The facilities agent authorizes both.'}
 };
 const claimInfo={
  iss:['decide','Issuer','Entra in your tenant signed this. The API trusts only its expected issuer.'],
@@ -391,74 +406,113 @@ const claimInfo={
  ver:['decide','Token version','Entra v2.0 access token format.']
 };
 // [from,to,label,token,reply,detail,path,questions,checks,request]
+// lanes: 0 Maya · 1 User app · 2 Gateway · 3 Entra · 4 Agent API · 5 Graph · 6 Holiday API · 7 Rooms MCP · 8 Facilities agent
 const messages=[
- [0,2,'Sign in, request agent access',null,false,'Maya signs in. The app requests the scheduling API’s delegated scope. It calls that API through the gateway URL and does not need to know the backend’s network address.','del',
-  ['User app (public client)','Maya','Agent API (scheduling scope)','Entra: credentials, consent, Conditional Access'],null,
-  'GET /authorize?client_id=<user-app>\n  &scope=api://&lt;agent-blueprint&gt;/Agent.Invoke\n  &response_type=code&code_challenge=…\n<span class="c"># + code redemption at /token (PKCE)</span>'],
- [2,0,'Issue B','B',true,'B represents Maya, identifies the user app as the client and targets the scheduling API. For this hosted multi-instance agent, its audience is the blueprint client ID.','del'],
- [0,1,'Submit question with B','B',false,'The gateway validates B against the audience configured for the scheduling route, checks tenant and required scope, and applies its inbound policies. A denial ends the request here. It records the policy outcome in its audit trail — without the token, the prompt or any calendar data.','del',
+ [0,1,'Ask the question',null,false,'Maya types her question into the scheduling application she operates: find a free morning next week, mind the company holidays, and book a quiet room.','del'],
+ [1,3,'Redirect Maya to sign in',null,false,'The app sends Maya’s browser to Entra with an authorization request for the scheduling API’s delegated scope. The app is a confidential client: it will redeem the result with its own credential.','del',
+  ['User app (confidential client)','Maya','Agent API (scheduling scope)','Entra'],null,
+  'GET /authorize?client_id=&lt;user-app&gt;\n  &scope=api://&lt;agent-blueprint&gt;/Agent.Invoke\n  &response_type=code&code_challenge=…'],
+ [0,3,'Sign in and consent',null,false,'Maya authenticates at Entra — password, MFA, Conditional Access — and consents where required. Her credentials never reach the app, the gateway or any agent.','del',
+  ['Maya (in her browser)','Maya herself','Entra sign-in','Entra: authentication, MFA, Conditional Access'],null,null],
+ [3,1,'Issue B','B',true,'Entra returns an authorization code; the app redeems it with its own client credential and receives B. B represents Maya, identifies the user app as the client and targets the scheduling API. For this hosted multi-instance agent, its audience is the blueprint client ID.','del',
+  null,null,'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">authorization_code</span>\n<span class="k">client_id</span>=<span class="v">&lt;user-app&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;app credential&gt;</span>\n<span class="k">code</span>=<span class="v">…</span>&amp;<span class="k">code_verifier</span>=<span class="v">…</span>'],
+ [1,2,'Submit question with B','B',false,'The gateway validates B against the audience configured for the scheduling route, checks tenant and required scope, and applies its inbound policies. A denial ends the request here. It records the policy outcome in its audit trail — without the token, the prompt or any calendar data.','del',
   ['User app','Maya','Agent API — via the scheduling route','Gateway policy for this route'],
   ['Signature against Entra public keys','Issuer & tenant','Audience = blueprint (configured for this route)','Not expired','Scope Agent.Invoke','Caller restrictions, request size, rate limits',{t:'Audit: allow/deny, route, reason, correlation ID — no token, no prompt',warn:1}],
   'POST https://gateway.example/schedule\nAuthorization: Bearer <span class="v">&lt;token B&gt;</span>\nX-Correlation-ID: <span class="v">&lt;id&gt;</span>'],
- [1,3,'Forward the same B','B',false,'On approval, the gateway sends the question and the very same bearer token through the protected backend connection. The agent validates B, requires Agent.Invoke and checks whether Maya may trigger the calendar and holiday lookups. The gateway’s own transport identity, if used, is separate from the user app identified in B.','del',
+ [2,4,'Forward the same B','B',false,'On approval, the gateway sends the question and the very same bearer token through the protected backend connection. The agent validates B, requires Agent.Invoke and checks whether Maya may trigger the calendar, holiday, room-search and booking steps.','del',
   ['Gateway (transport identity, e.g. mTLS — separate from B)','Maya','Agent API (blueprint audience)','Agent middleware — not the LLM'],
-  ['Signature, issuer, expiry','Audience = blueprint client ID','Scope Agent.Invoke','Request arrived through the gateway (private network or mTLS)','Maya may trigger calendar + holiday tools'],
+  ['Signature, issuer, expiry','Audience = blueprint client ID','Scope Agent.Invoke','Request arrived through the gateway (private network or mTLS)','Maya may trigger calendar, holiday, room and booking steps'],
   'POST /agents/scheduler/invoke   <span class="c"># private backend</span>\nAuthorization: Bearer <span class="v">&lt;token B&gt;</span>   <span class="c"># unchanged</span>'],
- [3,2,'Exchange B (OBO)','B',false,'The agent authenticates as its Agent Identity and supplies B as Maya’s user assertion. It requests previously consented calendar access to Graph. This is the only delegated exchange in the flow. The blueprint credential and child-bound intermediate token T1 are explained in the field notes.','del',
+ [4,3,'Exchange B for Graph (OBO)','B',false,'The agent authenticates as its Agent Identity and supplies B as Maya’s user assertion. It requests previously consented calendar access to Graph. The blueprint credential and child-bound intermediate token T1 are explained in the field notes.','del',
   ['Agent Identity (T1 as client assertion)','Maya — via B as user assertion','Microsoft Graph','Entra: inherited permissions, admin consent, policy'],null,
   'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">urn:ietf:params:oauth:grant-type:jwt-bearer</span>\n<span class="k">requested_token_use</span>=<span class="v">on_behalf_of</span>\n<span class="k">client_id</span>=<span class="v">&lt;agent-identity-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;T1&gt;</span>   <span class="c"># child-bound, from blueprint</span>\n<span class="k">assertion</span>=<span class="v">&lt;token B&gt;</span>   <span class="c"># Maya</span>\n<span class="k">scope</span>=<span class="v">https://graph.microsoft.com/Calendars.Read</span>'],
- [2,3,'Issue C','C',true,'Entra issues a delegated Graph token to the agent under the configured calendar scopes, consent and policies. Maya remains the represented user.','del'],
- [3,4,'Read calendar with C','C',false,'The agent calls Microsoft Graph. Graph validates C, checks Calendars.Read and enforces Maya’s access to the requested calendar. The gateway does not see this call.','del',
+ [3,4,'Issue C','C',true,'Entra issues a delegated Graph token to the agent under the configured calendar scopes, consent and policies. Maya remains the represented user.','del'],
+ [4,5,'Read calendar with C','C',false,'The agent calls Microsoft Graph. Graph validates C, checks Calendars.Read and enforces Maya’s access to the requested calendar. The gateway does not see this call.','del',
   ['Agent Identity','Maya','Microsoft Graph','Graph'],
   ['Audience = Microsoft Graph','Scope Calendars.Read','Maya can read this calendar'],
   'GET https://graph.microsoft.com/v1.0/me/calendarView?…\nAuthorization: Bearer <span class="v">&lt;token C&gt;</span>'],
- [4,3,'Open mornings',null,true,'Graph returns two open mornings from the fictional calendar: Tuesday and Wednesday.','del'],
- [3,2,'Request D (app-only)',null,false,'The agent uses its own client authentication to request app-only access to the holiday API. This client credentials request contains no user assertion — Maya is not part of it.','app',
+ [5,4,'Open mornings',null,true,'Graph returns two open mornings from the fictional calendar: Tuesday and Wednesday.','del'],
+ [4,3,'Request D (app-only)',null,false,'The agent uses its own client authentication to request app-only access to the holiday API. This client credentials request contains no user assertion — Maya is not part of it.','app',
   ['Agent Identity (T1 as client assertion)','Nobody else — the agent itself','Holiday API','Entra: assigned application role'],null,
   'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">client_credentials</span>\n<span class="k">client_id</span>=<span class="v">&lt;agent-identity-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;T1&gt;</span>\n<span class="k">scope</span>=<span class="v">api://holiday-api/.default</span>\n<span class="c"># no assertion → no user</span>'],
- [2,3,'Issue D','D',true,'Entra issues D for the holiday service using the agent’s explicitly assigned application permission. The agent is both actor and subject.','app'],
- [3,5,'Read holidays with D','D',false,'The holiday API validates D, requires Holidays.Read.All and applies its business rules. It cannot see Maya — so the agent must already have checked whether Maya may trigger this lookup.','app',
+ [3,4,'Issue D','D',true,'Entra issues D for the holiday service using the agent’s explicitly assigned application permission. The agent is both actor and subject.','app'],
+ [4,6,'Read holidays with D','D',false,'The holiday API validates D, requires Holidays.Read.All and applies its business rules. It cannot see Maya — so the agent must already have checked whether Maya may trigger this lookup.','app',
   ['Agent Identity','The agent itself','Holiday API','Holiday API + the agent’s own policy check'],
   ['Audience = Holiday API','Role Holidays.Read.All','Business rules',{t:'Maya’s right to trigger it was checked upstream by the agent',warn:1}],
-  'GET /holidays?office=<maya-office>&week=next\nAuthorization: Bearer <span class="v">&lt;token D&gt;</span>'],
- [5,3,'Holiday dates',null,true,'The holiday service returns Tuesday as a company holiday for Maya’s office. The agent removes Tuesday from the two available mornings.','app'],
- [3,1,'Return answer',null,true,'The agent tells the gateway that Wednesday morning is free. The response contains the combined result of the delegated and app-only lookups. The gateway can run its configured output checks on it.','del'],
- [1,0,'Show answer',null,true,'The gateway returns the result to the app. Maya sees “Wednesday morning is free.” The downstream access tokens C and D stay with the agent.','del']
+  'GET /holidays?office=&lt;maya-office&gt;&amp;week=next\nAuthorization: Bearer <span class="v">&lt;token D&gt;</span>'],
+ [6,4,'Holiday dates',null,true,'The holiday service returns Tuesday as a company holiday for Maya’s office. The agent removes Tuesday: Wednesday morning remains.','app'],
+ [4,3,'Exchange B for the MCP server (OBO)','B',false,'To search rooms in Maya’s name, the agent needs a token for the Rooms MCP server. It runs a second on-behalf-of exchange with the MCP server as the target resource. The MCP authorization spec requires the token to be requested for — and bound to — exactly this server.','del',
+  ['Agent Identity (T1 as client assertion)','Maya — via B as user assertion','Rooms MCP server','Entra: delegated permission, consent, policy'],null,
+  'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">urn:ietf:params:oauth:grant-type:jwt-bearer</span>\n<span class="k">requested_token_use</span>=<span class="v">on_behalf_of</span>\n<span class="k">client_id</span>=<span class="v">&lt;agent-identity-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;T1&gt;</span>   <span class="c"># child-bound, from blueprint</span>\n<span class="k">assertion</span>=<span class="v">&lt;token B&gt;</span>   <span class="c"># Maya</span>\n<span class="k">scope</span>=<span class="v">api://rooms-mcp/Rooms.Read</span>\n<span class="c"># MCP: token targets exactly this server (RFC 8707 resource ↔ Entra scope)</span>'],
+ [3,4,'Issue E','E',true,'Entra issues E: delegated, Maya as subject, the Agent Identity as client, audience = the Rooms MCP server.','del'],
+ [4,7,'Call MCP tool with E','E',false,'The agent — acting as MCP client — calls the tool find_rooms over HTTP with E as bearer token. The MCP server is an OAuth resource server: it validates that E was issued for it, checks Rooms.Read and applies Maya’s site and room permissions. It must not pass E on; for its own backend it acquires a separate token.','del',
+  ['Agent (MCP client) · Agent Identity','Maya','Rooms MCP server','MCP server middleware — not the model'],
+  ['Signature, issuer, expiry','Audience = this MCP server','Scope Rooms.Read','Maya may see rooms at her site',{t:'No token passthrough: E never leaves the MCP server',warn:1}],
+  'POST https://rooms-mcp.example/mcp\nAuthorization: Bearer <span class="v">&lt;token E&gt;</span>\n{"jsonrpc":"2.0","method":"tools/call",\n "params":{"name":"find_rooms",\n  "arguments":{"day":"Wed","slot":"morning","quiet":true}}}'],
+ [7,4,'Room “Eifel” is free',null,true,'The tool result lists a quiet room, “Eifel”, as free on Wednesday morning.','del'],
+ [4,3,'Exchange B for the facilities agent (OBO)','B',false,'Booking is the facilities agent’s job. To delegate the task in Maya’s name, the agent runs a third on-behalf-of exchange — this time for the audience of another agent, which has its own Agent Identity and blueprint.','del',
+  ['Agent Identity (T1 as client assertion)','Maya — via B as user assertion','Facilities agent (its blueprint client ID)','Entra: delegated permission, consent, policy'],null,
+  'POST /oauth2/v2.0/token\n<span class="k">grant_type</span>=<span class="v">urn:ietf:params:oauth:grant-type:jwt-bearer</span>\n<span class="k">requested_token_use</span>=<span class="v">on_behalf_of</span>\n<span class="k">client_id</span>=<span class="v">&lt;agent-identity-id&gt;</span>\n<span class="k">client_assertion</span>=<span class="v">&lt;T1&gt;</span>   <span class="c"># child-bound, from blueprint</span>\n<span class="k">assertion</span>=<span class="v">&lt;token B&gt;</span>   <span class="c"># Maya</span>\n<span class="k">scope</span>=<span class="v">api://&lt;facilities-blueprint&gt;/Agent.Invoke</span>'],
+ [3,4,'Issue F','F',true,'Entra issues F: delegated, Maya as subject, the scheduling agent’s identity as client, audience = the facilities agent. Each agent hop gets a token for exactly that agent.','del'],
+ [4,8,'Delegate booking with F (A2A)','F',false,'Agent-to-agent: the scheduling agent sends a task to the facilities agent using the A2A protocol, with F in the HTTP Authorization header. The facilities agent declared this security scheme in its Agent Card. It validates F, sees both Maya (subject) and the calling agent (client), and decides whether that agent may book for Maya.','del',
+  ['Scheduling agent (A2A client) · its Agent Identity','Maya','Facilities agent','Facilities agent middleware — not the model'],
+  ['Signature, issuer, expiry','Audience = facilities agent blueprint','Scope Agent.Invoke','Calling agent is allowed (azp)','Maya may book this room'],
+  'POST https://facilities-agent.example/a2a\nAuthorization: Bearer <span class="v">&lt;token F&gt;</span>\n{"jsonrpc":"2.0","method":"SendMessage",   <span class="c"># A2A v1.0</span>\n "params":{"message":{"role":"user","parts":[\n  {"text":"Book room Eifel for Maya, Wed 9–12"}]}}}'],
+ [8,4,'Booking confirmed',null,true,'The facilities agent completes the task and confirms the booking. For its own downstream calls — the booking system — it acquires its own tokens. F is not forwarded.','del'],
+ [4,2,'Return answer',null,true,'The agent tells the gateway: Wednesday morning is free, room “Eifel” is booked. The gateway can run its configured output checks on the answer.','del'],
+ [2,1,'Pass answer back',null,true,'The gateway returns the result to the app. The downstream tokens C, D, E and F stay with the agent.','del'],
+ [1,0,'Show answer',null,true,'Maya sees: “Wednesday morning is free — room Eifel is booked.”','del']
 ];
 const simple={
- roles:['Maya’s app','Front desk','Badge office','AI assistant','Calendar','Holiday list'],
- badge:{B:['AI assistant (via the front desk)','Maya'],C:['Calendar (Graph)','Maya'],D:['Holiday list','the assistant itself']},
- phases:['Question reaches the assistant','Read Maya’s calendar','Check holidays','Answer'],
+ roles:['The user','Maya’s app','Front desk','Badge office','AI assistant','Calendar','Holiday list','Room tool (MCP)','Colleague agent'],
+ badge:{B:['AI assistant (via the front desk)','Maya'],C:['Calendar (Graph)','Maya'],D:['Holiday list','the assistant itself'],E:['Room tool (MCP server)','Maya'],F:['Facilities assistant','Maya']},
+ phases:['To the assistant','Maya’s calendar','Holidays','Room tool (MCP)','Ask a colleague','Answer'],
  steps:[
-  ['Log in','Maya logs in. Her app asks the <b>badge office</b> (Entra) for a badge that opens the <b>AI assistant</b>. She will show it at the <b>front desk</b> (the API gateway) on the way in.','A <b>token</b> is like a visitor badge: it says who you are and which door it opens.'],
-  ['Badge B','The badge office hands out badge B. It opens the assistant — and Maya’s name is on it.'],
+  ['Ask','Maya types her question into the app she uses — and asks it to book a quiet room, too.','On the left there are now <b>two</b> players: <b>Maya</b> herself, and the <b>app</b> she uses.'],
+  ['To the badge office','The app sends Maya to the <b>badge office</b> (Entra) so she can prove who she is.'],
+  ['Maya proves who she is','Maya logs in at the badge office — password, phone confirmation. The app never sees her password.','Only Maya and the badge office ever see her credentials.'],
+  ['Badge B','The badge office hands the app badge B. It opens the AI assistant — and Maya’s name is on it.','A <b>token</b> is like a visitor badge: it says who you are and which door it opens.'],
   ['Show badge B','The app sends Maya’s question to the front desk and shows badge B. The front desk checks: genuine badge, right door, still valid, allowed on this route. It notes its decision in the logbook — but never copies the badge or the question.','The gateway sits <b>in the middle</b>: every request comes in through this one entrance.'],
-  ['Pass on the same badge','The front desk lets the question through with <b>the very same badge B</b> — no new badge needed. The assistant checks it again and decides it needs two things: Maya’s calendar and the holiday list.','The front desk <b>checks and logs</b>, it doesn’t swap. That only works if nobody can sneak past it: the assistant’s door is reachable <b>only</b> through the front desk.'],
-  ['Swap B → C','Now the only badge swap for Maya: the assistant trades badge B for a badge that opens the calendar. To do so it shows its own staff ID — its <b>Agent Identity</b>.','This swap is called <b>on-behalf-of (OBO)</b>. An <b>Agent Identity</b> is the assistant’s own identity in Entra — so it can be controlled and audited like an employee.'],
-  ['Badge C','Badge C opens the calendar — still for Maya, and only for reading.','Maya’s name is on two badges — B and C — without anyone passing on her password.'],
+  ['Pass on the same badge','The front desk lets the question through with <b>the very same badge B</b>. The assistant checks it again and plans four jobs: calendar, holidays, a room search and a booking.','The front desk <b>checks and logs</b>, it doesn’t swap. So the assistant’s door must be reachable <b>only</b> through the front desk.'],
+  ['Swap B → C','The assistant trades badge B for a badge that opens the calendar. To do so it shows its own staff ID — its <b>Agent Identity</b>.','This swap is called <b>on-behalf-of (OBO)</b>. An <b>Agent Identity</b> is the assistant’s own identity in Entra — so it can be controlled and audited like an employee.'],
+  ['Badge C','Badge C opens the calendar — still for Maya, and only for reading.'],
   ['Read calendar','The assistant shows badge C to the calendar service. It only shows what Maya herself is allowed to see. The front desk doesn’t see this.'],
   ['Tue + Wed free','The calendar answers: Tuesday and Wednesday morning are free. (See Maya’s week at the bottom.)'],
   ['Ask for its own badge','The holiday list is not Maya’s — it belongs to the whole company. So the assistant asks for a badge in its <b>own</b> name. Maya is not part of this request.','This is <b>app-only</b> access: no user, just the assistant and its own permission.'],
   ['Badge D','Badge D opens the holiday list — for the assistant itself. No Maya on it.'],
   ['Read holidays','The assistant shows badge D. The holiday list sees only the assistant, not Maya.','Because the holiday list can’t see Maya, the <b>assistant</b> must check beforehand that Maya is allowed to ask this.'],
-  ['Tue is a holiday','The holiday list answers: Tuesday is a company holiday.'],
-  ['Answer: Wednesday','The assistant combines both answers: only Wednesday morning is really free. On the way out, the front desk can check the answer too.'],
-  ['Show answer','The front desk shows Maya the answer: “Wednesday morning is free.” Badges C and D stay with the assistant.']
+  ['Tue is a holiday','The holiday list answers: Tuesday is a company holiday. Wednesday morning it is.'],
+  ['Swap B → E','To find a room, the assistant uses a <b>tool</b> on a tool server — an <b>MCP server</b>. That door needs its own badge, so B is swapped again, still for Maya.','<b>MCP</b> (Model Context Protocol) is a standard plug that lets AI assistants use tools. Each tool server is its own door.'],
+  ['Badge E','Badge E opens the room tool server — for Maya.'],
+  ['Use the room tool','The assistant shows badge E and asks the tool: “Find a quiet room on Wednesday morning.” The tool server checks the badge is meant for <i>it</i> — and never passes it on.','If a tool server needs another door, it gets its <b>own</b> badge. Handing on Maya’s badge is forbidden.'],
+  ['Room Eifel is free','The tool answers: the quiet room “Eifel” is free on Wednesday morning.'],
+  ['Swap B → F','Booking is done by a colleague: the <b>facilities assistant</b>, another AI agent. To ask it in Maya’s name, the assistant swaps B once more — for a badge that opens the colleague’s door.','This is <b>agent-to-agent</b> (A2A): one AI assistant hands a task to another.'],
+  ['Badge F','Badge F opens the facilities assistant — for Maya, presented by the scheduling assistant.'],
+  ['Ask the colleague','The assistant hands over the task with badge F: “Book room Eifel for Maya on Wednesday morning.” The colleague checks who is asking — and for whom.','The colleague sees <b>both</b> on the badge: Maya (for whom) and the scheduling assistant (who asks).'],
+  ['Booked','The facilities assistant confirms: room Eifel is booked. For its own work it gets its own badges — badge F stays with it.'],
+  ['Answer','The assistant sends the result back to the front desk.'],
+  ['Through the front desk','The front desk passes the answer on to the app. Badges C, D, E and F stay with the assistant.'],
+  ['Maya sees it','Maya reads: “Wednesday morning is free — room Eifel is booked.”']
  ]
 };
 const phases=[
- {name:'Reach the agent',from:0,to:3,c:'var(--del)'},
- {name:'On behalf of Maya',from:4,to:7,c:'#1f7a8c'},
- {name:'As the agent',from:8,to:11,c:'var(--app)'},
- {name:'Answer',from:12,to:13,c:'var(--accent)'}
+ {name:'Reach the agent',from:0,to:5,c:'var(--del)'},
+ {name:'Calendar for Maya',from:6,to:9,c:'#1f7a8c'},
+ {name:'Holidays as the agent',from:10,to:13,c:'var(--app)'},
+ {name:'MCP tool',from:14,to:17,c:'var(--lE)'},
+ {name:'Agent to agent',from:18,to:21,c:'var(--lF)'},
+ {name:'Answer',from:22,to:24,c:'var(--accent)'}
 ];
-const issuedAt={B:1,C:5,D:9};
+const issuedAt={B:3,C:7,D:11,E:15,F:19};
 const notes=[
  ['What does each receiving API validate?','API middleware verifies the signature with trusted Entra public keys, the issuer and tenant, the intended audience, and the validity period. It then checks delegated scopes or application roles and business authorization. The language model does not perform these checks. Signature verification uses public keys. A confidential backend uses its own credential to acquire tokens. An ordinary bearer API call over TLS needs no additional private-key proof.'],
  ['Where do policies and privacy checks run?','<b>May this caller use the route?</b> The gateway binds each route to its expected backend audience and required scope and checks signature, issuer, tenant, lifetime, audience and scope before forwarding, plus caller restrictions, request-size and rate limits.<br><b>What goes into the gateway audit trail?</b> An allow or deny decision with timestamp, route, policy or reason code and correlation ID. No bearer tokens, prompts, raw calendar data or response bodies — not in diagnostic traces either. The correlation ID links gateway decisions to tool-level audit events at the agent.<br><b>What data may pass the gateway?</b> Input validation on the request and output checks on the answer. The gateway sees only traffic routed through it — not the agent’s direct calls to Graph.<br><b>May Maya trigger this tool, and how much data may the agent retrieve?</b> The agent authorizes the operation before using either tool and limits the calendar query to the dates and fields needed.'],
  ['Why must the gateway be mandatory?','The app holds a token that is valid at the agent. If it can reach the agent directly, a direct request bypasses the gateway’s checks and audit trail. Restrict backend ingress to the gateway — private networking with explicit access rules, or mutual TLS at the agent with an authorized gateway certificate. The agent still validates B on every request.'],
  ['How does the Agent Identity blueprint fit in?','An Agent Identity is a special Entra service principal representing the acting agent and its permissions in policy and audit. It adds no server hop. The blueprint supplies protocol configuration and credentials. For hosted multi-instance OBO, B must target the blueprint client ID. The blueprint authenticates and obtains an intermediate token T1 bound to the selected child. The child presents T1 as its client assertion and B as its user assertion to request C. To request D, the child uses its client assertion without B. In this hosted OBO model, configure inheritable delegated permissions and admin consent on the blueprint. A single-instance agent shares the blueprint client ID and authenticates directly without that intermediate step.'],
  ['When does the gateway need an exchange?','The current design uses one public gateway URL and a distinct audience for each independently protected API. A client requesting agent access obtains B directly. Microsoft documents this transparent-proxy pattern and supports gateway-side token validation; multiple backends, audit logging and central policies all coexist with pass-through.<br>Gateway OBO is the alternative when clients should request one gateway audience and the gateway must call a separately protected backend on the user’s behalf. The gateway then validates its inbound token, authenticates to Entra and requests a delegated token for the selected backend — adding client credentials, delegated permission configuration and token acquisition at the gateway. A resource API must reject a token intended for a different audience.'],
+ ['How does the MCP server fit in?','An MCP server that runs over HTTP is an OAuth resource server. The MCP authorization spec requires clients to request tokens for exactly that server (RFC 8707 resource indicators — in Entra, the server’s scope) and the server to validate that a token was issued for it. Clients discover the authorization server through the server’s Protected Resource Metadata (RFC 9728), announced in a 401 WWW-Authenticate response. Token passthrough is forbidden: the MCP server must not forward E. If it calls its own backend, it acts as an OAuth client and obtains a separate token. Local stdio servers take credentials from their environment instead.'],
+ ['What changes with agent-to-agent (A2A)?','The calling agent is a client, the remote agent a resource server — the same rules as any API. The remote agent publishes its security requirements in its Agent Card; credentials travel in HTTP headers, and requests with invalid or missing credentials are rejected. With F, the facilities agent sees two identities: Maya as subject and the scheduling agent as client (azp), so it can authorize both “may this agent ask?” and “may this be done for Maya?”. It must not forward F; for its own downstream calls it performs its own exchange, keeping each hop auditable.'],
  ['Can an access token be used again?','Yes. Access tokens have limited lifetimes and can authorize multiple matching calls while valid. A token library can reuse a cached token for the same user or application, audience and permissions when appropriate. The tour shows logical acquisition steps. A cache hit can avoid a trip to Entra.'],
  ['How do JWT, bearer and OBO relate?','JWT (RFC 7519) is a token format. Signing protects integrity and authenticity, while encryption protects confidentiality. Bearer (RFC 6750) describes how possession authorizes presentation. RFC 7523 defines JWT assertions for OAuth grants and client authentication, without universally requiring client authentication for every grant. Entra OBO uses the JWT-bearer grant with requested_token_use=on_behalf_of, a user assertion for the requesting middle tier and confidential client authentication. RFC 8693 specifies a separate OAuth token exchange protocol.'],
  ['Is Agent Identity required?','A classic registered application and its service principal can also use OBO and client credentials and can be managed individually. Agent ID adds agent classification, blueprint-based instance identities, targeted policies, audit, sponsorship and lifecycle management. API access still depends on permissions, consent and authorization.']
@@ -473,16 +527,22 @@ const sources=[
  ['Agent service principals','https://learn.microsoft.com/en-us/entra/agent-id/agent-service-principals'],
  ['Access tokens','https://learn.microsoft.com/en-us/entra/identity-platform/access-tokens'],
  ['OAuth Security BCP (RFC 9700), section 2.3','https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3'],
+ ['MCP authorization (2025-06-18)','https://modelcontextprotocol.io/specification/2025-06-18/basic/authorization'],
+ ['MCP security best practices (token passthrough)','https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices'],
+ ['Secure MCP servers with API Management','https://learn.microsoft.com/en-us/azure/api-management/secure-mcp-servers'],
+ ['A2A protocol specification','https://a2a-protocol.org/latest/specification/'],
+ ['RFC 8707 Resource indicators','https://www.rfc-editor.org/rfc/rfc8707.html'],
+ ['RFC 9728 Protected resource metadata','https://www.rfc-editor.org/rfc/rfc9728.html'],
  ...[7519,6750,7523,8693].map(n=>['RFC '+n,'https://www.rfc-editor.org/rfc/rfc'+n+'.html'])
 ];
 const welcome={
- simple:['How does an AI assistant get access — for Maya, and for itself?','Maya asks an AI assistant a question. To answer, the assistant needs <b>her calendar</b> and the <b>company’s holiday list</b>. Behind the scenes, digital badges are printed, checked at a front desk and swapped. Follow them step by step.',
+ simple:['How does an AI assistant get access — for Maya, and for itself?','Maya asks an AI assistant a question. To answer, the assistant needs <b>her calendar</b>, the <b>company’s holiday list</b>, a <b>room tool</b> and a <b>colleague agent</b> who books the room. Behind the scenes, digital badges are printed, checked at a front desk and swapped. Follow them step by step.',
   [['🎫','Every door needs its own badge','Entra is the badge office. A badge (an <i>access token</i>) opens only the one service it was printed for.'],
    ['🛂','Check at the front desk, swap only where needed','The front desk checks and logs Maya’s badge and passes it on unchanged. Only the assistant swaps it for a calendar badge — still with her name on it: <b>on-behalf-of</b>.'],
    ['🤖','Two kinds of badges','Maya’s calendar: a badge <i>for Maya</i>. Company holidays: the assistant’s <b>own</b> badge — <b>app-only</b>, via its <b>Agent Identity</b>.']]],
- expert:['Gateway pass-through, Entra on-behalf-of at the agent, and app-only access','14 messages, 3 access tokens. Watch who acts, on whose behalf, for which audience — and who validates. Each step shows the guiding questions, the API’s checks and the illustrative token request.',
+ expert:['Gateway pass-through, OBO at the agent, app-only, MCP and agent-to-agent','25 messages, 5 access tokens. Watch who acts, on whose behalf, for which audience — and who validates. Each step shows the guiding questions, the API’s checks and the illustrative token request.',
   [['B','Gateway pass-through','The app obtains B for the agent API directly. The gateway validates B for the route, enforces policy, audits — and forwards the same B.'],
-   ['B → C','Agent OBO','The only delegated exchange: the Agent Identity (T1 client assertion) exchanges B for a Graph token C — Maya stays the subject.'],
+   ['B → C · E · F','OBO at the agent','The Agent Identity exchanges B for Graph (C), the MCP server (E) and the facilities agent (F, A2A) — Maya stays the subject every time.'],
    ['D','Client credentials','No user assertion: app-only D with an assigned application role. The agent must authorize Maya itself.']]]
 };
 
@@ -500,8 +560,9 @@ const badgeHtml=k=>'<div class="badge" style="--t:'+tokens[k].color+'"><span cla
 /* ================= render ================= */
 function render(){
  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)));
- $('introtext').innerHTML=S()?'Maya asks an AI assistant. Follow the digital badges (<i>tokens</i>) past a front desk (API gateway) to the assistant, her calendar and the company holiday list.':'Gateway pass-through, Microsoft Entra on-behalf-of (OBO) at the agent, and app-only access with an Agent Identity — 14 messages, 3 tokens.';
+ $('introtext').innerHTML=S()?'Maya asks an AI assistant. Follow the digital badges (<i>tokens</i>) past a front desk (API gateway) to the assistant, her calendar, the holiday list, a room tool and a colleague agent.':'Gateway pass-through, Entra on-behalf-of (OBO) at the agent, app-only access, an MCP tool server and agent-to-agent delegation — 25 messages, 5 tokens.';
  $('phases').innerHTML=phases.map((p,i)=>'<button class="phase" style="--pc:'+p.c+'" data-phase="'+i+'"><span class="n">PART '+(i+1)+' · '+(p.from+1)+'–'+(p.to+1)+'</span><b>'+(S()?simple.phases[i]:p.name)+'</b><span class="fill"></span></button>').join('');
+ $('paper').style.setProperty('--n',lanes.length);
  $('lanes').innerHTML=lanes.map((l,j)=>'<button data-actor="'+j+'" title="What is this?"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+roleOf(j)+'</small></button>').join('');
  $('arrows').innerHTML=messages.map(([from,to,,token,reply,,path],i)=>{
   const start=pos(Math.min(from,to)),span=Math.abs(from-to)/lanes.length*100;
@@ -532,7 +593,7 @@ function calloutHtml(i){
   if(req)h+='<details class="req"><summary>'+(to===2?'Token request':'HTTP request')+' (illustrative)</summary><pre>'+req+'</pre></details>';
  }
  if(i===N-1){
-  h+='<div class="why" style="border-color:var(--del);background:#eef7e6"><b>'+(S()?'That’s the whole story.':'Recap.')+'</b> '+(S()?'Two badges carried Maya’s name (B and C), each for a different door. Badge B passed the front desk unchanged. One badge (D) belonged to the assistant itself.':'B and C are delegated — Maya is the subject of both; B passed the gateway unchanged and was exchanged only at the agent. D is app-only for the Agent Identity.')+'</div><div class="mini-badges">'+Object.keys(tokens).map(badgeHtml).join('')+'</div>';
+  h+='<div class="why" style="border-color:var(--del);background:#eef7e6"><b>'+(S()?'That’s the whole story.':'Recap.')+'</b> '+(S()?'Four badges carried Maya’s name (B, C, E, F), each for a different door. Badge B passed the front desk unchanged; the assistant swapped it for every other door. One badge (D) belonged to the assistant itself.':'B, C, E and F are delegated — Maya is the subject of all four; B passed the gateway unchanged and was exchanged only at the agent (for Graph, the MCP server and the facilities agent). D is app-only for the Agent Identity.')+'</div><div class="mini-badges">'+Object.keys(tokens).map(badgeHtml).join('')+'</div>';
  }
  h+='<div class="dots">'+messages.map((_,j)=>'<i class="'+(j<=i?'done':'')+'"></i>').join('')+'</div></div>';
  h+='<div class="c-nav"><span class="count">STEP '+(i+1)+' / '+N+'</span><button data-go="prev"'+(i===0?' disabled':'')+'>← Back</button>'+(i===N-1?'<button data-drawer="tokens">Token details</button><button class="primary" data-go="restart">Restart ↺</button>':'<button class="primary" data-go="next">Next →</button>')+'</div>';
@@ -582,9 +643,10 @@ function updateWorld(i){
   s.classList.toggle('on',on);s.classList.toggle('live',on&&curTok===k);
   s.querySelector('.h').textContent=on?(S()?'opens '+simple.badge[k][0]:'aud: '+tokens[k].aud.split(' ·')[0]):'not yet';});
  const st=Array.from({length:5},()=>['','?']);
- if(i>=7){st[0]=['busy','busy'];st[1]=['free','free'];st[2]=['free','free'];st[3]=['busy','busy'];st[4]=['busy','busy'];}
- if(i>=11)st[1]=['holiday','holiday'];
- if(i>=12)st[2]=['answer','free ✓'];
+ if(i>=9){st[0]=['busy','busy'];st[1]=['free','free'];st[2]=['free','free'];st[3]=['busy','busy'];st[4]=['busy','busy'];}
+ if(i>=13)st[1]=['holiday','holiday'];
+ if(i>=17)st[2]=['free','room Eifel?'];
+ if(i>=21)st[2]=['answer','Eifel ✓'];
  [...$('week').children].forEach((d,j)=>{d.className='day '+st[j][0];d.querySelector('small').textContent=st[j][1];});
  document.querySelectorAll('.phase').forEach((b,j)=>{const p=phases[j];const f=i<p.from?0:i>p.to?100:(i-p.from+1)/(p.to-p.from+1)*100;b.querySelector('.fill').style.width=f+'%';b.setAttribute('aria-current',String(i>=p.from&&i<=p.to));});
 }
@@ -636,7 +698,7 @@ function renderDecoder(k){
 ['jwt','claims'].forEach(id=>$(id).addEventListener('mouseover',e=>{const el=e.target.closest('[data-claim]');document.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));if(el)document.querySelectorAll('[data-claim="'+el.dataset.claim+'"]').forEach(x=>x.classList.add('hl'));}));
 $('badges').innerHTML=Object.keys(tokens).map(badgeHtml).join('');
 const rowsC=[['Access','access'],['Acting client','client'],['On behalf of','subject'],['Audience','aud'],['Permission','perm']];
-$('compare').innerHTML='<thead><tr><th></th>'+Object.keys(tokens).map(k=>'<th><span style="--t:'+tokens[k].color+'">'+k+'</span>'+tokens[k].access+'</th>').join('')+'</tr></thead><tbody>'+rowsC.map(([n,f])=>'<tr><th>'+n+'</th>'+Object.keys(tokens).map(k=>{const cls=f==='subject'?(tokens[k].subject==='Maya'?'same':'diff'):'';return '<td class="'+cls+'">'+(f==='perm'?'<code>'+tokens[k][f]+'</code>':tokens[k][f])+'</td>';}).join('')+'</tr>').join('')+'</tbody><caption>Maya is the subject of B and C. The gateway forwards B unchanged; the only delegated exchange is B → C at the agent. D represents the agent itself.</caption>';
+$('compare').innerHTML='<thead><tr><th></th>'+Object.keys(tokens).map(k=>'<th><span style="--t:'+tokens[k].color+'">'+k+'</span>'+tokens[k].access+'</th>').join('')+'</tr></thead><tbody>'+rowsC.map(([n,f])=>'<tr><th>'+n+'</th>'+Object.keys(tokens).map(k=>{const cls=f==='subject'?(tokens[k].subject==='Maya'?'same':'diff'):'';return '<td class="'+cls+'">'+(f==='perm'?'<code>'+tokens[k][f]+'</code>':tokens[k][f])+'</td>';}).join('')+'</tr>').join('')+'</tbody><caption>Maya is the subject of B, C, E and F. The gateway forwards B unchanged; the agent exchanges B for each downstream audience — Graph, the MCP server and the facilities agent. D represents the agent itself.</caption>';
 $('refs').innerHTML=notes.map(([q,a])=>'<details class="note"><summary>'+q+'</summary><p>'+a+'</p></details>').join('')+'<details class="note"><summary>Primary sources and protocol references</summary><ul>'+sources.map(([t,u])=>'<li><a href="'+u+'">'+t+'</a></li>').join('')+'</ul></details>';
 function openDrawer(tab,tok){
  if(timer)setPlaying(false);
