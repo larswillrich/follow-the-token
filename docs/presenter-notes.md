@@ -60,7 +60,7 @@ Token B und C nebeneinander vergleichen: **Subjekt bleibt Maya, Acting client / 
 
 ## Interaktive Elemente gezielt einsetzen
 
-- **Willkommenskarte** zuerst zeigen (die Idee in 30 Sekunden), dann „Start the tour“. Das Erklärfenster dockt jeweils am aktiven Pfeil an.
+- **Beim Aufruf kein Overlay:** Das Diagramm steht frei. Mit der Maus über eine Linie fahren – das Erklärfenster erscheint an genau dieser Linie und verschwindet wieder. Für die Präsentation: Linie anklicken, → oder **▶ Play**, dann bleibt das Fenster stehen; **Esc** schließt es.
 - **Vier Leitfragen-Kacheln** (Expert) im Erklärfenster: bei jedem Request laut vorlesen – das ist der rote Faden.
 - **Gateway-Checks bei Schritt 3** (Expert): die Liste ist die Policy des Gateways – inklusive des Audit-Hinweises.
 - **Leiste unten**: zeigt, welche Tokens existieren und welche Tür sie öffnen – B reist vom App über das Gateway bis zum Agenten.

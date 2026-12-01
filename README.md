@@ -75,9 +75,10 @@ python3 -m http.server 8000
 
 **How the demo works**
 
-The whole page is the sequence diagram. A short intro sits on top; a welcome card explains the idea in 30 seconds, then a **guided tour** walks through all 14 messages:
+The whole page is the sequence diagram — no overlay on load.
 
-- An explanation card **docks next to the active arrow** (Back / Next). Upcoming steps are greyed out, the two involved participants are highlighted, and an animated token chip travels along the arrow.
+- **Hover a line** and its explanation appears right next to it: the two participants light up and the token travels along the arrow. Move the mouse into the card to use its buttons; move away and it disappears.
+- **Guided tour:** click a line, use **→ / Enter**, the card's **Next**, or **▶ Play**. The card then stays pinned through the 14 messages; **Esc** or a click on an empty spot closes it.
 - **Simple** mode (default) explains everything with a badge analogy — token = badge, Entra = badge office, gateway = front desk. **Expert** mode (or `?mode=expert`) shows the guiding questions, the API's checks and the illustrative OBO / client-credentials requests.
 - The bottom bar shows which tokens exist and what Maya's week looks like as the answer builds up; **▶ Play** runs the tour automatically.
 - **Tokens** opens a side panel with the three tokens, decoded illustrative JWTs and a comparison table; **Field notes** holds the deeper explanations (policy and audit placement, mandatory gateway, blueprint/T1, gateway OBO as alternative) and sources.
