@@ -1,6 +1,6 @@
 # Follow the token
 
-An end-to-end guide to Microsoft Entra on-behalf-of (OBO) and app-only access.
+An end-to-end guide to gateway pass-through, Microsoft Entra on-behalf-of (OBO) at the agent, and app-only access.
 
 > “Which morning is free next week, taking company holidays into account?” — Maya
 
@@ -10,7 +10,7 @@ To answer Maya’s question, the agent needs two kinds of authority. It reads he
 
 This guide is for people explaining how a user-facing app, a central gateway and an agent can each act under a different identity during one request. The teaching question at each hop is: **Who is calling, on whose behalf, for which API, and who decides whether the call is allowed?**
 
-The scheduling example uses fictional data. The website simulates the sequence locally. It does not sign anyone in, request real tokens, read calendars or call external APIs. The guide follows one successful request and assumes the relevant identities, permissions, consent and policies are already configured.
+The scheduling example uses fictional data. The website simulates the sequence locally. It does not sign anyone in, request real tokens, read calendars or call external APIs. The example follows one successful request and assumes the identities, permissions, consent and policies are already configured. The app knows the scheduling API’s delegated scope and calls its route at the central gateway. The gateway validates the token for that route, enforces policy and forwards the original token to the agent. The only delegated OBO exchange in this flow takes place at the agent, for Microsoft Graph.
 
 ## Why the request has two permission paths
 
@@ -20,9 +20,9 @@ The gateway owns routing. It knows that the scheduling agent is the selected bac
 
 ## How to read and present the sequence
 
-Read downward for time and across for sender and receiver. Messages 1–6 bring Maya’s question to the agent. Messages 7–10 read her calendar. Messages 11–14 read company holidays. Messages 15–16 return the combined answer through the gateway.
+Read downward for time and across for sender and receiver. Messages 1–4 deliver Maya’s request to the agent, 5–8 read her calendar, 9–12 read the holiday schedule, and 13–14 return the answer. The token labels B (agent), C (Graph) and D (holidays) retain their resource meanings from the earlier design. The gateway-specific token A is no longer needed.
 
-In the interactive version, select an arrow to highlight its participants and read the explanation, or use **Next**, **Previous** and **Restart**. Select a participant to inspect its role. For messages carrying a token, **Inspect token** shows the issuer, audience, acting client, represented principal and permission. The numbered walkthrough below provides the same information in a plain Markdown reader. [Interactive sequence diagram](https://larswillrich.github.io/follow-the-token/)
+In the interactive version, select an arrow to highlight its participants and read the explanation, or use **Next**, **Back** and **Restart**. Select a participant to inspect its role. **Tokens** shows the three access tokens as illustrative decoded JWTs; **Field notes** holds the deeper explanations. The numbered walkthrough below provides the same information in a plain Markdown reader. [Interactive sequence diagram](https://larswillrich.github.io/follow-the-token/)
 
 ## Sequence diagram
 
@@ -37,12 +37,12 @@ sequenceDiagram
     participant Agent as Agent API
     participant Graph as Graph
     participant Holiday as Holiday API
-    App->>Entra: Sign in and request gateway access
-    Entra-->>App: Issue delegated A for the gateway
-    App->>Gateway: Submit the question with A
-    Gateway->>Entra: Authenticate gateway and exchange A for agent access
-    Entra-->>Gateway: Issue delegated B for the agent API
-    Gateway->>Agent: Invoke the scheduling agent with B
+    App->>Entra: Sign in and request agent access
+    Entra-->>App: Issue delegated B for the agent API
+    App->>Gateway: Submit question with B on the scheduling route
+    Note over Gateway: Validate B for this route, enforce policy and audit decision
+    Gateway->>Agent: Forward question with the same B
+    Note over Agent: Validate B and authorize Maya's requested operation
     Agent->>Entra: Authenticate agent and exchange B for Graph access
     Entra-->>Agent: Issue delegated C for Microsoft Graph
     Agent->>Graph: Read Maya’s calendar with C
@@ -57,60 +57,62 @@ sequenceDiagram
 
 ## Message walkthrough
 
-1. **User app → Entra · Sign in and request gateway access.** Maya signs in through the user app. The app requests delegated access to the gateway. This arrow summarizes the interactive sign-in flow.
+1. **User app → Entra · Request agent access.** Maya signs in. The app requests the scheduling API’s delegated scope. It can use the gateway URL without knowing the backend’s network address.
 
-2. **Entra → User app · Issue delegated A for the gateway.** Entra issues the app a signed access token for the gateway, carrying Maya’s user context.
+2. **Entra → User app · Issue B.** B represents Maya, identifies the user app as the client and targets the scheduling API. For this hosted multi-instance agent, its audience is the blueprint client ID.
 
-3. **User app → Gateway · Submit the question with A.** Gateway middleware validates A and checks Gateway.Invoke and Maya’s access to the scheduling route. The gateway selects the agent backend.
+3. **User app → Gateway · Submit the question with B.** The gateway validates B against the configured audience for the scheduling route, checks the tenant and required scope, and applies its inbound policies. A denial ends the request here. It records the policy outcome using the audit fields described below.
 
-4. **Gateway → Entra · Authenticate gateway and exchange A for agent access.** The gateway authenticates with its own application identity and submits A as a user assertion. It requests delegated access to the agent API.
+4. **Gateway → Agent API · Forward the original B.** On approval, the gateway sends the question and the same bearer token through the protected backend connection. The agent validates B, requires `Agent.Invoke` and checks whether Maya may trigger the calendar and holiday lookups. The gateway’s transport identity, if used, is separate from the user app identified in B.
 
-5. **Entra → Gateway · Issue delegated B for the agent API.** Entra evaluates the gateway credential, user assertion, configured delegated permissions, consent and policy. The audience of B is the blueprint client ID in this hosted multi-instance model.
+5. **Agent API → Entra · Authenticate agent and exchange B for Graph access.** The agent authenticates as its Agent Identity and supplies B as Maya’s user assertion. It requests previously consented calendar access to Graph. The blueprint credential and child-bound intermediate token are explained in Field notes.
 
-6. **Gateway → Agent API · Invoke the scheduling agent with B.** The gateway forwards the question with B. Agent middleware validates B, requires Agent.Invoke and authorizes which tools Maya may trigger. The agent chooses the calendar and holiday services.
+6. **Entra → Agent API · Issue delegated C for Microsoft Graph.** Entra issues a delegated Graph token to the agent under the configured calendar scopes, consent and policies. Maya remains the represented user.
 
-7. **Agent API → Entra · Authenticate agent and exchange B for Graph access.** The agent authenticates as its Agent Identity and supplies B as Maya’s user assertion. It requests previously consented calendar access to Graph. The blueprint credential and child-bound intermediate token are explained in Field notes.
+7. **Agent API → Graph · Read Maya’s calendar with C.** The agent calls Microsoft Graph. Graph validates C, checks Calendars.Read and enforces Maya’s access to the requested calendar.
 
-8. **Entra → Agent API · Issue delegated C for Microsoft Graph.** Entra issues a delegated Graph token to the agent under the configured calendar scopes, consent and policies. Maya remains the represented user.
+8. **Graph → Agent API · Tuesday and Wednesday mornings are open.** Graph returns two open mornings from the fictional calendar, Tuesday and Wednesday.
 
-9. **Agent API → Graph · Read Maya’s calendar with C.** The agent calls Microsoft Graph. Graph validates C, checks Calendars.Read and enforces Maya’s access to the requested calendar.
+9. **Agent API → Entra · Request holiday access as the agent.** The agent uses its own client authentication to request app-only access to the holiday API. This client credentials request contains no user assertion.
 
-10. **Graph → Agent API · Tuesday and Wednesday mornings are open.** Graph returns two open mornings from the fictional calendar, Tuesday and Wednesday.
+10. **Entra → Agent API · Issue app-only D for the holiday API.** Entra issues D for the holiday service using the agent’s explicitly assigned application permission. The agent is both actor and subject.
 
-11. **Agent API → Entra · Request holiday access as the agent.** The agent uses its own client authentication to request app-only access to the holiday API. This client credentials request contains no user assertion.
+11. **Agent API → Holiday API · Read company holidays with D.** The holiday API validates D, requires Holidays.Read.All and applies its business rules. The agent has already checked whether Maya may trigger this lookup.
 
-12. **Entra → Agent API · Issue app-only D for the holiday API.** Entra issues D for the holiday service using the agent’s explicitly assigned application permission. The agent is both actor and subject.
+12. **Holiday API → Agent API · Tuesday is a company holiday.** The holiday service returns Tuesday as a company holiday for Maya’s office. The agent removes Tuesday from the two available mornings.
 
-13. **Agent API → Holiday API · Read company holidays with D.** The holiday API validates D, requires Holidays.Read.All and applies its business rules. The agent has already checked whether Maya may trigger this lookup.
+13. **Agent API → Gateway · Return Wednesday morning.** The agent tells the gateway that Wednesday morning is free. The response contains the combined result of the delegated and app-only lookups.
 
-14. **Holiday API → Agent API · Tuesday is a company holiday.** The holiday service returns Tuesday as a company holiday for Maya’s office. The agent removes Tuesday from the two available mornings.
-
-15. **Agent API → Gateway · Return Wednesday morning.** The agent tells the gateway that Wednesday morning is free. The response contains the combined result of the delegated and app-only lookups.
-
-16. **Gateway → User app · Display the answer to Maya.** The gateway returns the result to the app. Maya sees “Wednesday morning is free.” The downstream access tokens stay with their callers.
+14. **Gateway → User app · Display the answer to Maya.** The gateway returns the result to the app. Maya sees “Wednesday morning is free.” The downstream access tokens stay with their callers.
 
 ## Token reference
 
-Microsoft Entra ID issues all four access tokens. An audience identifies the API that accepts the token. A, B and C each carry issuer-confirmed context for Maya and their own target audience. The gateway keeps A upstream. The agent receives B and uses it to request C. D represents the agent itself.
+Microsoft Entra ID issues three resource access tokens in this example. The audience identifies the intended API. B and C carry issuer-confirmed context for Maya. D represents the agent.
 
-| Token | Access | Acting client | Represented principal | Audience | Permission |
+| Token | Access | Client that obtained it | Represented principal | Audience | Permission |
 |---|---|---|---|---|---|
-| A | Delegated | User app | Maya | Gateway API | `Gateway.Invoke` |
-| B | Delegated | Gateway | Maya | Agent API · blueprint client ID | `Agent.Invoke` |
+| B | Delegated | User app | Maya | Agent API · blueprint client ID | `Agent.Invoke` |
 | C | Delegated | Agent Identity | Maya | Microsoft Graph | `Calendars.Read` |
 | D | App-only | Agent Identity | Agent Identity | Holiday API | `Holidays.Read.All` |
 
-### What survives an exchange?
+Forwarding B preserves its issuer, audience, client, subject, scopes and expiry. The gateway’s decision to allow the request does not add claims or permissions. During the B-to-C exchange, the agent authenticates to Entra as the requesting client. Entra issues C under the applicable delegated permissions, consent and policy. Graph enforces Maya’s calendar access. A username attached to an app-only request would provide no issuer-confirmed evidence of delegation.
 
-Across A, B and C, Maya remains the represented user. The acting client, target API and permitted operation can change at each hop. An API can rely on the user context after validating the signed token intended for it. Attaching Maya’s name to an app-only request would supply no issuer-confirmed evidence of delegation.
+## Where policies and privacy checks run
 
-In messages 4–6, the gateway first talks to Entra to obtain B, then presents B to the agent as a bearer token. In messages 7–9, the agent repeats that pattern using B as its user assertion to obtain C for Graph. Entra issues each downstream token under the applicable permissions and policy. An upstream scope for one API does not grant arbitrary rights at the next API.
+| Decision or control | Enforcement in this example |
+|---|---|
+| May this caller use the scheduling route? | The gateway binds each route to its expected backend audience and required scope. Before forwarding, it checks the token signature, issuer, tenant, lifetime, audience and delegated scope. It also enforces any configured caller restrictions, request-size limits and rate limits. |
+| What goes into the gateway audit trail? | Record an allow or deny decision with a timestamp, route, policy or reason code, and correlation ID. Exclude bearer tokens, prompts, raw calendar data and response bodies from routine logs. Apply the same exclusions to diagnostic traces. Use the correlation ID to connect gateway decisions with tool-level audit events at the agent. |
+| What data may enter or leave through the gateway? | Apply configured input validation on the request and output checks on the returning answer. The gateway sees only traffic routed through it. It cannot inspect the agent’s direct request to Graph or the raw calendar response. |
+| May Maya trigger this tool, and how much data may the agent retrieve? | The agent authorizes the operation before using either tool and limits the calendar query to the dates and fields needed. Graph enforces Maya’s resource access and the delegated permission. The holiday API checks the agent’s application role and its own business rules. |
+
+**Make the gateway mandatory.** The app holds a token valid at the agent. If it can reach the agent directly with that token, a direct request can bypass the gateway’s checks and audit trail. Restrict backend ingress to the gateway, for example using private networking with explicit network access rules, or require mutual TLS at the agent with an authorized gateway certificate. The agent still validates B on every request. [API Management policies](https://learn.microsoft.com/en-us/azure/api-management/api-management-policies) · [Private backend connectivity](https://learn.microsoft.com/en-us/azure/api-management/virtual-network-concepts)
 
 ## Participants
 
 - **User app.** Maya asks a scheduling question in this fictional app. The app signs her in with Entra and presents a delegated access token to the gateway.
 
-- **Gateway.** One public entry point routes requests to independently authorized backends. It authenticates with its own application identity when requesting a downstream token.
+- **Gateway.** One public entry point routes requests to independently authorized backends. It applies the selected route’s policies, records its decision and forwards the backend-audience token unchanged.
 
 - **Entra.** Microsoft Entra ID authenticates principals, evaluates applicable policies and issues access tokens for a particular audience.
 
@@ -132,7 +134,7 @@ An Agent Identity is a special Entra service principal representing the acting a
 
 #### Detail view of the multi-instance exchange
 
-This expands the token acquisition in messages 7–8 and 11–12. Both lifelines are existing participants. The agent runtime makes the requests, first authenticating its blueprint and then acting as the selected child identity. T1 is an intermediate client assertion. A–D are resource access tokens.
+This expands the token acquisition in messages 5–6 and 9–10. Both lifelines are existing participants. The agent runtime makes the requests, first authenticating its blueprint and then acting as the selected child identity. T1 is an intermediate client assertion. B, C and D are resource access tokens.
 
 ```mermaid
 sequenceDiagram
@@ -153,11 +155,13 @@ Each token request takes the branch for its target. The scheduling example uses 
 
 ### When does the gateway need an exchange?
 
-Here one external audience serves independently protected backends. An exchange gives each backend a token for its own audience and permissions, at the cost of another confidential client, consent configuration and token acquisition. A pass-through gateway can forward an existing token when it already targets the backend or a shared logical API. The gateway needs to know only the selected backend. The agent chooses its own downstream tools.
+The current design uses one public gateway URL and a distinct audience for each independently protected API. A client requesting agent access obtains B directly. Microsoft documents this transparent-proxy pattern and supports gateway-side token validation. Multiple backends, audit logging and central policies can all coexist with pass-through. [API Management authorization scenarios](https://learn.microsoft.com/en-us/azure/api-management/authentication-authorization-overview#oauth-20-authorization-scenarios-in-api-management)
+
+Gateway OBO is an alternative if clients should request one gateway audience and the gateway must call a separately protected backend on the user’s behalf. In that design the gateway validates its inbound token, authenticates to Entra and requests a delegated token for the selected backend. This adds client credentials, delegated permission configuration and token acquisition at the gateway. A resource API must reject a token intended for a different audience. [OAuth Security Best Current Practice, section 2.3](https://www.rfc-editor.org/rfc/rfc9700.html#section-2.3) · [Microsoft Entra OBO](https://learn.microsoft.com/en-us/entra/identity-platform/v2-oauth2-on-behalf-of-flow)
 
 ### Can an access token be used again?
 
-Yes. Access tokens have limited lifetimes and can authorize multiple matching calls while valid. A token library can reuse a cached token for the same user or application, audience and permissions when appropriate. The tour shows logical acquisition steps. A cache hit can avoid a trip to Entra.
+Yes. Access tokens have limited lifetimes and can authorize multiple matching calls while valid. A token library can reuse a cached token for the same user or application, audience and permissions when appropriate. The diagram shows logical acquisition steps. A cache hit can avoid a trip to Entra.
 
 ### How do JWT, bearer and OBO relate?
 
