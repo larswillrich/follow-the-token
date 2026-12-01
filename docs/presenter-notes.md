@@ -60,7 +60,7 @@ Token B und C nebeneinander vergleichen: **Subjekt bleibt Maya, Acting client / 
 
 ## Interaktive Elemente gezielt einsetzen
 
-- **Beim Aufruf kein Overlay:** Das Diagramm steht frei. Mit der Maus über eine Linie fahren – das Erklärfenster erscheint an genau dieser Linie und verschwindet wieder. Für die Präsentation: Linie anklicken, → oder **▶ Play**, dann bleibt das Fenster stehen; **Esc** schließt es.
+- **Beim Aufruf kein Overlay:** Das Diagramm steht frei. Mit der Maus über einen Strich fahren – das Erklärfenster erscheint an genau dieser Linie und verschwindet, sobald man den Strich verlässt. **Linie anklicken** heftet das Fenster an (📌): es bleibt stehen, bis man eine andere Linie anklickt (gleiche Linie erneut oder **Esc** löst es). Linienfarben = Token: B türkis, C orange, D violett.
 - **Vier Leitfragen-Kacheln** (Expert) im Erklärfenster: bei jedem Request laut vorlesen – das ist der rote Faden.
 - **Gateway-Checks bei Schritt 3** (Expert): die Liste ist die Policy des Gateways – inklusive des Audit-Hinweises.
 - **Leiste unten**: zeigt, welche Tokens existieren und welche Tür sie öffnen – B reist vom App über das Gateway bis zum Agenten.

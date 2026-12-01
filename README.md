@@ -77,8 +77,10 @@ python3 -m http.server 8000
 
 The whole page is the sequence diagram — no overlay on load.
 
-- **Hover a line** and its explanation appears right next to it: the two participants light up and the token travels along the arrow. Move the mouse into the card to use its buttons; move away and it disappears.
-- **Guided tour:** click a line, use **→ / Enter**, the card's **Next**, or **▶ Play**. The card then stays pinned through the 14 messages; **Esc** or a click on an empty spot closes it.
+- **Hover a line** (the stroke itself) and its explanation appears next to it: the two participants light up and the token travels along the arrow. Leave the stroke and it disappears.
+- **Click a line** to pin its explanation (📌). It stays put wherever the mouse goes — hovering other lines changes nothing — until you click another line; clicking the same line again (or **Esc**) releases it.
+- **Lines are colored by token:** B teal, C orange, D violet; messages without a token (sign-in, data replies) are grey.
+- **Guided tour:** **→ / Enter**, the card's **Next**, or **▶ Play** walk through all 14 messages with the card pinned.
 - **Simple** mode (default) explains everything with a badge analogy — token = badge, Entra = badge office, gateway = front desk. **Expert** mode (or `?mode=expert`) shows the guiding questions, the API's checks and the illustrative OBO / client-credentials requests.
 - The bottom bar shows which tokens exist and what Maya's week looks like as the answer builds up; **▶ Play** runs the tour automatically.
 - **Tokens** opens a side panel with the three tokens, decoded illustrative JWTs and a comparison table; **Field notes** holds the deeper explanations (policy and audit placement, mandatory gateway, blueprint/T1, gateway OBO as alternative) and sources.

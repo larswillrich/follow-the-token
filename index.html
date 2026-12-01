@@ -11,6 +11,7 @@
  --deep:#183e33;--deep2:#214c3e;--lime:#dcf5a0;--accent:#ef8139;
  --tA:#f3df8f;--tB:#8fd3c1;--tC:#f2b98a;--tD:#c9b8f5;
  --del:#2f8a68;--app:#6b4fc8;
+ --lB:#2f9e86;--lC:#d9772f;--lD:#7a5ad6;--lN:#93a39a;
  --q-who:#2f6fb3;--q-behalf:#2f8a68;--q-api:#c0621a;--q-perm:#6b4fc8;--q-decide:#9a3b5a;
  --mono:ui-monospace,"SFMono-Regular",Menlo,monospace;--serif:Georgia,"Times New Roman",serif;
 }
@@ -73,14 +74,18 @@ code{font-family:var(--mono);font-size:.86em}
 #lanes button[data-involved] .ic{background:var(--lime);border-color:var(--lime)}
 #arrows{display:grid;grid-template-rows:repeat(14,minmax(38px,1fr));padding-bottom:6px}
 .message{position:relative;width:100%;display:block;border:0;border-radius:0;color:#5d7468;font-size:.84rem;font-weight:500;padding:0;transition:opacity .35s}
-.message.del{--c:var(--del)}.message.app{--c:var(--app)}
+.message{--c:var(--lN)}.message.tok-B{--c:var(--lB)}.message.tok-C{--c:var(--lC)}.message.tok-D{--c:var(--lD)}
 .message.future{opacity:.22}
-.message:hover:not(:disabled){background:#d4e6c74d;opacity:1}
+.message:has(.wire:hover):not(:disabled){background:#d4e6c74d;opacity:1}
+.message{cursor:default}.wire{cursor:pointer}
+.wire:before{content:'';position:absolute;left:0;right:0;top:-16px;height:30px}
+.message:has(.wire:hover) .wire{border-top-width:3px}
+.message.is-pinned .num:after{content:' 📌';font-size:.7rem}
 .message[data-active]{background:#e9f5d3;color:#143e2e;font-weight:700}
 .num{position:absolute;left:-30px;top:calc(50% - 8px);font:.74rem var(--mono);color:#6a7d72}
 .message[data-active] .num{color:#fff;background:var(--deep);border-radius:4px;padding:0 4px;left:-32px}
-.wire{position:absolute;top:calc(50% + 8px);height:0;border-top:2px solid #b6c4ba;color:#b6c4ba;transition:border-color .3s}
-.message.past .wire,.message[data-active] .wire{border-color:var(--c);color:var(--c)}
+.wire{position:absolute;top:calc(50% + 8px);height:0;border-top:2px solid var(--c);color:var(--c);transition:border-color .3s,border-top-width .15s}
+
 .message[data-active] .wire{border-top-width:3px}
 .reply{border-top-style:dashed!important}
 .wire:after{content:'';position:absolute;top:-6px;border:5px solid transparent}
@@ -500,7 +505,7 @@ function render(){
  $('lanes').innerHTML=lanes.map((l,j)=>'<button data-actor="'+j+'" title="What is this?"><span class="ic" aria-hidden="true">'+l.icon+'</span>'+l.name+'<small>'+roleOf(j)+'</small></button>').join('');
  $('arrows').innerHTML=messages.map(([from,to,,token,reply,,path],i)=>{
   const start=pos(Math.min(from,to)),span=Math.abs(from-to)/lanes.length*100;
-  return '<button class="message '+path+'" data-index="'+i+'" aria-label="Step '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+labelOf(i)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+labelOf(i)+'</span></span></button>';
+  return '<button class="message '+path+' tok-'+(token||'none')+'" data-index="'+i+'" aria-label="Step '+(i+1)+', '+lanes[from].name+' to '+lanes[to].name+': '+labelOf(i)+'"><span class="num">'+String(i+1).padStart(2,'0')+'</span><span class="wire '+(from>to?'left ':'right ')+(reply?'reply':'')+'" style="left:'+start+'%;width:'+span+'%"><span>'+(token?chip(token):'')+labelOf(i)+'</span></span></button>';
  }).join('');
  $('wallet-h').textContent=S()?'Badges issued':'Tokens issued';
  $('wallet').innerHTML=Object.keys(tokens).map(k=>'<button class="slot" data-decode="'+k+'" style="--t:'+tokens[k].color+'"><b>'+k+'</b><small class="h">not yet</small></button>').join('');
@@ -527,7 +532,7 @@ function calloutHtml(i){
   if(req)h+='<details class="req"><summary>'+(to===2?'Token request':'HTTP request')+' (illustrative)</summary><pre>'+req+'</pre></details>';
  }
  if(i===N-1){
-  h+='<div class="why" style="border-color:var(--del);background:#eef7e6"><b>'+(S()?'That’s the whole story.':'Recap.')+'</b> '+(S()?'Three badges carried Maya’s name (A, B, C), each for a different door. One badge (D) belonged to the assistant itself.':'A, B and C are delegated — Maya is the subject throughout; D is app-only for the Agent Identity.')+'</div><div class="mini-badges">'+Object.keys(tokens).map(badgeHtml).join('')+'</div>';
+  h+='<div class="why" style="border-color:var(--del);background:#eef7e6"><b>'+(S()?'That’s the whole story.':'Recap.')+'</b> '+(S()?'Two badges carried Maya’s name (B and C), each for a different door. Badge B passed the front desk unchanged. One badge (D) belonged to the assistant itself.':'B and C are delegated — Maya is the subject of both; B passed the gateway unchanged and was exchanged only at the agent. D is app-only for the Agent Identity.')+'</div><div class="mini-badges">'+Object.keys(tokens).map(badgeHtml).join('')+'</div>';
  }
  h+='<div class="dots">'+messages.map((_,j)=>'<i class="'+(j<=i?'done':'')+'"></i>').join('')+'</div></div>';
  h+='<div class="c-nav"><span class="count">STEP '+(i+1)+' / '+N+'</span><button data-go="prev"'+(i===0?' disabled':'')+'>← Back</button>'+(i===N-1?'<button data-drawer="tokens">Token details</button><button class="primary" data-go="restart">Restart ↺</button>':'<button class="primary" data-go="next">Next →</button>')+'</div>';
@@ -607,8 +612,8 @@ function setPlaying(on){
  $('play').textContent=on?'❚❚ Pause':'▶ Play';
  if(on){
   if(current<0||current===N-1)go(0);
-  timer=setInterval(()=>{if(current>=N-1){setPlaying(false);return;}go(current+1);pinned=current;},Number($('speed').value));
-  pinned=current;
+  timer=setInterval(()=>{if(current>=N-1){setPlaying(false);return;}go(current+1);pinned=current;syncPin();},Number($('speed').value));
+  pinned=current;syncPin();
  }
 }
 $('speed').addEventListener('change',()=>{if(timer)setPlaying(true);});
@@ -651,7 +656,7 @@ function openActor(j){
 /* ================= events ================= */
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');
- if(!b){if(e.target.closest('#paper')&&!e.target.closest('#callout')&&!timer){pinned=-1;go(-1);}return;}
+ if(!b)return;
  if(b.dataset.mode){setMode(b.dataset.mode);return;}
  if(b.dataset.drawer){openDrawer(b.dataset.drawer,b.dataset.drawer==='tokens'?'B':null);return;}
  if(b.dataset.dtab){openDrawer(b.dataset.dtab);return;}
@@ -665,9 +670,14 @@ document.addEventListener('click',e=>{
  if(g==='start'||g==='restart')go(0);
  else if(g==='next')go(current+1);
  else if(g==='prev')go(current-1);
- else if(b.dataset.index!==undefined)go(+b.dataset.index);
+ else if(b.dataset.index!==undefined){
+  if(e.detail>0&&!e.target.closest('.wire'))return;          // a click beside the stroke does nothing
+  const i=+b.dataset.index;
+  if(pinned===i){pinned=-1;go(-1);syncPin();return;}          // same line again: release
+  go(i);pinned=i;syncPin();return;
+ }
  else if(b.dataset.phase!==undefined)go(phases[+b.dataset.phase].from);
- if(g||b.dataset.index!==undefined||b.dataset.phase!==undefined)pinned=current;
+ if(g||b.dataset.phase!==undefined){pinned=current;syncPin();}
 });
 document.addEventListener('keydown',e=>{
  if($('inspect').open||$('drawer').open||e.altKey||e.ctrlKey||e.metaKey)return;
@@ -678,36 +688,39 @@ document.addEventListener('keydown',e=>{
  else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();setPlaying(false);go(current-1);}
  else if(k==='Home'){e.preventDefault();setPlaying(false);go(0);}
  else if(k===' '&&!tg.closest('button,summary')){e.preventDefault();setPlaying(!timer);}
- else if(k==='Escape'){setPlaying(false);pinned=-1;go(-1);return;}
- if(['ArrowRight','PageDown','Enter','ArrowLeft','PageUp','Home'].includes(k))pinned=current;
+ else if(k==='Escape'){setPlaying(false);pinned=-1;go(-1);syncPin();return;}
+ if(['ArrowRight','PageDown','Enter','ArrowLeft','PageUp','Home'].includes(k)){pinned=current;syncPin();}
 });
 
 /* ================= hover: the explanation only appears while a line is hovered ================= */
 let hideT=null;
 const hoverable=matchMedia('(hover: hover) and (pointer: fine)').matches;
+function syncPin(){[...$('arrows').children].forEach((r,j)=>r.classList.toggle('is-pinned',j===pinned));}
 function scheduleHide(){
  clearTimeout(hideT);
  hideT=setTimeout(()=>{
-  if(timer||$('callout').matches(':hover')||document.querySelector('#arrows .message:hover'))return;
-  if(current!==pinned)go(pinned,false);   // back to the pinned tour step, or nothing at all
- },260);
+  if(timer||pinned>=0||document.querySelector('#arrows .wire:hover'))return;
+  if(current!==-1)go(-1,false);
+ },60);
 }
 if(hoverable){
  $('arrows').addEventListener('pointerover',e=>{
-  const r=e.target.closest('.message');if(!r||e.pointerType!=='mouse'||timer)return;
+  if(e.pointerType!=='mouse'||timer||pinned>=0)return;
+  const w=e.target.closest('.wire');
+  if(!w){scheduleHide();return;}
   clearTimeout(hideT);
-  const i=+r.dataset.index;if(i!==current){fromHover=true;go(i);fromHover=false;}
+  const i=+w.closest('.message').dataset.index;
+  if(i!==current){fromHover=true;go(i);fromHover=false;}
  });
+ $('arrows').addEventListener('pointerout',e=>{if(e.pointerType==='mouse'&&e.target.closest('.wire'))scheduleHide();});
  $('arrows').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')scheduleHide();});
- $('callout').addEventListener('pointerenter',()=>clearTimeout(hideT));
- $('callout').addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')scheduleHide();});
 }
 let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(current>=0)placeCallout(current);},80);});
 
 render();
 const m=location.hash.match(/^#step-(\d+)$/);
 go(m?Math.min(N,Math.max(1,+m[1]))-1:-1,!!m);
-pinned=current;
+pinned=current;syncPin();
 </script>
 </body>
 </html>
